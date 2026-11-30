@@ -386,3 +386,50 @@ html{scroll-behavior:smooth}
   .nav .links{scroll-behavior:auto;scroll-snap-type:none}
   .nav .links a{transition:none!important}
 }
+
+/* KS — Cartes et visuels : interactions et apparition au défilement */
+.cards .card,.cycle-grid .cycle-card,.admission-grid article,
+.about-value-grid article,.news-category-grid article,.contact-info-grid article{
+  transform-origin:center bottom;
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),
+             box-shadow .32s ease,border-color .32s ease;
+}
+.cards .card:hover,.cycle-grid .cycle-card:hover,.admission-grid article:hover,
+.about-value-grid article:hover,.news-category-grid article:hover,.contact-info-grid article:hover{
+  transform:translateY(-6px);
+  box-shadow:0 17px 34px rgba(42,25,58,.10);
+  border-color:#d5c4df;
+}
+.school-photo-slot,.school-visual img,.hero-image-frame img,.home-hero-image img{
+  transition:transform .55s cubic-bezier(.2,.7,.25,1),filter .45s ease,box-shadow .45s ease;
+}
+.school-photo-slot:hover{filter:saturate(1.06)}
+.school-visual:hover img,.school-photo-slot:hover img{transform:scale(1.018)}
+.btn:focus-visible,.text-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@supports(animation-timeline:view()){
+  .cards .card,.cycle-grid .cycle-card,.admission-grid article,
+  .about-value-grid article,.news-category-grid article,.contact-info-grid article,
+  .school-photo-grid .school-photo-slot,.school-visual,.about-photo-band,.edu-photo-strip{
+    animation:ks-card-arrive linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 32%;
+  }
+  @keyframes ks-card-arrive{
+    from{opacity:.35;transform:translateY(20px) scale(.99)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+}
+@media(hover:none){
+  .cards .card:hover,.cycle-grid .cycle-card:hover,.admission-grid article:hover,
+  .about-value-grid article:hover,.news-category-grid article:hover,
+  .contact-info-grid article:hover,.school-photo-slot:hover{transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .cards .card,.cycle-grid .cycle-card,.admission-grid article,
+  .about-value-grid article,.news-category-grid article,.contact-info-grid article,
+  .school-photo-grid .school-photo-slot,.school-visual,.about-photo-band,.edu-photo-strip,
+  .school-visual img,.school-photo-slot,.hero-image-frame img,.home-hero-image img{
+    animation:none!important;transition:none!important;transform:none!important;
+    opacity:1!important;filter:none!important
+  }
+}
