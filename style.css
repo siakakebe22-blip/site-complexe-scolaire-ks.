@@ -436,7 +436,7 @@ html{scroll-behavior:smooth}
 
 
 /* KS — Écran d’accueil animé à l’ouverture de chaque page */
-body::before{
+html:not(.ks-no-welcome) body::before{
   content:"COMPLEXE SCOLAIRE KS\\A TRAVAIL · RIGUEUR · RÉUSSITE";
   white-space:pre-line;
   position:fixed;
@@ -462,7 +462,7 @@ body::before{
   100%{opacity:0;clip-path:inset(0 0 100% 0);visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){
-  body::before{display:none!important;animation:none!important}
+  html:not(.ks-no-welcome) body::before{display:none!important;animation:none!important}
 }
 
 
