@@ -21,3 +21,120 @@
 
 /* Emplacements photos officielles — sans images fictives */
 .school-gallery{padding-top:56px;padding-bottom:58px}.school-gallery h2{font:clamp(28px,3.5vw,40px) Georgia,serif;color:var(--violet);margin:10px 0}.school-photo-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-top:24px}.school-photo-slot{min-height:210px;background:linear-gradient(145deg,#f3eff6,#e9e1ef);border:1px dashed #b7a7c5;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--violet)}.school-photo-wide{min-height:260px}.photo-mark{font:38px Georgia,serif;color:#b28a42;margin-bottom:12px}.school-photo-slot b{font:20px Georgia,serif}.school-photo-slot small{display:block;color:#776c80;font-size:12px;margin-top:8px}.about-photo-band{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding-top:35px;padding-bottom:35px}.about-photo-band .school-photo-slot{min-height:260px}.about-photo-band>p{font:22px/1.5 Georgia,serif;color:var(--violet)}.edu-photo-strip{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding-top:28px;padding-bottom:35px}.edu-photo-strip .school-photo-slot{min-height:220px}.edu-photo-strip h2{font:clamp(26px,3.2vw,36px) Georgia,serif;color:var(--violet)}.edu-photo-strip p{color:var(--muted)}@media(max-width:700px){.school-photo-grid{grid-template-columns:1fr}.school-photo-slot,.school-photo-wide{min-height:190px}.about-photo-band,.edu-photo-strip{grid-template-columns:1fr;gap:18px}.about-photo-band>p{font-size:19px}}
+
+
+/* =========================================================
+   KS — Direction artistique éditoriale inspirée du site LFNY
+   Identité KS conservée : violet, or et blanc.
+   ========================================================= */
+:root{
+  --violet:#382052;
+  --violet2:#523477;
+  --gold:#c49a45;
+  --gold-light:#e7d3a6;
+  --ink:#25202c;
+  --muted:#716b78;
+  --cream:#f7f5f8;
+  --line:#e8e3eb;
+  --white:#fff;
+  --content:1200px;
+}
+html{scroll-padding-top:105px}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.72;-webkit-font-smoothing:antialiased}
+a{transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.top{padding:9px max(5%,calc((100vw - var(--content))/2));font-size:12px;letter-spacing:.025em;background:#241432}
+.navwrap{border-bottom:1px solid rgba(56,32,82,.08);box-shadow:0 5px 24px rgba(36,20,50,.055)}
+.nav{max-width:var(--content);min-height:86px;padding:12px 24px}
+.brand{gap:14px;letter-spacing:.035em;font-size:14px}
+.brand img{width:62px;height:62px}
+.brand small{font-size:9px;letter-spacing:2.1px}
+.links{gap:clamp(12px,1.7vw,24px);font-size:13px;letter-spacing:.015em}
+.links a{position:relative;padding:12px 0;color:#51485c}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:5px;height:2px;background:var(--gold);transition:right .22s ease}
+.links a:hover,.links a.active{color:var(--violet)}
+.links a:hover:after,.links a.active:after{right:0}
+.home-hero{min-height:590px;gap:clamp(30px,5vw,72px);padding-top:clamp(55px,7vw,92px);padding-bottom:clamp(55px,7vw,92px);background:linear-gradient(110deg,#f8f6fa 0%,#f2edf5 100%)}
+.home-hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-1.6px;line-height:1.04}
+.home-hero-copy>p{line-height:1.8;color:#62596a}
+.home-hero-image img{border-radius:2px 54px 2px 2px;box-shadow:0 22px 55px rgba(42,25,58,.12)}
+.home-hero-image small{font-size:11px;letter-spacing:.02em}
+.intro-label{letter-spacing:2.4px;font-size:10px}
+.wrap{max-width:var(--content)}
+.wrap h2,.home-intro h2,.home-cycles h2,.home-values h2,.admissions-band h2{letter-spacing:-.5px;font-weight:500}
+.home-intro{padding-top:82px;padding-bottom:82px}
+.home-intro .lead{line-height:1.9}
+.home-cycles{padding-top:68px;padding-bottom:68px}
+.cycle-grid{gap:18px}
+.cycle-card{border:1px solid var(--line);border-radius:2px;padding:28px 24px;min-height:230px;box-shadow:0 5px 22px rgba(42,25,58,.025)}
+.cycle-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(42,25,58,.09);border-color:#d9c9e2}
+.cycle-card h3{font-weight:500}
+.cycle-num{font-size:21px}
+.btn{border-radius:2px;padding:13px 22px;font-size:13px;letter-spacing:.02em;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(36,20,50,.15);background:#e1bd72}
+.btn-light{background:transparent;border:1px solid #cfc3d8}
+.btn-light:hover{background:#fff;border-color:var(--gold)}
+.admissions-band,.edu-cta,.about-cta,.admission-contact,.news-feature,.contact-bottom{background:linear-gradient(115deg,#28183f 0%,#493064 100%)}
+.admissions-band{padding-top:58px;padding-bottom:58px}
+.edu-hero,.about-hero,.admission-hero,.news-hero,.contact-hero{background:linear-gradient(110deg,#f8f6fa 0%,#f1edf4 100%);padding-top:clamp(55px,7vw,86px);padding-bottom:clamp(48px,6vw,72px)}
+.edu-hero h1,.about-hero h1,.admission-hero h1,.news-hero h1,.contact-hero h1{font-weight:500;letter-spacing:-1.2px}
+.edu-hero p,.about-hero p,.admission-hero p,.news-hero p,.contact-hero p{line-height:1.85}
+.edu-cycle-wrap{max-width:var(--content)}
+.edu-cycle{padding:42px 0;grid-template-columns:1fr 3fr .75fr}
+.edu-cycle h2{font-weight:500}
+.edu-tags span{border-radius:2px;background:#faf8fb;padding:8px 13px}
+.about-main{gap:clamp(35px,6vw,82px)}
+.about-value-grid{gap:20px}
+.about-value-grid article,.admission-grid article,.news-category-grid article,.contact-info-grid article{border-radius:2px;box-shadow:0 6px 24px rgba(42,25,58,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.about-value-grid article:hover,.admission-grid article:hover,.news-category-grid article:hover,.contact-info-grid article:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,25,58,.075);border-color:#d7c8e0}
+.about-quote{border-radius:2px 38px 2px 2px;box-shadow:0 18px 40px rgba(36,20,50,.12)}
+.admission-grid{gap:18px}
+.admission-grid article{padding:26px 23px}
+.admission-grid h3,.news-category-grid h3,.contact-info-grid h3{font-weight:500}
+.news-feature{border-radius:2px;padding:clamp(25px,4vw,42px)}
+.news-feature-mark{border-radius:2px}
+.news-category-grid{gap:20px}
+.news-category-grid article{padding:27px 24px}
+.news-title-row h2{font-weight:500}
+.contact-details{gap:clamp(30px,5vw,65px)}
+.contact-info-grid{gap:18px}
+.contact-info-grid article{padding:26px 23px}
+.school-photo-slot{border-radius:2px;background:linear-gradient(145deg,#f2eef5,#e9e2ee);border-color:#c9bbd3}
+.school-photo-wide{min-height:300px}
+.school-gallery{padding-top:76px;padding-bottom:76px}
+.school-gallery h2{font-weight:500}
+.footer{padding:42px 6%;background:#241432}
+.footer a{color:#e7d3a6}
+.footer a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){
+  .nav{gap:12px}
+  .links{gap:13px}
+  .edu-cycle{grid-template-columns:1fr 2.8fr}
+  .edu-side{grid-column:2}
+}
+@media(max-width:760px){
+  .top{justify-content:center;text-align:center;padding:8px 16px}
+  .nav{min-height:auto;padding:12px 18px}
+  .brand img{width:54px;height:54px}
+  .links{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:19px;padding:3px 0 9px;scrollbar-width:thin;white-space:nowrap}
+  .links a{flex:0 0 auto;padding:8px 0}
+  .links a:after{bottom:1px}
+  .home-hero{min-height:unset}
+  .home-intro{padding-top:54px;padding-bottom:54px}
+  .home-cycles{padding-top:48px;padding-bottom:48px}
+  .edu-cycle{grid-template-columns:1fr;gap:9px;padding:28px 0}
+  .edu-side{grid-column:auto;border-left:0;border-top:1px solid var(--gold);padding:9px 0 0}
+  .school-gallery{padding-top:48px;padding-bottom:48px}
+}
+@media(max-width:520px){
+  .brand{font-size:13px}
+  .brand small{font-size:8px;letter-spacing:1.7px}
+  .home-hero-copy h1{font-size:clamp(37px,10vw,45px)}
+  .home-hero-image img{height:230px}
+  .about-value-grid{gap:12px}
+  .news-feature{padding:22px}
+  .footer{padding:30px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
