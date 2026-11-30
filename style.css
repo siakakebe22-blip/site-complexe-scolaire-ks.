@@ -188,3 +188,70 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .faq-list a,.faq-contact-note a{color:var(--violet);font-weight:700}
 .faq-list summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .faq-contact-note{margin-top:24px;color:var(--muted)}
+
+
+/* =========================================================
+   KS — Fluidité et micro-animations
+   Mouvement discret, performant et respectueux de l’accessibilité.
+   ========================================================= */
+html{scroll-behavior:smooth}
+.btn,.cycle-card,.admission-grid article,.about-value-grid article,
+.news-category-grid article,.contact-info-grid article,.school-photo-slot{
+  will-change:transform;
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),
+             box-shadow .28s ease,border-color .28s ease,
+             background-color .28s ease;
+}
+.btn:active{transform:translateY(1px) scale(.985)}
+.cycle-card:hover,.admission-grid article:hover,.about-value-grid article:hover,
+.news-category-grid article:hover,.contact-info-grid article:hover{
+  transform:translateY(-5px);
+}
+.school-photo-slot:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(42,25,58,.08)}
+.home-hero-copy{animation:ks-enter-left .75s cubic-bezier(.2,.7,.25,1) both}
+.home-hero-image{animation:ks-enter-right .85s cubic-bezier(.2,.7,.25,1) .08s both}
+.home-hero-copy .eyebrow{animation:ks-fade .55s ease both}
+.hero-image-frame img{transition:transform .65s cubic-bezier(.2,.7,.25,1),filter .4s ease}
+.hero-image-frame:hover img{transform:scale(1.012);filter:saturate(1.04)}
+.navwrap{transition:box-shadow .25s ease}
+.links a:after{transition:right .28s cubic-bezier(.2,.7,.25,1)}
+.faq-list details p{animation:ks-fade .25s ease both}
+@keyframes ks-enter-left{
+  from{opacity:0;transform:translate3d(-18px,10px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes ks-enter-right{
+  from{opacity:0;transform:translate3d(18px,12px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes ks-fade{from{opacity:0}to{opacity:1}}
+@supports(animation-timeline:view()){
+  .home-intro,.home-cycles,.home-values,.school-gallery,
+  .about-main,.about-values,.about-commitment,
+  .edu-intro,.edu-cycle,.admission-steps,.admission-levels,.admission-faq,
+  .news-content,.contact-details{
+    animation:ks-scroll-reveal linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 28%;
+  }
+  @keyframes ks-scroll-reveal{
+    from{opacity:.35;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+@media(max-width:760px){
+  .cycle-card:hover,.admission-grid article:hover,.about-value-grid article:hover,
+  .news-category-grid article:hover,.contact-info-grid article:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .home-hero-copy,.home-hero-image,.home-hero-copy .eyebrow,
+  .home-intro,.home-cycles,.home-values,.school-gallery,
+  .about-main,.about-values,.about-commitment,.edu-intro,.edu-cycle,
+  .admission-steps,.admission-levels,.admission-faq,.news-content,.contact-details{
+    animation:none!important;transform:none!important;opacity:1!important
+  }
+  .btn,.cycle-card,.admission-grid article,.about-value-grid article,
+  .news-category-grid article,.contact-info-grid article,.school-photo-slot,
+  .hero-image-frame img{transition:none!important}
+}
