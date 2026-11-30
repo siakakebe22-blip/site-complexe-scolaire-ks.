@@ -517,3 +517,47 @@ html.ks-no-welcome .ks-welcome-screen{display:none}
 .top a:hover,.footer a[href^="tel:"]:hover{color:var(--gold);text-decoration:underline}
 .top a:focus-visible,.footer a[href^="tel:"]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.top a,.footer a[href^="tel:"]{transition:none}}
+
+
+/* KS — Actualités et Contact : animations d'entrée dédiées, sans toucher au menu */
+.news-hero .intro-label,.contact-hero .intro-label{
+  animation:ks-fade .55s ease both;
+}
+.news-hero h1,.contact-hero h1{
+  animation:ks-text-rise .68s cubic-bezier(.2,.7,.25,1) .06s both;
+}
+.news-hero>p,.contact-hero>p{
+  animation:ks-text-rise .68s cubic-bezier(.2,.7,.25,1) .16s both;
+}
+.news-feature{
+  animation:ks-section-arrive .7s cubic-bezier(.2,.7,.25,1) .08s both;
+}
+.news-category-grid article,.contact-info-grid article{
+  animation:ks-section-arrive .62s cubic-bezier(.2,.7,.25,1) both;
+}
+.news-category-grid article:nth-child(2),
+.contact-info-grid article:nth-child(2){animation-delay:.09s}
+.news-category-grid article:nth-child(3),
+.contact-info-grid article:nth-child(3){animation-delay:.18s}
+.contact-info-grid article:nth-child(4){animation-delay:.27s}
+.contact-bottom h2,.contact-bottom p,.contact-bottom .btn,
+.news-bottom p,.news-bottom .btn{
+  animation:ks-text-rise .6s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes ks-section-arrive{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:760px){
+  .news-feature{animation-duration:.55s}
+  .news-category-grid article,.contact-info-grid article{animation-duration:.5s}
+}
+@media(prefers-reduced-motion:reduce){
+  .news-hero .intro-label,.contact-hero .intro-label,
+  .news-hero h1,.contact-hero h1,.news-hero>p,.contact-hero>p,
+  .news-feature,.news-category-grid article,.contact-info-grid article,
+  .contact-bottom h2,.contact-bottom p,.contact-bottom .btn,
+  .news-bottom p,.news-bottom .btn{
+    animation:none!important;opacity:1!important;transform:none!important
+  }
+}
