@@ -255,3 +255,83 @@ html{scroll-behavior:smooth}
   .news-category-grid article,.contact-info-grid article,.school-photo-slot,
   .hero-image-frame img{transition:none!important}
 }
+
+/* =========================================================
+   KS — Animation éditoriale des textes et de la navigation
+   Entrées courtes, décalages légers et interactions lisibles.
+   ========================================================= */
+.nav .brand{animation:ks-nav-brand .55s cubic-bezier(.2,.7,.25,1) both}
+.nav .links a{animation:ks-nav-item .48s cubic-bezier(.2,.7,.25,1) both}
+.nav .links a:nth-child(1){animation-delay:.04s}
+.nav .links a:nth-child(2){animation-delay:.09s}
+.nav .links a:nth-child(3){animation-delay:.14s}
+.nav .links a:nth-child(4){animation-delay:.19s}
+.nav .links a:nth-child(5){animation-delay:.24s}
+.nav .links a:nth-child(6){animation-delay:.29s}
+.links a{transition:color .25s ease,transform .25s ease}
+.links a:hover{transform:translateY(-2px)}
+.links a:focus-visible:after{right:0}
+.hero h1,.home-hero-copy h1,.edu-hero h1,.about-hero h1,
+.admission-hero h1,.news-hero h1,.contact-hero h1{
+  animation:ks-text-rise .72s cubic-bezier(.2,.7,.25,1) .08s both;
+}
+.hero p,.home-hero-copy>p,.edu-hero>p,.about-hero>p,
+.admission-hero>p,.news-hero>p,.contact-hero>p{
+  animation:ks-text-rise .72s cubic-bezier(.2,.7,.25,1) .2s both;
+}
+.hero .btn,.hero-actions .btn{animation:ks-text-rise .6s ease .32s both}
+@keyframes ks-nav-brand{
+  from{opacity:0;transform:translateY(-9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes ks-nav-item{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes ks-text-rise{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@supports(animation-timeline:view()){
+  .wrap h2,.edu-cycle h2,.about-heading h2,.commitment-block h2,
+  .admission-steps h2,.admission-levels h2,.admission-faq h2,
+  .news-title-row h2,.contact-side h2,.school-gallery h2{
+    animation:ks-heading-reveal linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 35%;
+  }
+  .wrap p,.edu-cycle p,.about-text p,.commitment-block p,
+  .admission-grid p,.faq-list details p,.news-category-grid p,
+  .contact-info-grid p{
+    animation:ks-copy-reveal linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 22%;
+  }
+  @keyframes ks-heading-reveal{
+    from{opacity:.25;transform:translateY(13px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes ks-copy-reveal{
+    from{opacity:.45;transform:translateY(9px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+@media(max-width:760px){
+  .nav .links a{animation-duration:.35s}
+  .links a:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav .brand,.nav .links a,.hero h1,.home-hero-copy h1,
+  .edu-hero h1,.about-hero h1,.admission-hero h1,
+  .news-hero h1,.contact-hero h1,.hero p,.home-hero-copy>p,
+  .edu-hero>p,.about-hero>p,.admission-hero>p,
+  .news-hero>p,.contact-hero>p,.hero .btn,.hero-actions .btn,
+  .wrap h2,.edu-cycle h2,.about-heading h2,.commitment-block h2,
+  .admission-steps h2,.admission-levels h2,.admission-faq h2,
+  .news-title-row h2,.contact-side h2,.school-gallery h2,
+  .wrap p,.edu-cycle p,.about-text p,.commitment-block p,
+  .admission-grid p,.faq-list details p,.news-category-grid p,
+  .contact-info-grid p{
+    animation:none!important;opacity:1!important;transform:none!important
+  }
+}
