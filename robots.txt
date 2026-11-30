@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./sitemap.xml
