@@ -464,3 +464,40 @@ body::before{
 @media(prefers-reduced-motion:reduce){
   body::before{display:none!important;animation:none!important}
 }
+
+
+/* KS — Logo et menu révélés après l’écran d’accueil */
+.nav .brand{
+  animation:ks-brand-arrive .7s cubic-bezier(.2,.8,.2,1) .58s both;
+}
+.nav .brand img{
+  transform-origin:center;
+  animation:ks-logo-arrive .78s cubic-bezier(.18,.85,.25,1) .62s both;
+}
+.nav .links a{
+  animation:ks-menu-arrive .42s cubic-bezier(.2,.8,.2,1) .68s both;
+}
+.nav .links a:nth-child(1){animation-delay:.68s}
+.nav .links a:nth-child(2){animation-delay:.74s}
+.nav .links a:nth-child(3){animation-delay:.80s}
+.nav .links a:nth-child(4){animation-delay:.86s}
+.nav .links a:nth-child(5){animation-delay:.92s}
+.nav .links a:nth-child(6){animation-delay:.98s}
+@keyframes ks-brand-arrive{
+  from{opacity:0;transform:translateY(13px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes ks-logo-arrive{
+  0%{opacity:0;transform:scale(.78) rotate(-9deg)}
+  72%{opacity:1;transform:scale(1.045) rotate(2deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes ks-menu-arrive{
+  from{opacity:0;transform:translateY(11px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav .brand,.nav .brand img,.nav .links a{
+    animation:none!important;opacity:1!important;transform:none!important
+  }
+}
