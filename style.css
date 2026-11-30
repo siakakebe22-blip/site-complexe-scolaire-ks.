@@ -575,3 +575,30 @@ html.ks-no-welcome .ks-welcome-screen{display:none}
   opacity:1!important;
   transform:none!important;
 }
+
+
+/* KS — Ouverture typographique de l'accueil : 5 secondes, sans écran ni image animée */
+.home-hero-copy{animation:none!important;opacity:1!important;transform:none!important}
+.home-hero-image{animation:none!important;opacity:1!important;transform:none!important}
+.home-hero-copy .eyebrow,
+.home-hero-copy h1,
+.home-hero-copy>p,
+.home-hero-copy .hero-actions,
+.home-hero-copy .hero-motto{
+  animation:ks-home-text-in .85s cubic-bezier(.2,.7,.25,1) both!important;
+}
+.home-hero-copy .eyebrow{animation-delay:.15s!important}
+.home-hero-copy h1{animation-delay:.85s!important}
+.home-hero-copy>p{animation-delay:1.75s!important}
+.home-hero-copy .hero-actions{animation-delay:2.85s!important}
+.home-hero-copy .hero-motto{animation-delay:3.85s!important}
+@keyframes ks-home-text-in{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-hero-copy .eyebrow,.home-hero-copy h1,.home-hero-copy>p,
+  .home-hero-copy .hero-actions,.home-hero-copy .hero-motto{
+    animation:none!important;opacity:1!important;transform:none!important
+  }
+}
