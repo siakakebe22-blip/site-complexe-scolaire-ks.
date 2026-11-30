@@ -173,3 +173,18 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
   box-shadow:0 8px 24px rgba(0,0,0,.18)
 }
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--gold);outline-offset:3px}
+
+
+/* FAQ Admissions — réponses accessibles aux familles */
+.admission-faq{padding-top:62px;padding-bottom:66px}
+.admission-faq h2{font:clamp(29px,4vw,42px) Georgia,serif;color:var(--violet);margin:12px 0 28px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line);padding:0}
+.faq-list summary{position:relative;cursor:pointer;list-style:none;padding:19px 42px 19px 2px;color:var(--violet);font-weight:700}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";position:absolute;right:8px;top:14px;color:var(--gold);font:28px Georgia,serif}
+.faq-list details[open] summary:after{content:"−"}
+.faq-list details p{max-width:850px;margin:0;padding:0 35px 20px 2px;color:var(--muted)}
+.faq-list a,.faq-contact-note a{color:var(--violet);font-weight:700}
+.faq-list summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.faq-contact-note{margin-top:24px;color:var(--muted)}
