@@ -561,3 +561,17 @@ html.ks-no-welcome .ks-welcome-screen{display:none}
     animation:none!important;opacity:1!important;transform:none!important
   }
 }
+
+
+/* KS — Désactivation définitive des écrans et entrées d'ouverture à chaque navigation */
+.ks-welcome-screen{display:none!important}
+.home-hero-copy,.home-hero-image,.home-hero-copy .eyebrow,
+.hero h1,.home-hero-copy h1,.edu-hero h1,.about-hero h1,
+.admission-hero h1,.news-hero h1,.contact-hero h1,
+.hero p,.home-hero-copy>p,.edu-hero>p,.about-hero>p,
+.admission-hero>p,.news-hero>p,.contact-hero>p,
+.hero .btn,.hero-actions .btn{
+  animation:none!important;
+  opacity:1!important;
+  transform:none!important;
+}
