@@ -662,3 +662,21 @@ html.ks-show-welcome .ks-opening p{animation:ks-opening-text 1.1s ease 2.65s bot
   html.ks-show-welcome .ks-opening h1{animation:ks-opening-text .7s ease .7s both!important}
   html.ks-show-welcome .ks-opening p{animation:ks-opening-text .6s ease 1.5s both!important}
 }
+
+
+/* Correctif final : l’ouverture reste visible même si Android réduit les animations. */
+@media(prefers-reduced-motion:reduce){
+  html.ks-show-welcome .ks-opening{
+    display:grid!important;
+    animation:ks-opening-exit 5s linear both!important;
+  }
+  html.ks-show-welcome .ks-opening-kicker{
+    animation:ks-opening-text .5s ease .2s both!important;
+  }
+  html.ks-show-welcome .ks-opening h1{
+    animation:ks-opening-text .7s ease .7s both!important;
+  }
+  html.ks-show-welcome .ks-opening p{
+    animation:ks-opening-text .6s ease 1.5s both!important;
+  }
+}
