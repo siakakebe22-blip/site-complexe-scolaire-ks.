@@ -162,3 +162,14 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){
  .home-hero-image img{transition:none}
 }
+
+
+/* Accessibilité — lien d’évitement du menu */
+.skip-link{
+  position:fixed;z-index:9999;top:12px;left:12px;
+  transform:translateY(-160%);
+  padding:12px 18px;background:var(--violet);color:#fff;
+  border:2px solid var(--gold);font-weight:700;text-decoration:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)
+}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--gold);outline-offset:3px}
