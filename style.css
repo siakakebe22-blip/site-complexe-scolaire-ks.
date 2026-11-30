@@ -435,36 +435,28 @@ html{scroll-behavior:smooth}
 }
 
 
-/* KS — Écran d’accueil animé à l’ouverture de chaque page */
-html:not(.ks-no-welcome) body::before{
-  content:"COMPLEXE SCOLAIRE KS\\A TRAVAIL · RIGUEUR · RÉUSSITE";
-  white-space:pre-line;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:grid;
-  place-content:center;
-  padding:24px;
-  text-align:center;
-  color:#fff;
+/* KS — Écran d’accueil avec texte animé lettre par lettre */
+.ks-welcome-screen{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  padding:24px;text-align:center;color:#fff;
   background:linear-gradient(135deg,#28183f 0%,#52377d 58%,#39245f 100%);
-  font-family:Georgia,serif;
-  font-size:clamp(21px,4vw,34px);
-  font-weight:700;
-  letter-spacing:1.5px;
-  line-height:2;
-  pointer-events:none;
-  animation:ks-welcome-screen 5s cubic-bezier(.76,0,.24,1) both;
+  pointer-events:none;animation:ks-welcome-screen 5s cubic-bezier(.76,0,.24,1) 3.05s both;
 }
+.ks-welcome-inner{width:min(100%,900px)}
+.ks-welcome-title,.ks-welcome-motto{font-family:Georgia,serif;font-weight:700;line-height:1.8;white-space:normal}
+.ks-welcome-title{font-size:clamp(23px,5vw,42px);letter-spacing:1.5px}
+.ks-welcome-motto{margin-top:12px;color:#f3d58a;font-size:clamp(13px,2.7vw,21px);letter-spacing:2px}
+.ks-letter{display:inline-block;opacity:0;transform:translateY(18px) scale(.88);animation:ks-letter-arrive .48s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.055s) both}
+@keyframes ks-letter-arrive{to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes ks-welcome-screen{
-  0%{opacity:1;clip-path:inset(0 0 0 0)}
-  58%{opacity:1;clip-path:inset(0 0 0 0)}
+  0%,58%{opacity:1;clip-path:inset(0 0 0 0)}
   100%{opacity:0;clip-path:inset(0 0 100% 0);visibility:hidden}
 }
+html.ks-no-welcome .ks-welcome-screen{display:none}
 @media(prefers-reduced-motion:reduce){
-  html:not(.ks-no-welcome) body::before{display:none!important;animation:none!important}
+  .ks-welcome-screen{display:none!important;animation:none!important}
+  .ks-letter{opacity:1;transform:none;animation:none}
 }
-
 
 /* KS — Logo et menu révélés après l’écran d’accueil */
 .nav .brand{
