@@ -197,7 +197,6 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 html{scroll-behavior:smooth}
 .btn,.cycle-card,.admission-grid article,.about-value-grid article,
 .news-category-grid article,.contact-info-grid article,.school-photo-slot{
-  will-change:transform;
   transition:transform .28s cubic-bezier(.2,.75,.25,1),
              box-shadow .28s ease,border-color .28s ease,
              background-color .28s ease;
@@ -225,20 +224,6 @@ html{scroll-behavior:smooth}
   to{opacity:1;transform:translate3d(0,0,0)}
 }
 @keyframes ks-fade{from{opacity:0}to{opacity:1}}
-@supports(animation-timeline:view()){
-  .home-intro,.home-cycles,.home-values,.school-gallery,
-  .about-main,.about-values,.about-commitment,
-  .edu-intro,.edu-cycle,.admission-steps,.admission-levels,.admission-faq,
-  .news-content,.contact-details{
-    animation:ks-scroll-reveal linear both;
-    animation-timeline:view();
-    animation-range:entry 0% entry 28%;
-  }
-  @keyframes ks-scroll-reveal{
-    from{opacity:.35;transform:translateY(18px)}
-    to{opacity:1;transform:translateY(0)}
-  }
-}
 @media(max-width:760px){
   .cycle-card:hover,.admission-grid article:hover,.about-value-grid article:hover,
   .news-category-grid article:hover,.contact-info-grid article:hover{transform:translateY(-2px)}
@@ -291,30 +276,6 @@ html{scroll-behavior:smooth}
 @keyframes ks-text-rise{
   from{opacity:0;transform:translateY(16px)}
   to{opacity:1;transform:translateY(0)}
-}
-@supports(animation-timeline:view()){
-  .wrap h2,.edu-cycle h2,.about-heading h2,.commitment-block h2,
-  .admission-steps h2,.admission-levels h2,.admission-faq h2,
-  .news-title-row h2,.contact-side h2,.school-gallery h2{
-    animation:ks-heading-reveal linear both;
-    animation-timeline:view();
-    animation-range:entry 0% entry 35%;
-  }
-  .wrap p,.edu-cycle p,.about-text p,.commitment-block p,
-  .admission-grid p,.faq-list details p,.news-category-grid p,
-  .contact-info-grid p{
-    animation:ks-copy-reveal linear both;
-    animation-timeline:view();
-    animation-range:entry 0% entry 22%;
-  }
-  @keyframes ks-heading-reveal{
-    from{opacity:.25;transform:translateY(13px)}
-    to{opacity:1;transform:translateY(0)}
-  }
-  @keyframes ks-copy-reveal{
-    from{opacity:.45;transform:translateY(9px)}
-    to{opacity:1;transform:translateY(0)}
-  }
 }
 @media(max-width:760px){
   .nav .links a{animation-duration:.35s}
@@ -387,7 +348,7 @@ html{scroll-behavior:smooth}
   .nav .links a{transition:none!important}
 }
 
-/* KS — Cartes et visuels : interactions et apparition au défilement */
+/* KS — Cartes et visuels : interactions légères, sans apparition forcée au défilement */
 .cards .card,.cycle-grid .cycle-card,.admission-grid article,
 .about-value-grid article,.news-category-grid article,.contact-info-grid article{
   transform-origin:center bottom;
@@ -406,19 +367,6 @@ html{scroll-behavior:smooth}
 .school-photo-slot:hover{filter:saturate(1.06)}
 .school-visual:hover img,.school-photo-slot:hover img{transform:scale(1.018)}
 .btn:focus-visible,.text-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-@supports(animation-timeline:view()){
-  .cards .card,.cycle-grid .cycle-card,.admission-grid article,
-  .about-value-grid article,.news-category-grid article,.contact-info-grid article,
-  .school-photo-grid .school-photo-slot,.school-visual,.about-photo-band,.edu-photo-strip{
-    animation:ks-card-arrive linear both;
-    animation-timeline:view();
-    animation-range:entry 0% entry 32%;
-  }
-  @keyframes ks-card-arrive{
-    from{opacity:.35;transform:translateY(20px) scale(.99)}
-    to{opacity:1;transform:translateY(0) scale(1)}
-  }
-}
 @media(hover:none){
   .cards .card:hover,.cycle-grid .cycle-card:hover,.admission-grid article:hover,
   .about-value-grid article:hover,.news-category-grid article:hover,
