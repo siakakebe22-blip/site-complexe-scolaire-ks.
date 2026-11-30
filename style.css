@@ -454,7 +454,7 @@ body::before{
   letter-spacing:1.5px;
   line-height:2;
   pointer-events:none;
-  animation:ks-welcome-screen 1.25s cubic-bezier(.76,0,.24,1) both;
+  animation:ks-welcome-screen 5s cubic-bezier(.76,0,.24,1) both;
 }
 @keyframes ks-welcome-screen{
   0%{opacity:1;clip-path:inset(0 0 0 0)}
