@@ -592,3 +592,10 @@ body::before{
   }
   .btn:hover::after{left:-75%}
 }
+
+
+/* KS — Liens téléphoniques accessibles dans les coordonnées */
+.top a,.footer a[href^="tel:"]{color:inherit;text-decoration:none;text-underline-offset:4px;transition:color .2s ease,text-decoration-color .2s ease}
+.top a:hover,.footer a[href^="tel:"]:hover{color:var(--gold);text-decoration:underline}
+.top a:focus-visible,.footer a[href^="tel:"]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.top a,.footer a[href^="tel:"]{transition:none}}
