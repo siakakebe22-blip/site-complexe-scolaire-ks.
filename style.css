@@ -440,7 +440,7 @@ html{scroll-behavior:smooth}
   position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
   padding:24px;text-align:center;color:#fff;
   background:linear-gradient(135deg,#28183f 0%,#52377d 58%,#39245f 100%);
-  pointer-events:none;animation:ks-welcome-screen 5s cubic-bezier(.76,0,.24,1) 3.05s both;
+  pointer-events:none;animation:ks-welcome-screen 5s cubic-bezier(.76,0,.24,1) both;
 }
 .ks-welcome-inner{width:min(100%,900px)}
 .ks-welcome-title,.ks-welcome-motto{font-family:Georgia,serif;font-weight:700;line-height:1.8;white-space:normal}
