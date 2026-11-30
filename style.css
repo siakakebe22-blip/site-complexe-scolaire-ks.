@@ -501,3 +501,31 @@ body::before{
     animation:none!important;opacity:1!important;transform:none!important
   }
 }
+
+
+/* KS — Transitions douces entre les pages (navigateurs compatibles) */
+@view-transition{
+  navigation:auto;
+}
+::view-transition-group(root){
+  animation-duration:.42s;
+  animation-timing-function:cubic-bezier(.2,.7,.25,1);
+}
+::view-transition-old(root){
+  animation:ks-page-out .22s ease both;
+}
+::view-transition-new(root){
+  animation:ks-page-in .38s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes ks-page-out{
+  to{opacity:0;filter:blur(2px);transform:translateY(-5px)}
+}
+@keyframes ks-page-in{
+  from{opacity:0;filter:blur(2px);transform:translateY(7px)}
+  to{opacity:1;filter:blur(0);transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root){animation:none!important}
+}
