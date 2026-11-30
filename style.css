@@ -433,3 +433,34 @@ html{scroll-behavior:smooth}
     opacity:1!important;filter:none!important
   }
 }
+
+
+/* KS — Écran d’accueil animé à l’ouverture de chaque page */
+body::before{
+  content:"COMPLEXE SCOLAIRE KS\\A TRAVAIL · RIGUEUR · RÉUSSITE";
+  white-space:pre-line;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-content:center;
+  padding:24px;
+  text-align:center;
+  color:#fff;
+  background:linear-gradient(135deg,#28183f 0%,#52377d 58%,#39245f 100%);
+  font-family:Georgia,serif;
+  font-size:clamp(21px,4vw,34px);
+  font-weight:700;
+  letter-spacing:1.5px;
+  line-height:2;
+  pointer-events:none;
+  animation:ks-welcome-screen 1.25s cubic-bezier(.76,0,.24,1) both;
+}
+@keyframes ks-welcome-screen{
+  0%{opacity:1;clip-path:inset(0 0 0 0)}
+  58%{opacity:1;clip-path:inset(0 0 0 0)}
+  100%{opacity:0;clip-path:inset(0 0 100% 0);visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{display:none!important;animation:none!important}
+}
