@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Administration des actualités | Complexe Scolaire KS</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="style.css?v=admin-supabase-1">
+<link rel="stylesheet" href="style.css?v=admin-direct-publish-1">
 <style>
 .admin-panel{max-width:850px;margin:30px auto;padding:26px;background:#fff;border:1px solid #e8e1ed;border-radius:12px;box-shadow:0 12px 35px #28183f0d}
 .admin-panel h2{font:27px Georgia,serif;color:#39245f;margin:0 0 12px}
@@ -33,7 +33,7 @@
 <div class="top"><span>Administration · Complexe Scolaire KS</span><span><a href="actualites.html">Voir les actualités publiques</a></span></div>
 <header class="navwrap"><nav class="nav" aria-label="Navigation principale"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo officiel du Complexe Scolaire KS"><span>COMPLEXE SCOLAIRE KS<small>ESPACE DE PUBLICATION</small></span></a><div class="links"><a href="index.html">Accueil</a><a href="actualites.html">Actualités publiques</a></div></nav></header>
 <main id="main-content">
-<section class="news-hero"><div class="intro-label">Espace sécurisé</div><h1>Administration des <em>actualités.</em></h1><p>Connectez-vous avec le compte administrateur autorisé pour préparer une publication et transférer vos photos ou vidéos depuis votre téléphone.</p></section>
+<section class="news-hero"><div class="intro-label">Espace sécurisé</div><h1>Administration des <em>actualités.</em></h1><p>Connectez-vous pour publier directement les actualités de l’établissement et transférer vos photos ou vidéos depuis votre téléphone.</p></section>
 <section class="admin-panel" id="login-panel">
 <h2>Connexion administrateur</h2>
 <p>Utilisez le compte autorisé de l’établissement. Votre mot de passe n’est jamais enregistré sur ce site.</p>
@@ -60,13 +60,11 @@
 <div class="admin-field"><label for="news-link">Lien complémentaire (facultatif)</label><input id="news-link" placeholder="admissions.html ou https://…"></div>
 <div class="admin-field"><label for="news-link-label">Texte du lien (facultatif)</label><input id="news-link-label" placeholder="En savoir plus"></div>
 </div>
-<div class="admin-actions"><button class="btn" type="submit" id="prepare-btn">Téléverser les médias et préparer</button></div>
+<div class="admin-actions"><button class="btn" type="submit" id="prepare-btn">Publier l’actualité</button></div>
 </form>
 <p id="editor-status" class="admin-status" role="status" aria-live="polite">Vos fichiers ne sont envoyés qu’après validation du formulaire.</p>
-<h2>Dernière étape : publier sur le site</h2>
-<p>Copiez le JSON généré, puis remplacez le contenu de <strong>actualites.json</strong> sur GitHub. La publication publique sera visible après le déploiement GitHub Pages.</p>
-<textarea id="admin-output" class="admin-output" rows="12" readonly placeholder="Le JSON prêt à publier apparaîtra ici."></textarea>
-<div class="admin-actions"><button class="btn" type="button" id="copy-btn" disabled>Copier le JSON</button><a class="btn" href="https://github.com/siakakebe22-blip/site-complexe-scolaire-ks./edit/main/actualites.json" target="_blank" rel="noopener">Ouvrir actualites.json sur GitHub</a></div>
+<h2>Publication directe</h2>
+<p>Après validation, l’actualité est enregistrée dans l’espace sécurisé du site et devient visible dans la rubrique Actualités. Aucune manipulation de fichier sur GitHub n’est nécessaire.</p>
 <p class="admin-note">Sécurité : le site utilise uniquement une clé publique Supabase. Les droits d’envoi et de suppression sont contrôlés par les règles du serveur. Ne publiez aucune donnée personnelle d’élève.</p>
 </section>
 </main>
@@ -115,22 +113,35 @@ async function upload(file,kind){
  return data.publicUrl;
 }
 $('news-form').addEventListener('submit',async e=>{
- e.preventDefault();const btn=$('prepare-btn');btn.disabled=true;say($('editor-status'),'Préparation et transfert des médias…');
+ e.preventDefault();const btn=$('prepare-btn');btn.disabled=true;say($('editor-status'),'Téléversement des médias et publication…');
  try{
   const imageFile=$('news-image-file').files[0],videoFile=$('news-video-file').files[0];
-  const image=await upload(imageFile,'image');say($('editor-status'),videoFile?'Photo transférée. Envoi de la vidéo…':'Médias transférés. Préparation du contenu…');
+  const image=await upload(imageFile,'image');
+  if(videoFile)say($('editor-status'),'Photo transférée. Envoi de la vidéo…');
   const video=await upload(videoFile,'video');
-  let entries=[];const response=await fetch('actualites.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Impossible de lire les actualités déjà publiées.');entries=await response.json();if(!Array.isArray(entries))throw new Error('Le fichier actualites.json a un format inattendu.');
   const title=$('news-title').value.trim(),link=$('news-link').value.trim();
   if(link&&!(/^(https:\/\/|[a-zA-Z0-9_./-]+$)/.test(link)))throw new Error('Le lien complémentaire doit être HTTPS ou un chemin interne simple.');
-  const item={id:'ks-'+Date.now(),date:$('news-date').value,category:$('news-category').value,title,excerpt:$('news-excerpt').value.trim(),content:$('news-content').value.trim()};
-  if(image){item.image=image;item.imageAlt=title;}if(video)item.video=video;if(link){item.link=link;item.linkLabel=$('news-link-label').value.trim()||'En savoir plus';}
-  entries.unshift(item);$('admin-output').value=JSON.stringify(entries,null,2);$('copy-btn').disabled=false;
-  say($('editor-status'),'Terminé : média(s) transféré(s) et JSON prêt. Copiez-le puis enregistrez actualites.json sur GitHub.','ok');
- }catch(error){say($('editor-status'),error.message||'Une erreur est survenue pendant le transfert.','error');}
+  const item={
+   id:'ks-'+crypto.randomUUID(),
+   published_on:$('news-date').value,
+   category:$('news-category').value,
+   title,
+   excerpt:$('news-excerpt').value.trim(),
+   content:$('news-content').value.trim(),
+   image_url:image,
+   image_alt:image?title:null,
+   video_url:video,
+   link_url:link||null,
+   link_label:link?($('news-link-label').value.trim()||'En savoir plus'):null,
+   published:true
+  };
+  const {error}=await supabase.from('site_news').insert(item);
+  if(error)throw error;
+  say($('editor-status'),'Actualité publiée avec succès ! Elle est maintenant disponible sur le site public.','ok');
+  $('news-form').reset();$('image-preview').innerHTML='';$('video-preview').innerHTML='';
+ }catch(error){say($('editor-status'),error.message||'La publication a échoué. Vérifiez votre connexion puis réessayez.','error');}
  finally{btn.disabled=false;}
 });
-$('copy-btn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('admin-output').value);say($('editor-status'),'JSON copié. Ouvrez GitHub et collez-le dans actualites.json.','ok');}catch(e){$('admin-output').focus();$('admin-output').select();say($('editor-status'),'Sélectionnez le JSON puis copiez-le.');}});
 supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');$('recovery-panel').classList.remove('admin-hidden');say($('recovery-status'),'Choisissez votre nouveau mot de passe.');return;}if(!recoveryMode)setTimeout(verifyAdmin,0);});
 verifyAdmin();
 </script>
