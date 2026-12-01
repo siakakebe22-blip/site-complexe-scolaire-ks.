@@ -20,6 +20,7 @@
 <main id="main-content">
 <section class="hero gallery-hero"><span class="eyebrow">La vie au Complexe Scolaire KS</span><h1>Notre école en images</h1><p>Un aperçu des lieux, des apprentissages et des moments qui font vivre notre communauté scolaire.</p></section>
 <section class="wrap gallery-intro"><div class="intro-label">Galerie officielle</div><h2>Des souvenirs et des moments à partager</h2><p class="lead">Cette galerie accueillera progressivement les photographies authentiques de notre établissement, de ses activités pédagogiques et de ses événements.</p><p class="gallery-note">Les cadres ci-dessous sont des emplacements réservés : aucune image illustrative n’est présentée comme une photographie réelle de l’école.</p></section>
+<section class="wrap gallery-sections gallery-featured-section" id="gallery-featured" hidden aria-label="Photographies à la une"><div class="gallery-live-head"><span class="intro-label">Sélection de l’administration</span><h2>À la une</h2><p>Les photographies mises en avant par l’établissement.</p></div><div id="gallery-featured-grid" class="gallery-photo-grid"></div></section>
 <section class="wrap gallery-sections" id="gallery-live" aria-label="Photographies publiées"><div class="gallery-live-head"><span class="intro-label">Photographies officielles</span><h2>La vie de notre établissement</h2><p id="gallery-status" role="status">Chargement des photographies…</p></div><div id="gallery-photo-grid" class="gallery-photo-grid"></div></section>
 <div class="gallery-lightbox" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Agrandissement de la photographie"><button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Fermer">×</button><img id="gallery-lightbox-image" alt=""><p id="gallery-lightbox-caption"></p></div>
 <section class="wrap gallery-sections" aria-label="Catégories de la galerie">
@@ -44,9 +45,19 @@ document.getElementById('gallery-lightbox-close').addEventListener('click',close
 lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!lightbox.hidden)closeLightbox();});
 
-function caption(name){return name.replace(/^\d+-[a-f0-9-]+-/,'').replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());}
+function caption(name){return name.replace(/^featured-/,'').replace(/^\d+-[a-f0-9-]+-/,'').replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());}
+function makePhotoCard(photo){
+ const card=document.createElement('figure');card.className='gallery-photo-card';
+ const img=document.createElement('img');img.src=photo.url;img.alt=photo.label+' — '+photo.caption;img.loading='lazy';
+ const fig=document.createElement('figcaption');const strong=document.createElement('strong');strong.textContent=photo.label;const small=document.createElement('small');small.textContent=photo.caption;fig.append(strong,small);
+ if(photo.featured){const mark=document.createElement('span');mark.className='gallery-featured-mark';mark.textContent='À LA UNE';fig.append(mark);}
+ card.append(img,fig);card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Agrandir : '+photo.label+' — '+photo.caption);
+ const openPhoto=()=>{lightboxImage.src=photo.url;lightboxImage.alt=img.alt;lightboxCaption.textContent=photo.label+' — '+photo.caption;lightbox.hidden=false;document.body.classList.add('gallery-lightbox-open');document.getElementById('gallery-lightbox-close').focus();};
+ card.addEventListener('click',openPhoto);card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto();}});
+ return card;
+}
 async function loadGallery(){
- let count=0;grid.innerHTML='';
+ const photos=[];grid.innerHTML='';
  for(const [folder,label] of categories){
   const {data,error}=await supabase.storage.from('site-media').list('gallery/'+folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
   if(error)continue;
@@ -54,16 +65,15 @@ async function loadGallery(){
    if(!file.name||file.name.startsWith('.'))continue;
    const path='gallery/'+folder+'/'+file.name;
    const {data:publicData}=supabase.storage.from('site-media').getPublicUrl(path);
-   const card=document.createElement('figure');card.className='gallery-photo-card';
-   const img=document.createElement('img');img.src=publicData.publicUrl;img.alt=label+' — '+caption(file.name);img.loading='lazy';
-   const fig=document.createElement('figcaption');const strong=document.createElement('strong');strong.textContent=label;const small=document.createElement('small');small.textContent=caption(file.name);fig.append(strong,small);card.append(img,fig);
-   card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Agrandir : '+label+' — '+caption(file.name));
-   const openPhoto=()=>{lightboxImage.src=publicData.publicUrl;lightboxImage.alt=img.alt;lightboxCaption.textContent=label+' — '+caption(file.name);lightbox.hidden=false;document.body.classList.add('gallery-lightbox-open');document.getElementById('gallery-lightbox-close').focus();};
-   card.addEventListener('click',openPhoto);card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto();}});
-   grid.append(card);count++;
+   photos.push({url:publicData.publicUrl,label,caption:caption(file.name),featured:file.name.startsWith('featured-'),createdAt:file.created_at||''});
   }
  }
- status.textContent=count?count+' photographie(s) officielle(s) publiée(s).':'Les photographies officielles seront ajoutées progressivement par l’administration.';
+ photos.sort((a,b)=>(Number(b.featured)-Number(a.featured))||String(b.createdAt).localeCompare(String(a.createdAt)));
+ const featuredGrid=document.getElementById('gallery-featured-grid'),featuredSection=document.getElementById('gallery-featured');
+ featuredGrid.innerHTML='';photos.filter(photo=>photo.featured).forEach(photo=>featuredGrid.append(makePhotoCard(photo)));
+ featuredSection.hidden=!photos.some(photo=>photo.featured);
+ photos.forEach(photo=>grid.append(makePhotoCard(photo)));
+ status.textContent=photos.length?photos.length+' photographie(s) officielle(s) publiée(s), des plus récentes aux plus anciennes.':'Les photographies officielles seront ajoutées progressivement par l’administration.';
 }
 loadGallery();
 </script>
