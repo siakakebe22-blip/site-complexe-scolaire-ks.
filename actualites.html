@@ -24,14 +24,18 @@ const supabase=createClient("https://gfhlbkluhboehdqzgkej.supabase.co","sb_publi
   if(/\\.(mp4|webm|ogg)$/i.test(u.pathname))return '<div class="news-video"><video controls playsinline preload="metadata"><source src="'+escapeHTML(u.href)+'"></video></div>';
   return '<p class="news-media-link"><a href="'+escapeHTML(u.href)+'" target="_blank" rel="noopener">Voir la vidéo →</a></p>';
  };
- supabase.from('site_news').select('id,published_on,category,title,excerpt,content,image_url,image_alt,video_url,link_url,link_label').eq('published',true).order('published_on',{ascending:false}).then(({data,error})=>{
+ supabase.from('site_news').select('id,published_on,created_at,category,title,excerpt,content,image_url,image_alt,video_url,link_url,link_label').eq('published',true).order('published_on',{ascending:false}).order('created_at',{ascending:false}).then(({data,error})=>{
   if(error)throw error;
   const items=(data||[]).map(row=>({...row,date:row.published_on,image:row.image_url,imageAlt:row.image_alt,video:row.video_url,link:row.link_url,linkLabel:row.link_label}));
   if(!items.length){target.innerHTML='<p class="news-loading">Aucune actualité publiée pour le moment.</p>';return;}
-  target.innerHTML=items.map(item=>{
+  target.innerHTML=items.map((item,index)=>{
    const link=safeLink(item.link),image=safeMedia(item.image),video=videoMarkup(item.video),date=item.date?new Date(item.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
    const picture=image?'<img class="news-image" src="'+escapeHTML(image.href)+'" alt="'+escapeHTML(item.imageAlt||item.title||'Illustration de l’actualité')+'" loading="lazy">':'';
-   return '<article class="news-feature"><div class="news-feature-mark">KS</div><div><span class="news-tag">'+escapeHTML(item.category||'Actualité')+(date?' · '+escapeHTML(date):'')+'</span><h3>'+escapeHTML(item.title)+'</h3>'+picture+'<p>'+escapeHTML(item.excerpt||item.content||'')+'</p>'+(item.content&&item.content!==item.excerpt?'<p>'+escapeHTML(item.content)+'</p>':'')+video+(link?'<a href="'+escapeHTML(link)+'">'+escapeHTML(item.linkLabel||'En savoir plus')+' →</a>':'')+'</div></article>';
+   const content=item.content&&item.content!==item.excerpt?'<p>'+escapeHTML(item.content)+'</p>':'';
+   if(index===0){
+    return '<article class="news-feature news-featured"><div class="news-feature-mark">KS</div><div><span class="news-spotlight">À LA UNE · DERNIÈRE PUBLICATION</span><br><span class="news-tag">'+escapeHTML(item.category||'Actualité')+(date?' · '+escapeHTML(date):'')+'</span><h3>'+escapeHTML(item.title)+'</h3>'+picture+'<p>'+escapeHTML(item.excerpt||item.content||'')+'</p>'+content+video+(link?'<a href="'+escapeHTML(link)+'">'+escapeHTML(item.linkLabel||'En savoir plus')+' →</a>':'')+'</div></article>';
+   }
+   return '<article class="news-archive-item"><div><span class="news-tag">'+escapeHTML(item.category||'Actualité')+(date?' · '+escapeHTML(date):'')+'</span><h3>'+escapeHTML(item.title)+'</h3>'+picture+'<p>'+escapeHTML(item.excerpt||item.content||'')+'</p>'+content+video+(link?'<a href="'+escapeHTML(link)+'">'+escapeHTML(item.linkLabel||'En savoir plus')+' →</a>':'')+'</div></article>';
   }).join('');
  }).catch(error=>{console.error('Erreur de chargement des actualités KS :',error);target.innerHTML='<p class="news-loading">Impossible de charger les actualités. Détail technique : '+escapeHTML(error?.message||error?.details||error?.hint||'erreur inconnue')+'</p>';});
 })();
