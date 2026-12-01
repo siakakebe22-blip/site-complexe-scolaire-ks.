@@ -889,3 +889,9 @@ body{min-width:0;overflow-x:hidden}
 .gallery-lightbox-close{position:absolute;right:18px;top:12px;border:1px solid rgba(255,255,255,.55);background:transparent;color:white;border-radius:50%;width:44px;height:44px;font-size:30px;line-height:1;cursor:pointer}
 body.gallery-lightbox-open{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.gallery-photo-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #28183f1b}}
+
+
+/* Sélection À la une et tri chronologique de la galerie */
+.gallery-featured-section[hidden]{display:none}
+.gallery-featured-section{padding-top:10px;padding-bottom:12px}
+.gallery-featured-mark{align-self:flex-start;margin-top:5px;padding:4px 8px;background:var(--gold);color:#28183f;border-radius:2px;font-size:10px;font-weight:800;letter-spacing:1px}
