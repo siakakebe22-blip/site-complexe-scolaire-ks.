@@ -33,6 +33,6 @@ const supabase=createClient("https://gfhlbkluhboehdqzgkej.supabase.co","sb_publi
    const picture=image?'<img class="news-image" src="'+escapeHTML(image.href)+'" alt="'+escapeHTML(item.imageAlt||item.title||'Illustration de l’actualité')+'" loading="lazy">':'';
    return '<article class="news-feature"><div class="news-feature-mark">KS</div><div><span class="news-tag">'+escapeHTML(item.category||'Actualité')+(date?' · '+escapeHTML(date):'')+'</span><h3>'+escapeHTML(item.title)+'</h3>'+picture+'<p>'+escapeHTML(item.excerpt||item.content||'')+'</p>'+(item.content&&item.content!==item.excerpt?'<p>'+escapeHTML(item.content)+'</p>':'')+video+(link?'<a href="'+escapeHTML(link)+'">'+escapeHTML(item.linkLabel||'En savoir plus')+' →</a>':'')+'</div></article>';
   }).join('');
- }).catch(()=>{target.innerHTML='<p class="news-loading">Les actualités ne peuvent pas être chargées pour le moment. Merci de réessayer plus tard.</p>';});
+ }).catch(error=>{console.error('Erreur de chargement des actualités KS :',error);target.innerHTML='<p class="news-loading">Impossible de charger les actualités. Détail technique : '+escapeHTML(error?.message||error?.details||error?.hint||'erreur inconnue')+'</p>';});
 })();
 </script></body></html>
