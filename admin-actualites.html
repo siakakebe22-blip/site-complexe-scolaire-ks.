@@ -63,6 +63,7 @@
 <div class="admin-actions"><button class="btn" type="submit" id="prepare-btn">Publier l’actualité</button></div>
 </form>
 <p id="editor-status" class="admin-status" role="status" aria-live="polite">Vos fichiers ne sont envoyés qu’après validation du formulaire.</p>
+<section id="news-management" style="margin-top:32px"><h2>Gérer les actualités publiées</h2><p>Modifiez le texte d’une publication ou retirez-la du site public.</p><div id="news-list" aria-live="polite">Chargement des publications…</div></section>
 <h2>Publication directe</h2>
 <p>Après validation, l’actualité est enregistrée dans l’espace sécurisé du site et devient visible dans la rubrique Actualités. Aucune manipulation de fichier sur GitHub n’est nécessaire.</p>
 <p class="admin-note">Sécurité : le site utilise uniquement une clé publique Supabase. Les droits d’envoi et de suppression sont contrôlés par les règles du serveur. Ne publiez aucune donnée personnelle d’élève.</p>
@@ -76,14 +77,14 @@ const SUPABASE_KEY='sb_publishable_ztP6Djaiwx5QCpnZh87tsQ_dvGYER4f';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const loginPanel=$('login-panel'),editorPanel=$('editor-panel');
-let currentUser=null;let recoveryMode=false;
+let currentUser=null;let recoveryMode=false;let editingNewsId=null;let cachedNews=[];
 const say=(el,message,type='')=>{el.textContent=message;el.className='admin-status'+(type?' '+type:'');};
 async function verifyAdmin(){
  const {data:{user},error}=await supabase.auth.getUser();
  if(error||!user){currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');return;}
  const {data,error:checkError}=await supabase.from('site_admins').select('user_id').eq('user_id',user.id).maybeSingle();
  if(checkError||!data){await supabase.auth.signOut();currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');say($('login-status'),'Ce compte ne possède pas les droits administrateur.','error');return;}
- currentUser=user;$('admin-account').textContent='Connecté : '+user.email;
+ currentUser=user;$('admin-account').textContent='Connecté : '+user.email;loadNews();
  loginPanel.classList.add('admin-hidden');editorPanel.classList.remove('admin-hidden');
 }
 $('forgot-password-btn').addEventListener('click',async()=>{const email=$('admin-email').value.trim();if(!email){say($('login-status'),'Saisissez d’abord votre adresse e-mail.','error');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./admin-actualites.html'});if(error){say($('login-status'),'Impossible d’envoyer le lien de réinitialisation. Vérifiez la configuration e-mail Supabase.','error');return;}say($('login-status'),'Si cette adresse est autorisée, un lien de réinitialisation vient d’être envoyé. Consultez votre boîte e-mail et vos courriers indésirables.','ok');});
@@ -100,6 +101,44 @@ function previewFile(input,target,isVideo){
  input.addEventListener('change',()=>{target.innerHTML='';const file=input.files[0];if(!file)return;const url=URL.createObjectURL(file);const el=document.createElement(isVideo?'video':'img');el.src=url;if(isVideo){el.controls=true;el.playsInline=true;el.style.maxWidth='100%';el.style.maxHeight='220px';}else{el.alt='Aperçu de la photo sélectionnée';}target.appendChild(el);});
 }
 previewFile($('news-image-file'),$('image-preview'),false);previewFile($('news-video-file'),$('video-preview'),true);
+async function loadNews(){
+ const box=$('news-list');if(!box||!currentUser)return;
+ box.textContent='Chargement des publications…';
+ const {data,error}=await supabase.from('site_news').select('id,published_on,category,title,excerpt,content,image_url,image_alt,video_url,link_url,link_label,published').order('published_on',{ascending:false}).order('created_at',{ascending:false});
+ if(error){box.textContent='Impossible de charger les actualités : '+error.message;return;}
+ cachedNews=data||[];box.innerHTML='';
+ if(!cachedNews.length){box.textContent='Aucune actualité enregistrée.';return;}
+ cachedNews.forEach(item=>{
+  const card=document.createElement('article');card.style.cssText='border:1px solid #e5ddea;border-radius:9px;padding:14px;margin:12px 0;background:#fff';
+  const title=document.createElement('h3');title.textContent=item.title;title.style.cssText='margin:0 0 6px;color:#39245f';
+  const meta=document.createElement('p');meta.textContent=(item.published_on||'')+' · '+(item.category||'')+' · '+(item.published?'En ligne':'Masquée');
+  const edit=document.createElement('button');edit.type='button';edit.className='btn';edit.textContent='Modifier';edit.addEventListener('click',()=>editNews(item.id));
+  const del=document.createElement('button');del.type='button';del.className='btn';del.textContent='Retirer';del.style.marginLeft='8px';del.addEventListener('click',()=>deleteNews(item.id));
+  card.append(title,meta,edit,del);box.appendChild(card);
+ });
+}
+function editNews(id){
+ const item=cachedNews.find(n=>n.id===id);if(!item)return;
+ editingNewsId=id;
+ $('news-title').value=item.title||'';$('news-date').value=item.published_on||'';
+ $('news-category').value=item.category||'Information';$('news-excerpt').value=item.excerpt||'';
+ $('news-content').value=item.content||'';$('news-link').value=item.link_url||'';
+ $('news-link-label').value=item.link_label||'';
+ $('news-image-file').value='';$('news-video-file').value='';
+ $('image-preview').textContent=item.image_url?'Photo actuelle conservée (sélectionnez une nouvelle photo pour la remplacer).':'Aucune photo.';
+ $('video-preview').textContent=item.video_url?'Vidéo actuelle conservée (sélectionnez une nouvelle vidéo pour la remplacer).':'Aucune vidéo.';
+ $('prepare-btn').textContent='Enregistrer les modifications';
+ say($('editor-status'),'Modification de : '+item.title);
+ $('news-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function deleteNews(id){
+ const item=cachedNews.find(n=>n.id===id);if(!item)return;
+ if(!confirm('Retirer cette actualité du site public ? Cette action supprime sa publication.'))return;
+ const {error}=await supabase.from('site_news').delete().eq('id',id);
+ if(error){say($('editor-status'),'Suppression impossible : '+error.message,'error');return;}
+ if(editingNewsId===id){editingNewsId=null;$('news-form').reset();$('prepare-btn').textContent='Publier l’actualité';}
+ say($('editor-status'),'Actualité retirée du site public.','ok');await loadNews();
+}
 function safeName(name){return name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90)||'media';}
 async function upload(file,kind){
  if(!file)return null;
@@ -135,9 +174,20 @@ $('news-form').addEventListener('submit',async e=>{
    link_label:link?($('news-link-label').value.trim()||'En savoir plus'):null,
    published:true
   };
-  const {error}=await supabase.from('site_news').insert(item);
+  let result;
+  if(editingNewsId){
+   const {error}=await supabase.from('site_news').update({...item,id:undefined,image_url:image||cachedNews.find(n=>n.id===editingNewsId)?.image_url||null,image_alt:image?title:(cachedNews.find(n=>n.id===editingNewsId)?.image_alt||null),video_url:video||cachedNews.find(n=>n.id===editingNewsId)?.video_url||null}).eq('id',editingNewsId);
+   if(error)throw error;
+   result='Actualité modifiée avec succès.';
+   editingNewsId=null;$('prepare-btn').textContent='Publier l’actualité';
+  }else{
+   const {error}=await supabase.from('site_news').insert(item);
+   if(error)throw error;
+   result='Actualité publiée avec succès ! Elle est maintenant disponible sur le site public.';
+  }
   if(error)throw error;
-  say($('editor-status'),'Actualité publiée avec succès ! Elle est maintenant disponible sur le site public.','ok');
+  say($('editor-status'),result,'ok');
+  await loadNews();
   $('news-form').reset();$('image-preview').innerHTML='';$('video-preview').innerHTML='';
  }catch(error){say($('editor-status'),error.message||'La publication a échoué. Vérifiez votre connexion puis réessayez.','error');}
  finally{btn.disabled=false;}
