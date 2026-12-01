@@ -757,3 +757,23 @@ body{min-width:0;overflow-x:hidden}
   .wrap{padding-left:15px;padding-right:15px}
   .footer{padding-left:14px;padding-right:14px}
 }
+
+
+/* Formulaire de contact — mise en page accessible et responsive */
+.contact-form-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
+.contact-form-intro h2{font:clamp(29px,3.5vw,40px)/1.2 Georgia,serif;color:var(--violet);margin:12px 0}
+.contact-form-intro p{color:var(--muted);max-width:390px}
+.contact-form{min-width:0;padding:clamp(18px,3vw,30px);border:1px solid #e9e2f0;border-radius:10px;background:#fff;box-shadow:0 12px 32px #28183f0a}
+.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.form-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form-field-full{grid-column:1/-1}
+.form-field label{font-weight:700;color:var(--violet);font-size:14px}
+.form-field input,.form-field select,.form-field textarea{width:100%;min-width:0;border:1px solid #dcd3e5;border-radius:5px;padding:12px 13px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.form-field textarea{resize:vertical;min-height:130px}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:3px solid #d7ad5260;border-color:#a77a26}
+.contact-submit{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:20px}
+.contact-form-note,.contact-form-status{font-size:13px;color:var(--muted);margin:14px 0 0}
+.contact-form-status{color:var(--violet);font-weight:700}
+@media(max-width:850px){.contact-form-section{grid-template-columns:minmax(0,1fr);gap:22px}.contact-form-intro p{max-width:680px}}
+@media(max-width:520px){.contact-form-section{padding-left:16px;padding-right:16px}.contact-form{padding:17px}.contact-form-grid{grid-template-columns:minmax(0,1fr);gap:14px}.form-field-full{grid-column:auto}.contact-submit{width:100%;text-align:center}.form-field input,.form-field select,.form-field textarea{font-size:16px}}
+@media(max-width:360px){.contact-form{padding:13px}.contact-form-note{font-size:12px}}
