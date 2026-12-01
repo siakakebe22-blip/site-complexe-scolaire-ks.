@@ -140,13 +140,17 @@ $('home-photo-form').addEventListener('submit',async e=>{
   if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error('Format non autorisé. Utilisez JPG, PNG, WebP ou GIF.');
   const extension=file.type==='image/jpeg'?'jpg':file.type.split('/')[1],path='home/'+slot+'-'+Date.now()+'-'+crypto.randomUUID()+'.'+extension;
   say($('home-photo-status'),'Transfert de la nouvelle photo…');
-  const {error:uploadError}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,cacheControl:'60',upsert:false});
+  const {data:uploaded,error:uploadError}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,cacheControl:'60',upsert:false});
   if(uploadError)throw uploadError;
-  const {data:oldFiles}=await supabase.storage.from('site-media').list('home',{limit:100});
-  const oldPaths=(oldFiles||[]).filter(item=>item.name&&item.name.startsWith(slot+'-')&&item.name!==path).map(item=>'home/'+item.name);
+  if(!uploaded?.path)throw new Error('Le transfert a été accepté, mais le chemin du fichier n’a pas été confirmé. Rechargez la page avant de réessayer.');
+  const {data:storedFiles,error:listError}=await supabase.storage.from('site-media').list('home',{limit:100,sortBy:{column:'created_at',order:'desc'}});
+  if(listError)throw new Error('Photo transférée, mais vérification impossible : '+listError.message+'. Ne renvoyez pas la photo tout de suite.');
+  const saved=(storedFiles||[]).some(item=>item.name===uploaded.path.split('/').pop());
+  if(!saved)throw new Error('Le transfert a été accepté, mais la photo est introuvable dans le dossier d’accueil. Ne recommencez pas le transfert : contactez-nous avec cette capture.');
+  const oldPaths=(storedFiles||[]).filter(item=>item.name&&item.name.startsWith(slot+'-')&&item.name!==uploaded.path.split('/').pop()).map(item=>'home/'+item.name);
   let cleanupWarning='';if(oldPaths.length){const {error:removeError}=await supabase.storage.from('site-media').remove(oldPaths);if(removeError)cleanupWarning=' La nouvelle photo est en place, mais une ancienne copie n’a pas pu être nettoyée.';}
   $('home-photo-form').reset();$('home-photo-preview').innerHTML='';
-  say($('home-photo-status'),'Photo de l’accueil mise à jour avec succès.'+cleanupWarning,'ok');await loadHomepagePhotoAdmin();
+  say($('home-photo-status'),'Photo transférée et vérifiée dans le stockage.'+cleanupWarning,'ok');await loadHomepagePhotoAdmin();
  }catch(error){say($('home-photo-status'),error.message||'Le transfert a échoué.','error');}
  finally{btn.disabled=false;}
 });
