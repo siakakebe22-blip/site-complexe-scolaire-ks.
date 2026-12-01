@@ -1,50 +1,133 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administration des actualités | Complexe Scolaire KS</title><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="stylesheet" href="style.css?v=admin-media-2"></head><body>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration des actualités | Complexe Scolaire KS</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css?v=admin-supabase-1">
+<style>
+.admin-panel{max-width:850px;margin:30px auto;padding:26px;background:#fff;border:1px solid #e8e1ed;border-radius:12px;box-shadow:0 12px 35px #28183f0d}
+.admin-panel h2{font:27px Georgia,serif;color:#39245f;margin:0 0 12px}
+.admin-panel p{color:#6e6877}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admin-field{display:flex;flex-direction:column;gap:7px}
+.admin-field.full{grid-column:1/-1}
+.admin-field label{font-weight:700;color:#39245f}
+.admin-field input,.admin-field textarea,.admin-field select{width:100%;padding:12px;border:1px solid #d9d1e1;border-radius:6px;font:inherit;background:#fff}
+.admin-field small{font-size:12px;color:#6e6877}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.admin-status{padding:10px 12px;border-radius:6px;background:#f6f2fa;min-height:42px;overflow-wrap:anywhere}
+.admin-status.error{background:#fff0ef;color:#9b2820}
+.admin-status.ok{background:#edf8f0;color:#176b36}
+.admin-hidden{display:none!important}
+.admin-file{padding:16px;border:1px dashed #b9a9c8;border-radius:8px;background:#fcfaff}
+.admin-output{width:100%;padding:12px;border:1px solid #d9d1e1;border-radius:6px;font:13px monospace}
+.admin-preview img{max-width:100%;max-height:220px;object-fit:contain}
+.admin-note{font-size:13px}
+@media(max-width:600px){.admin-panel{margin:18px 12px;padding:18px}.admin-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
 <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 <div class="top"><span>Administration · Complexe Scolaire KS</span><span><a href="actualites.html">Voir les actualités publiques</a></span></div>
 <header class="navwrap"><nav class="nav" aria-label="Navigation principale"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo officiel du Complexe Scolaire KS"><span>COMPLEXE SCOLAIRE KS<small>ESPACE DE PUBLICATION</small></span></a><div class="links"><a href="index.html">Accueil</a><a href="actualites.html">Actualités publiques</a></div></nav></header>
-<main id="main-content"><section class="news-hero"><div class="intro-label">Outil de publication</div><h1>Ajouter une <em>actualité.</em></h1><p>Préparez une annonce avec ce formulaire, puis publiez-la depuis le compte GitHub autorisé de l’établissement.</p></section>
-<section class="wrap admin-news-layout"><div class="admin-news-warning"><strong>Publication sécurisée</strong><p>Ce site est hébergé sur GitHub Pages. Le formulaire prépare le contenu, mais ne publie pas directement. Seuls les membres autorisés du dépôt GitHub peuvent enregistrer une actualité sur le site. Ne partagez jamais votre mot de passe ou un jeton d’accès.</p></div>
-<form id="admin-news-form" class="contact-form"><div class="contact-form-grid">
-<div class="form-field form-field-full"><label for="news-title">Titre de l’actualité *</label><input id="news-title" required maxlength="110" placeholder="Ex. Réunion d’information des parents"></div>
-<div class="form-field"><label for="news-date">Date de publication *</label><input id="news-date" type="date" required value="2026-12-01"></div>
-<div class="form-field"><label for="news-category">Rubrique *</label><select id="news-category" required><option>Information</option><option>Admissions</option><option>Vie scolaire</option><option>Événement</option><option>Apprentissages</option></select></div>
-<div class="form-field form-field-full"><label for="news-excerpt">Résumé affiché dans la liste *</label><textarea id="news-excerpt" required maxlength="300" rows="3" placeholder="Un résumé clair en quelques phrases."></textarea></div>
-<div class="form-field form-field-full"><label for="news-content">Texte complet *</label><textarea id="news-content" required rows="6" placeholder="Rédigez l’annonce complète."></textarea></div>
-<div class="form-field form-field-full"><label for="news-image">Adresse de l’image (facultatif)</label><input id="news-image" type="url" inputmode="url" placeholder="https://…/photo.jpg"><small>Utilisez une image déjà hébergée en ligne (HTTPS). Formats conseillés : JPG, PNG ou WebP.</small></div>
-<div class="form-field form-field-full"><label for="news-image-alt">Description de l’image (accessibilité)</label><input id="news-image-alt" maxlength="160" placeholder="Ex. Les élèves lors d’une activité scolaire"></div>
-<div class="form-field form-field-full"><label for="news-video">Adresse de la vidéo (facultatif)</label><input id="news-video" type="url" inputmode="url" placeholder="Lien YouTube, Vimeo ou fichier MP4 HTTPS"><small>Les liens YouTube, Vimeo et les vidéos MP4/WebM hébergées en HTTPS sont acceptés.</small></div>
-<div class="form-field form-field-full"><div class="admin-media-preview" id="admin-media-preview"><span>Aperçu des médias après saisie des liens.</span></div></div>\n<div class="form-field"><label for="news-link">Lien complémentaire (facultatif)</label><input id="news-link" placeholder="admissions.html ou https://…"></div>
-<div class="form-field"><label for="news-link-label">Texte du lien (facultatif)</label><input id="news-link-label" placeholder="En savoir plus"></div>
-</div><button class="btn contact-submit" type="submit">Préparer l’actualité</button><p class="contact-form-note">Les champs marqués d’un * sont obligatoires. N’ajoutez pas de données personnelles d’élèves.</p><p id="admin-news-status" class="contact-form-status" role="status" aria-live="polite"></p></form>
-<section class="admin-news-publish"><h2>Étape finale : publier</h2><ol><li>Appuyez sur « Préparer l’actualité ».</li><li>Copiez le bloc JSON généré.</li><li>Ouvrez le fichier des actualités dans GitHub avec le compte autorisé.</li><li>Remplacez son contenu par le nouveau tableau JSON complet, puis validez le changement avec un message de commit.</li><li>Après la publication GitHub Pages, l’annonce apparaîtra sur la page Actualités.</li></ol><textarea id="admin-news-output" rows="12" readonly aria-label="Contenu JSON à copier" placeholder="Le contenu prêt à publier apparaîtra ici."></textarea><div class="admin-news-actions"><button class="btn" type="button" id="admin-news-copy" disabled>Copier le contenu</button><a class="btn btn-light" href="https://github.com/siakakebe22-blip/site-complexe-scolaire-ks./edit/main/actualites.json" target="_blank" rel="noopener">Ouvrir le fichier dans GitHub</a></div><p class="contact-form-note">La publication n’est terminée qu’après l’enregistrement du fichier dans GitHub. Le compte GitHub doit avoir les droits d’écriture sur le dépôt.</p></section>
-</section></main>
-<footer class="footer"><p><strong>COMPLEXE SCOLAIRE KS</strong></p><p>Outil réservé à la préparation des publications de l’établissement.</p><p><a href="actualites.html">Retour aux actualités publiques</a></p></footer>
-<script>
-(function(){
- const form=document.getElementById('admin-news-form'), output=document.getElementById('admin-news-output'), status=document.getElementById('admin-news-status'), copy=document.getElementById('admin-news-copy');
- let entries=[];
- const mediaPreview=document.getElementById('admin-media-preview');
- function refreshMediaPreview(){
-  const image=document.getElementById('news-image').value.trim(),video=document.getElementById('news-video').value.trim();
-  mediaPreview.innerHTML='';
-  if(image&&/^https:\/\//i.test(image)){const img=document.createElement('img');img.src=image;img.alt='Aperçu de l’image';img.loading='lazy';img.onerror=()=>{mediaPreview.textContent='Image non accessible. Vérifiez son adresse.'};mediaPreview.appendChild(img);}
-  if(video&&/^https:\/\//i.test(video)){const p=document.createElement('p');p.textContent='Vidéo ajoutée : '+video;mediaPreview.appendChild(p);}
-  if(!image&&!video)mediaPreview.textContent='Aperçu des médias après saisie des liens.';
- }
- document.getElementById('news-image').addEventListener('input',refreshMediaPreview);
- document.getElementById('news-video').addEventListener('input',refreshMediaPreview);
-
- form.addEventListener('submit',async function(event){
-  event.preventDefault();
-  const title=document.getElementById('news-title').value.trim(),date=document.getElementById('news-date').value,category=document.getElementById('news-category').value,excerpt=document.getElementById('news-excerpt').value.trim(),content=document.getElementById('news-content').value.trim(),link=document.getElementById('news-link').value.trim(),linkLabel=document.getElementById('news-link-label').value.trim(),image=document.getElementById('news-image').value.trim(),imageAlt=document.getElementById('news-image-alt').value.trim(),video=document.getElementById('news-video').value.trim();
-  if(!title||!date||!excerpt||!content){status.textContent='Veuillez remplir tous les champs obligatoires.';return;}
-  if(link && !(/^(https:\/\/|[a-zA-Z0-9_./-]+$)/.test(link))){status.textContent='Le lien doit être une adresse HTTPS ou un chemin interne simple.';return;}
-  if(image && !/^https:\/\//i.test(image)){status.textContent='L’image doit être hébergée sur une adresse HTTPS.';return;}\n  if(video && !/^https:\/\//i.test(video)){status.textContent='La vidéo doit être accessible avec une adresse HTTPS.';return;}\n  try{const response=await fetch('actualites.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error();entries=await response.json();}catch(e){status.textContent='Impossible de charger les actualités actuelles. Réessayez plus tard.';return;}
-  const item={id:'ks-'+Date.now(),date,category,title,excerpt,content};
-  if(link){item.link=link;item.linkLabel=linkLabel||'En savoir plus';}
-  if(image){item.image=image;item.imageAlt=imageAlt||title;}\n  if(video)item.video=video;\n  entries.unshift(item);output.value=JSON.stringify(entries,null,2);copy.disabled=false;status.textContent='Actualité préparée. Copiez le JSON puis enregistrez-le dans GitHub pour publier.';
- });
- copy.addEventListener('click',async function(){try{await navigator.clipboard.writeText(output.value);status.textContent='Contenu copié. Collez-le dans le fichier actualites.json sur GitHub.';}catch(e){output.focus();output.select();status.textContent='Sélectionnez le contenu puis utilisez Copier.';}});
-})();
-</script></body></html>
+<main id="main-content">
+<section class="news-hero"><div class="intro-label">Espace sécurisé</div><h1>Administration des <em>actualités.</em></h1><p>Connectez-vous avec le compte administrateur autorisé pour préparer une publication et transférer vos photos ou vidéos depuis votre téléphone.</p></section>
+<section class="admin-panel" id="login-panel">
+<h2>Connexion administrateur</h2>
+<p>Utilisez le compte autorisé de l’établissement. Votre mot de passe n’est jamais enregistré sur ce site.</p>
+<form id="login-form" class="admin-grid">
+<div class="admin-field full"><label for="admin-email">Adresse e-mail</label><input id="admin-email" type="email" autocomplete="username" value="siakakebe24@gmail.com" required></div>
+<div class="admin-field full"><label for="admin-password">Mot de passe</label><input id="admin-password" type="password" autocomplete="current-password" required></div>
+<div class="admin-field full"><button class="btn" type="submit">Se connecter</button></div>
+</form>
+<p id="login-status" class="admin-status" role="status" aria-live="polite">Connexion sécurisée par Supabase.</p>
+</section>
+<section class="admin-panel admin-hidden" id="editor-panel">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Nouvelle actualité</h2><p id="admin-account"></p></div><button class="btn" id="logout-btn" type="button">Se déconnecter</button></div>
+<form id="news-form">
+<div class="admin-grid">
+<div class="admin-field full"><label for="news-title">Titre de l’actualité *</label><input id="news-title" maxlength="110" required placeholder="Ex. Réunion d’information des parents"></div>
+<div class="admin-field"><label for="news-date">Date de publication *</label><input id="news-date" type="date" required value="2026-12-01"></div>
+<div class="admin-field"><label for="news-category">Rubrique *</label><select id="news-category"><option>Information</option><option>Admissions</option><option>Vie scolaire</option><option>Événement</option><option>Apprentissages</option></select></div>
+<div class="admin-field full"><label for="news-excerpt">Résumé *</label><textarea id="news-excerpt" rows="3" maxlength="300" required></textarea></div>
+<div class="admin-field full"><label for="news-content">Texte complet *</label><textarea id="news-content" rows="6" required></textarea></div>
+<div class="admin-field full admin-file"><label for="news-image-file">Ajouter une photo depuis le téléphone</label><input id="news-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPG, PNG, WebP ou GIF · maximum 50 Mo. La photo sera transférée vers le stockage du site.</small><div id="image-preview" class="admin-preview"></div></div>
+<div class="admin-field full admin-file"><label for="news-video-file">Ajouter une vidéo depuis le téléphone</label><input id="news-video-file" type="file" accept="video/mp4,video/webm,video/quicktime"><small>MP4, WebM ou MOV · maximum 50 Mo. Pour les vidéos plus lourdes, utiliser un hébergement vidéo externe.</small><div id="video-preview" class="admin-preview"></div></div>
+<div class="admin-field"><label for="news-link">Lien complémentaire (facultatif)</label><input id="news-link" placeholder="admissions.html ou https://…"></div>
+<div class="admin-field"><label for="news-link-label">Texte du lien (facultatif)</label><input id="news-link-label" placeholder="En savoir plus"></div>
+</div>
+<div class="admin-actions"><button class="btn" type="submit" id="prepare-btn">Téléverser les médias et préparer</button></div>
+</form>
+<p id="editor-status" class="admin-status" role="status" aria-live="polite">Vos fichiers ne sont envoyés qu’après validation du formulaire.</p>
+<h2>Dernière étape : publier sur le site</h2>
+<p>Copiez le JSON généré, puis remplacez le contenu de <strong>actualites.json</strong> sur GitHub. La publication publique sera visible après le déploiement GitHub Pages.</p>
+<textarea id="admin-output" class="admin-output" rows="12" readonly placeholder="Le JSON prêt à publier apparaîtra ici."></textarea>
+<div class="admin-actions"><button class="btn" type="button" id="copy-btn" disabled>Copier le JSON</button><a class="btn" href="https://github.com/siakakebe22-blip/site-complexe-scolaire-ks./edit/main/actualites.json" target="_blank" rel="noopener">Ouvrir actualites.json sur GitHub</a></div>
+<p class="admin-note">Sécurité : le site utilise uniquement une clé publique Supabase. Les droits d’envoi et de suppression sont contrôlés par les règles du serveur. Ne publiez aucune donnée personnelle d’élève.</p>
+</section>
+</main>
+<footer class="footer"><p><strong>COMPLEXE SCOLAIRE KS</strong></p><p>Administration des publications de l’établissement.</p><p><a href="actualites.html">Retour aux actualités publiques</a></p></footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+const SUPABASE_URL='https://gfhlbkluhboehdqzgkej.supabase.co';
+const SUPABASE_KEY='sb_publishable_ztP6Djaiwx5QCpnZh87tsQ_dvGYER4f';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const loginPanel=$('login-panel'),editorPanel=$('editor-panel');
+let currentUser=null;
+const say=(el,message,type='')=>{el.textContent=message;el.className='admin-status'+(type?' '+type:'');};
+async function verifyAdmin(){
+ const {data:{user},error}=await supabase.auth.getUser();
+ if(error||!user){currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');return;}
+ const {data,error:checkError}=await supabase.from('site_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(checkError||!data){await supabase.auth.signOut();currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');say($('login-status'),'Ce compte ne possède pas les droits administrateur.','error');return;}
+ currentUser=user;$('admin-account').textContent='Connecté : '+user.email;
+ loginPanel.classList.add('admin-hidden');editorPanel.classList.remove('admin-hidden');
+}
+$('login-form').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=e.submitter;btn.disabled=true;say($('login-status'),'Vérification du compte…');
+ const {error}=await supabase.auth.signInWithPassword({email:$('admin-email').value.trim(),password:$('admin-password').value});
+ btn.disabled=false;
+ if(error){say($('login-status'),'Connexion impossible. Vérifiez l’adresse et le mot de passe, puis réessayez.','error');return;}
+ $('admin-password').value='';await verifyAdmin();
+});
+$('logout-btn').addEventListener('click',async()=>{await supabase.auth.signOut();currentUser=null;editorPanel.classList.add('admin-hidden');loginPanel.classList.remove('admin-hidden');say($('login-status'),'Vous êtes déconnecté.');});
+function previewFile(input,target,isVideo){
+ input.addEventListener('change',()=>{target.innerHTML='';const file=input.files[0];if(!file)return;const url=URL.createObjectURL(file);const el=document.createElement(isVideo?'video':'img');el.src=url;if(isVideo){el.controls=true;el.playsInline=true;el.style.maxWidth='100%';el.style.maxHeight='220px';}else{el.alt='Aperçu de la photo sélectionnée';}target.appendChild(el);});
+}
+previewFile($('news-image-file'),$('image-preview'),false);previewFile($('news-video-file'),$('video-preview'),true);
+function safeName(name){return name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90)||'media';}
+async function upload(file,kind){
+ if(!file)return null;
+ if(file.size>50*1024*1024)throw new Error('Le fichier dépasse la limite de 50 Mo.');
+ const allowed=kind==='image'?['image/jpeg','image/png','image/webp','image/gif']:['video/mp4','video/webm','video/quicktime'];
+ if(!allowed.includes(file.type))throw new Error('Format de fichier non autorisé.');
+ const path='news/'+currentUser.id+'/'+Date.now()+'-'+crypto.randomUUID()+'-'+safeName(file.name);
+ const {error}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw error;
+ const {data}=supabase.storage.from('site-media').getPublicUrl(path);
+ return data.publicUrl;
+}
+$('news-form').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('prepare-btn');btn.disabled=true;say($('editor-status'),'Préparation et transfert des médias…');
+ try{
+  const imageFile=$('news-image-file').files[0],videoFile=$('news-video-file').files[0];
+  const image=await upload(imageFile,'image');say($('editor-status'),videoFile?'Photo transférée. Envoi de la vidéo…':'Médias transférés. Préparation du contenu…');
+  const video=await upload(videoFile,'video');
+  let entries=[];const response=await fetch('actualites.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Impossible de lire les actualités déjà publiées.');entries=await response.json();if(!Array.isArray(entries))throw new Error('Le fichier actualites.json a un format inattendu.');
+  const title=$('news-title').value.trim(),link=$('news-link').value.trim();
+  if(link&&!(/^(https:\/\/|[a-zA-Z0-9_./-]+$)/.test(link)))throw new Error('Le lien complémentaire doit être HTTPS ou un chemin interne simple.');
+  const item={id:'ks-'+Date.now(),date:$('news-date').value,category:$('news-category').value,title,excerpt:$('news-excerpt').value.trim(),content:$('news-content').value.trim()};
+  if(image){item.image=image;item.imageAlt=title;}if(video)item.video=video;if(link){item.link=link;item.linkLabel=$('news-link-label').value.trim()||'En savoir plus';}
+  entries.unshift(item);$('admin-output').value=JSON.stringify(entries,null,2);$('copy-btn').disabled=false;
+  say($('editor-status'),'Terminé : média(s) transféré(s) et JSON prêt. Copiez-le puis enregistrez actualites.json sur GitHub.','ok');
+ }catch(error){say($('editor-status'),error.message||'Une erreur est survenue pendant le transfert.','error');}
+ finally{btn.disabled=false;}
+});
+$('copy-btn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('admin-output').value);say($('editor-status'),'JSON copié. Ouvrez GitHub et collez-le dans actualites.json.','ok');}catch(e){$('admin-output').focus();$('admin-output').select();say($('editor-status'),'Sélectionnez le JSON puis copiez-le.');}});
+supabase.auth.onAuthStateChange(()=>{setTimeout(verifyAdmin,0);});
+verifyAdmin();
+</script>
+</body></html>
