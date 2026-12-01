@@ -63,6 +63,17 @@
 <div class="admin-actions"><button class="btn" type="submit" id="prepare-btn">Publier l’actualité</button></div>
 </form>
 <p id="editor-status" class="admin-status" role="status" aria-live="polite">Vos fichiers ne sont envoyés qu’après validation du formulaire.</p>
+<section id="homepage-photo-management" style="margin-top:32px;border-top:1px solid #e8e0ee;padding-top:26px">
+<h2>Modifier les photos de l’accueil</h2>
+<p>Remplacez les images visibles sur la page d’accueil depuis votre téléphone. Chaque emplacement est indépendant : changer une photo ne modifie pas les autres.</p>
+<form id="home-photo-form" class="admin-grid">
+<div class="admin-field full"><label for="home-photo-slot">Photo à remplacer *</label><select id="home-photo-slot"><option value="hero">Grande photo principale</option><option value="buildings">La cour et les bâtiments</option><option value="classrooms">Les salles de classe</option><option value="life">La vie scolaire</option></select></div>
+<div class="admin-field full admin-file"><label for="home-photo-file">Choisir la nouvelle photo *</label><input id="home-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><small>JPG, PNG, WebP ou GIF · maximum 50 Mo. Pour les photos d’élèves reconnaissables, assurez-vous de disposer des autorisations nécessaires.</small><div id="home-photo-preview" class="admin-preview"></div></div>
+<div class="admin-field full"><button class="btn" type="submit" id="home-photo-save">Enregistrer la nouvelle photo</button></div>
+</form>
+<p id="home-photo-status" class="admin-status" role="status" aria-live="polite">Les photos actuelles seront affichées ci-dessous après connexion.</p>
+<div id="home-photo-current" class="admin-grid" aria-live="polite"></div>
+</section>
 <section id="gallery-management" style="margin-top:32px;border-top:1px solid #e8e0ee;padding-top:26px">
 <h2>Gérer la galerie photos</h2><p>Ajoutez et retirez les photographies officielles depuis votre téléphone. Les images publiées apparaissent automatiquement dans la galerie publique.</p>
 <form id="gallery-form" class="admin-grid">
@@ -95,7 +106,7 @@ async function verifyAdmin(){
  if(error||!user){currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');return;}
  const {data,error:checkError}=await supabase.from('site_admins').select('user_id').eq('user_id',user.id).maybeSingle();
  if(checkError||!data){await supabase.auth.signOut();currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');say($('login-status'),'Ce compte ne possède pas les droits administrateur.','error');return;}
- currentUser=user;$('admin-account').textContent='Connecté : '+user.email;loadNews();loadGalleryAdmin();
+ currentUser=user;$('admin-account').textContent='Connecté : '+user.email;loadNews();loadGalleryAdmin();loadHomepagePhotoAdmin();
  loginPanel.classList.add('admin-hidden');editorPanel.classList.remove('admin-hidden');
 }
 $('forgot-password-btn').addEventListener('click',async()=>{const email=$('admin-email').value.trim();if(!email){say($('login-status'),'Saisissez d’abord votre adresse e-mail.','error');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./admin-actualites.html'});if(error){say($('login-status'),'Impossible d’envoyer le lien de réinitialisation. Vérifiez la configuration e-mail Supabase.','error');return;}say($('login-status'),'Si cette adresse est autorisée, un lien de réinitialisation vient d’être envoyé. Consultez votre boîte e-mail et vos courriers indésirables.','ok');});
@@ -112,6 +123,32 @@ function previewFile(input,target,isVideo){
  input.addEventListener('change',()=>{target.innerHTML='';const file=input.files[0];if(!file)return;const url=URL.createObjectURL(file);const el=document.createElement(isVideo?'video':'img');el.src=url;if(isVideo){el.controls=true;el.playsInline=true;el.style.maxWidth='100%';el.style.maxHeight='220px';}else{el.alt='Aperçu de la photo sélectionnée';}target.appendChild(el);});
 }
 previewFile($('news-image-file'),$('image-preview'),false);previewFile($('news-video-file'),$('video-preview'),true);
+const homePhotoNames={hero:'Grande photo principale',buildings:'La cour et les bâtiments',classrooms:'Les salles de classe',life:'La vie scolaire'};
+$('home-photo-file').addEventListener('change',()=>{const box=$('home-photo-preview');box.innerHTML='';const file=$('home-photo-file').files[0];if(!file)return;const img=document.createElement('img');img.alt='Aperçu de la nouvelle photo de l’accueil';img.src=URL.createObjectURL(file);box.append(img);});
+async function loadHomepagePhotoAdmin(){
+ const box=$('home-photo-current');if(!box||!currentUser)return;box.innerHTML='';const {data,error}=await supabase.storage.from('site-media').list('home',{limit:100,sortBy:{column:'created_at',order:'desc'}});
+ if(error){box.textContent='Impossible de charger les photos de l’accueil : '+error.message;return;}
+ const latest={};for(const file of data||[]){if(!file.name||file.name.startsWith('.'))continue;for(const slot of Object.keys(homePhotoNames)){if(file.name.startsWith(slot+'-')&&!latest[slot])latest[slot]=file.name;}}
+ for(const slot of Object.keys(homePhotoNames)){const wrap=document.createElement('div');wrap.className='admin-field';wrap.style.cssText='border:1px solid #e5ddea;border-radius:8px;padding:12px;background:#fff';const title=document.createElement('strong');title.textContent=homePhotoNames[slot];wrap.append(title);if(latest[slot]){const {data:pub}=supabase.storage.from('site-media').getPublicUrl('home/'+latest[slot]);const img=document.createElement('img');img.src=pub.publicUrl;img.alt='Photo actuelle : '+homePhotoNames[slot];img.style.cssText='display:block;width:100%;height:145px;object-fit:cover;margin-top:9px;border-radius:5px';wrap.append(img);}else{const note=document.createElement('small');note.textContent='Aucune photo personnalisée : visuel par défaut conservé.';wrap.append(note);}box.append(wrap);}
+}
+$('home-photo-form').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('home-photo-save'),file=$('home-photo-file').files[0],slot=$('home-photo-slot').value;btn.disabled=true;
+ try{
+  if(!file)throw new Error('Choisissez une photographie.');
+  if(file.size>50*1024*1024)throw new Error('Le fichier dépasse la limite de 50 Mo.');
+  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error('Format non autorisé. Utilisez JPG, PNG, WebP ou GIF.');
+  const extension=file.type==='image/jpeg'?'jpg':file.type.split('/')[1],path='home/'+slot+'-'+Date.now()+'-'+crypto.randomUUID()+'.'+extension;
+  say($('home-photo-status'),'Transfert de la nouvelle photo…');
+  const {error:uploadError}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,cacheControl:'60',upsert:false});
+  if(uploadError)throw uploadError;
+  const {data:oldFiles}=await supabase.storage.from('site-media').list('home',{limit:100});
+  const oldPaths=(oldFiles||[]).filter(item=>item.name&&item.name.startsWith(slot+'-')&&item.name!==path).map(item=>'home/'+item.name);
+  let cleanupWarning='';if(oldPaths.length){const {error:removeError}=await supabase.storage.from('site-media').remove(oldPaths);if(removeError)cleanupWarning=' La nouvelle photo est en place, mais une ancienne copie n’a pas pu être nettoyée.';}
+  $('home-photo-form').reset();$('home-photo-preview').innerHTML='';
+  say($('home-photo-status'),'Photo de l’accueil mise à jour avec succès.'+cleanupWarning,'ok');await loadHomepagePhotoAdmin();
+ }catch(error){say($('home-photo-status'),error.message||'Le transfert a échoué.','error');}
+ finally{btn.disabled=false;}
+});
 const galleryCategories=[['etablissement','Notre établissement'],['classes','Salles de classe'],['activites','Activités scolaires'],['evenements','Cérémonies et événements'],['equipe','Équipe éducative'],['reussites','Moments de réussite']];
 function gallerySafeName(value){return value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'photo';}
 $('gallery-image').addEventListener('change',()=>{const box=$('gallery-image-preview');box.innerHTML='';const file=$('gallery-image').files[0];if(!file)return;const img=document.createElement('img');img.alt='Aperçu de la photo à publier';img.src=URL.createObjectURL(file);box.append(img);});
