@@ -21,6 +21,7 @@
 <section class="hero gallery-hero"><span class="eyebrow">La vie au Complexe Scolaire KS</span><h1>Notre école en images</h1><p>Un aperçu des lieux, des apprentissages et des moments qui font vivre notre communauté scolaire.</p></section>
 <section class="wrap gallery-intro"><div class="intro-label">Galerie officielle</div><h2>Des souvenirs et des moments à partager</h2><p class="lead">Cette galerie accueillera progressivement les photographies authentiques de notre établissement, de ses activités pédagogiques et de ses événements.</p><p class="gallery-note">Les cadres ci-dessous sont des emplacements réservés : aucune image illustrative n’est présentée comme une photographie réelle de l’école.</p></section>
 <section class="wrap gallery-sections" id="gallery-live" aria-label="Photographies publiées"><div class="gallery-live-head"><span class="intro-label">Photographies officielles</span><h2>La vie de notre établissement</h2><p id="gallery-status" role="status">Chargement des photographies…</p></div><div id="gallery-photo-grid" class="gallery-photo-grid"></div></section>
+<div class="gallery-lightbox" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Agrandissement de la photographie"><button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Fermer">×</button><img id="gallery-lightbox-image" alt=""><p id="gallery-lightbox-caption"></p></div>
 <section class="wrap gallery-sections" aria-label="Catégories de la galerie">
 <article class="gallery-card gallery-card-large"><div class="gallery-placeholder"><span>KS</span><b>La cour et les bâtiments</b><small>Photographies officielles à ajouter</small></div><div class="gallery-card-copy"><span class="gallery-kicker">01 · L’établissement</span><h2>Nos espaces de vie</h2><p>La cour, les bâtiments et les espaces qui accueillent les élèves au quotidien.</p></div></article>
 <article class="gallery-card"><div class="gallery-placeholder"><span>＋</span><b>Les salles de classe</b><small>Photographies officielles à ajouter</small></div><div class="gallery-card-copy"><span class="gallery-kicker">02 · Apprentissage</span><h2>Les espaces d’apprentissage</h2><p>Les salles et les environnements consacrés aux apprentissages.</p></div></article>
@@ -37,6 +38,12 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabase=createClient('https://gfhlbkluhboehdqzgkej.supabase.co','sb_publishable_ztP6Djaiwx5QCpnZh87tsQ_dvGYER4f');
 const categories=[['etablissement','Notre établissement'],['classes','Salles de classe'],['activites','Activités scolaires'],['evenements','Cérémonies et événements'],['equipe','Équipe éducative'],['reussites','Moments de réussite']];
 const grid=document.getElementById('gallery-photo-grid'),status=document.getElementById('gallery-status');
+const lightbox=document.getElementById('gallery-lightbox'),lightboxImage=document.getElementById('gallery-lightbox-image'),lightboxCaption=document.getElementById('gallery-lightbox-caption');
+function closeLightbox(){lightbox.hidden=true;document.body.classList.remove('gallery-lightbox-open');}
+document.getElementById('gallery-lightbox-close').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!lightbox.hidden)closeLightbox();});
+
 function caption(name){return name.replace(/^\d+-[a-f0-9-]+-/,'').replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());}
 async function loadGallery(){
  let count=0;grid.innerHTML='';
@@ -49,7 +56,11 @@ async function loadGallery(){
    const {data:publicData}=supabase.storage.from('site-media').getPublicUrl(path);
    const card=document.createElement('figure');card.className='gallery-photo-card';
    const img=document.createElement('img');img.src=publicData.publicUrl;img.alt=label+' — '+caption(file.name);img.loading='lazy';
-   const fig=document.createElement('figcaption');const strong=document.createElement('strong');strong.textContent=label;const small=document.createElement('small');small.textContent=caption(file.name);fig.append(strong,small);card.append(img,fig);grid.append(card);count++;
+   const fig=document.createElement('figcaption');const strong=document.createElement('strong');strong.textContent=label;const small=document.createElement('small');small.textContent=caption(file.name);fig.append(strong,small);card.append(img,fig);
+   card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Agrandir : '+label+' — '+caption(file.name));
+   const openPhoto=()=>{lightboxImage.src=publicData.publicUrl;lightboxImage.alt=img.alt;lightboxCaption.textContent=label+' — '+caption(file.name);lightbox.hidden=false;document.body.classList.add('gallery-lightbox-open');document.getElementById('gallery-lightbox-close').focus();};
+   card.addEventListener('click',openPhoto);card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto();}});
+   grid.append(card);count++;
   }
  }
  status.textContent=count?count+' photographie(s) officielle(s) publiée(s).':'Les photographies officielles seront ajoutées progressivement par l’administration.';
