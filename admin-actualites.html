@@ -43,6 +43,8 @@
 <div class="admin-field full"><button class="btn" type="submit">Se connecter</button></div>
 </form>
 <p id="login-status" class="admin-status" role="status" aria-live="polite">Connexion sécurisée par Supabase.</p>
+<p><button class="btn" type="button" id="forgot-password-btn">Mot de passe oublié ?</button></p>
+<section id="recovery-panel" class="admin-hidden" aria-live="polite"><h2>Réinitialiser le mot de passe</h2><form id="recovery-form" class="admin-grid"><div class="admin-field full"><label for="new-password">Nouveau mot de passe (au moins 8 caractères)</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required></div><div class="admin-field full"><button class="btn" type="submit">Enregistrer le nouveau mot de passe</button></div></form><p id="recovery-status" class="admin-status" role="status"></p></section>
 </section>
 <section class="admin-panel admin-hidden" id="editor-panel">
 <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Nouvelle actualité</h2><p id="admin-account"></p></div><button class="btn" id="logout-btn" type="button">Se déconnecter</button></div>
@@ -76,7 +78,7 @@ const SUPABASE_KEY='sb_publishable_ztP6Djaiwx5QCpnZh87tsQ_dvGYER4f';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const loginPanel=$('login-panel'),editorPanel=$('editor-panel');
-let currentUser=null;
+let currentUser=null;let recoveryMode=false;
 const say=(el,message,type='')=>{el.textContent=message;el.className='admin-status'+(type?' '+type:'');};
 async function verifyAdmin(){
  const {data:{user},error}=await supabase.auth.getUser();
@@ -86,6 +88,8 @@ async function verifyAdmin(){
  currentUser=user;$('admin-account').textContent='Connecté : '+user.email;
  loginPanel.classList.add('admin-hidden');editorPanel.classList.remove('admin-hidden');
 }
+$('forgot-password-btn').addEventListener('click',async()=>{const email=$('admin-email').value.trim();if(!email){say($('login-status'),'Saisissez d’abord votre adresse e-mail.','error');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./admin-actualites.html'});if(error){say($('login-status'),'Impossible d’envoyer le lien de réinitialisation. Vérifiez la configuration e-mail Supabase.','error');return;}say($('login-status'),'Si cette adresse est autorisée, un lien de réinitialisation vient d’être envoyé. Consultez votre boîte e-mail et vos courriers indésirables.','ok');});
+$('recovery-form').addEventListener('submit',async e=>{e.preventDefault();const password=$('new-password').value;if(password.length<8){say($('recovery-status'),'Choisissez au moins 8 caractères.','error');return;}const {error}=await supabase.auth.updateUser({password});if(error){say($('recovery-status'),'La mise à jour a échoué. Rouvrez le dernier lien reçu par e-mail.','error');return;}recoveryMode=false;$('recovery-panel').classList.add('admin-hidden');say($('login-status'),'Mot de passe mis à jour. Vous pouvez maintenant vous connecter.','ok');});
 $('login-form').addEventListener('submit',async e=>{
  e.preventDefault();const btn=e.submitter;btn.disabled=true;say($('login-status'),'Vérification du compte…');
  const {error}=await supabase.auth.signInWithPassword({email:$('admin-email').value.trim(),password:$('admin-password').value});
@@ -127,7 +131,7 @@ $('news-form').addEventListener('submit',async e=>{
  finally{btn.disabled=false;}
 });
 $('copy-btn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('admin-output').value);say($('editor-status'),'JSON copié. Ouvrez GitHub et collez-le dans actualites.json.','ok');}catch(e){$('admin-output').focus();$('admin-output').select();say($('editor-status'),'Sélectionnez le JSON puis copiez-le.');}});
-supabase.auth.onAuthStateChange(()=>{setTimeout(verifyAdmin,0);});
+supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');$('recovery-panel').classList.remove('admin-hidden');say($('recovery-status'),'Choisissez votre nouveau mot de passe.');return;}if(!recoveryMode)setTimeout(verifyAdmin,0);});
 verifyAdmin();
 </script>
 </body></html>
