@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administration des actualités | Complexe Scolaire KS</title><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="stylesheet" href="style.css?v=admin-news-1"></head><body>
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+<div class="top"><span>Administration · Complexe Scolaire KS</span><span><a href="actualites.html">Voir les actualités publiques</a></span></div>
+<header class="navwrap"><nav class="nav" aria-label="Navigation principale"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo officiel du Complexe Scolaire KS"><span>COMPLEXE SCOLAIRE KS<small>ESPACE DE PUBLICATION</small></span></a><div class="links"><a href="index.html">Accueil</a><a href="actualites.html">Actualités publiques</a></div></nav></header>
+<main id="main-content"><section class="news-hero"><div class="intro-label">Outil de publication</div><h1>Ajouter une <em>actualité.</em></h1><p>Préparez une annonce avec ce formulaire, puis publiez-la depuis le compte GitHub autorisé de l’établissement.</p></section>
+<section class="wrap admin-news-layout"><div class="admin-news-warning"><strong>Publication sécurisée</strong><p>Ce site est hébergé sur GitHub Pages. Le formulaire prépare le contenu, mais ne publie pas directement. Seuls les membres autorisés du dépôt GitHub peuvent enregistrer une actualité sur le site. Ne partagez jamais votre mot de passe ou un jeton d’accès.</p></div>
+<form id="admin-news-form" class="contact-form"><div class="contact-form-grid">
+<div class="form-field form-field-full"><label for="news-title">Titre de l’actualité *</label><input id="news-title" required maxlength="110" placeholder="Ex. Réunion d’information des parents"></div>
+<div class="form-field"><label for="news-date">Date de publication *</label><input id="news-date" type="date" required value="2026-12-01"></div>
+<div class="form-field"><label for="news-category">Rubrique *</label><select id="news-category" required><option>Information</option><option>Admissions</option><option>Vie scolaire</option><option>Événement</option><option>Apprentissages</option></select></div>
+<div class="form-field form-field-full"><label for="news-excerpt">Résumé affiché dans la liste *</label><textarea id="news-excerpt" required maxlength="300" rows="3" placeholder="Un résumé clair en quelques phrases."></textarea></div>
+<div class="form-field form-field-full"><label for="news-content">Texte complet *</label><textarea id="news-content" required rows="6" placeholder="Rédigez l’annonce complète."></textarea></div>
+<div class="form-field"><label for="news-link">Lien complémentaire (facultatif)</label><input id="news-link" placeholder="admissions.html ou https://…"></div>
+<div class="form-field"><label for="news-link-label">Texte du lien (facultatif)</label><input id="news-link-label" placeholder="En savoir plus"></div>
+</div><button class="btn contact-submit" type="submit">Préparer l’actualité</button><p class="contact-form-note">Les champs marqués d’un * sont obligatoires. N’ajoutez pas de données personnelles d’élèves.</p><p id="admin-news-status" class="contact-form-status" role="status" aria-live="polite"></p></form>
+<section class="admin-news-publish"><h2>Étape finale : publier</h2><ol><li>Appuyez sur « Préparer l’actualité ».</li><li>Copiez le bloc JSON généré.</li><li>Ouvrez le fichier des actualités dans GitHub avec le compte autorisé.</li><li>Remplacez son contenu par le nouveau tableau JSON complet, puis validez le changement avec un message de commit.</li><li>Après la publication GitHub Pages, l’annonce apparaîtra sur la page Actualités.</li></ol><textarea id="admin-news-output" rows="12" readonly aria-label="Contenu JSON à copier" placeholder="Le contenu prêt à publier apparaîtra ici."></textarea><div class="admin-news-actions"><button class="btn" type="button" id="admin-news-copy" disabled>Copier le contenu</button><a class="btn btn-light" href="https://github.com/siakakebe22-blip/site-complexe-scolaire-ks./edit/main/actualites.json" target="_blank" rel="noopener">Ouvrir le fichier dans GitHub</a></div><p class="contact-form-note">La publication n’est terminée qu’après l’enregistrement du fichier dans GitHub. Le compte GitHub doit avoir les droits d’écriture sur le dépôt.</p></section>
+</section></main>
+<footer class="footer"><p><strong>COMPLEXE SCOLAIRE KS</strong></p><p>Outil réservé à la préparation des publications de l’établissement.</p><p><a href="actualites.html">Retour aux actualités publiques</a></p></footer>
+<script>
+(function(){
+ const form=document.getElementById('admin-news-form'), output=document.getElementById('admin-news-output'), status=document.getElementById('admin-news-status'), copy=document.getElementById('admin-news-copy');
+ let entries=[];
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  const title=document.getElementById('news-title').value.trim(),date=document.getElementById('news-date').value,category=document.getElementById('news-category').value,excerpt=document.getElementById('news-excerpt').value.trim(),content=document.getElementById('news-content').value.trim(),link=document.getElementById('news-link').value.trim(),linkLabel=document.getElementById('news-link-label').value.trim();
+  if(!title||!date||!excerpt||!content){status.textContent='Veuillez remplir tous les champs obligatoires.';return;}
+  if(link && !(/^(https:\/\/|[a-zA-Z0-9_./-]+$)/.test(link))){status.textContent='Le lien doit être une adresse HTTPS ou un chemin interne simple.';return;}
+  try{const response=await fetch('actualites.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error();entries=await response.json();}catch(e){status.textContent='Impossible de charger les actualités actuelles. Réessayez plus tard.';return;}
+  const item={id:'ks-'+Date.now(),date,category,title,excerpt,content};
+  if(link){item.link=link;item.linkLabel=linkLabel||'En savoir plus';}
+  entries.unshift(item);output.value=JSON.stringify(entries,null,2);copy.disabled=false;status.textContent='Actualité préparée. Copiez le JSON puis enregistrez-le dans GitHub pour publier.';
+ });
+ copy.addEventListener('click',async function(){try{await navigator.clipboard.writeText(output.value);status.textContent='Contenu copié. Collez-le dans le fichier actualites.json sur GitHub.';}catch(e){output.focus();output.select();status.textContent='Sélectionnez le contenu puis utilisez Copier.';}});
+})();
+</script></body></html>
