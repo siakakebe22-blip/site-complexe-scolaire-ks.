@@ -63,6 +63,17 @@
 <div class="admin-actions"><button class="btn" type="submit" id="prepare-btn">Publier l’actualité</button></div>
 </form>
 <p id="editor-status" class="admin-status" role="status" aria-live="polite">Vos fichiers ne sont envoyés qu’après validation du formulaire.</p>
+<section id="gallery-management" style="margin-top:32px;border-top:1px solid #e8e0ee;padding-top:26px">
+<h2>Gérer la galerie photos</h2><p>Ajoutez et retirez les photographies officielles depuis votre téléphone. Les images publiées apparaissent automatiquement dans la galerie publique.</p>
+<form id="gallery-form" class="admin-grid">
+<div class="admin-field"><label for="gallery-category">Catégorie *</label><select id="gallery-category"><option value="etablissement">Notre établissement</option><option value="classes">Salles de classe</option><option value="activites">Activités scolaires</option><option value="evenements">Cérémonies et événements</option><option value="equipe">Équipe éducative</option><option value="reussites">Moments de réussite</option></select></div>
+<div class="admin-field"><label for="gallery-caption">Légende de la photo *</label><input id="gallery-caption" maxlength="90" required placeholder="Ex. Bâtiment principal"></div>
+<div class="admin-field full admin-file"><label for="gallery-image">Choisir une photographie *</label><input id="gallery-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><small>JPG, PNG, WebP ou GIF · maximum 50 Mo. Vérifiez les autorisations avant de publier une photo où des élèves sont reconnaissables.</small><div id="gallery-image-preview" class="admin-preview"></div></div>
+<div class="admin-field full"><button class="btn" type="submit" id="gallery-upload-btn">Publier dans la galerie</button></div>
+</form>
+<p id="gallery-admin-status" class="admin-status" role="status" aria-live="polite">Les photos seront visibles sur la page Galerie après leur transfert.</p>
+<div id="gallery-admin-list" aria-live="polite">Chargement des photos…</div>
+</section>
 <section id="news-management" style="margin-top:32px"><h2>Gérer les actualités publiées</h2><p>Modifiez le texte d’une publication ou retirez-la du site public.</p><div id="news-list" aria-live="polite">Chargement des publications…</div></section>
 <h2>Publication directe</h2>
 <p>Après validation, l’actualité est enregistrée dans l’espace sécurisé du site et devient visible dans la rubrique Actualités. Aucune manipulation de fichier sur GitHub n’est nécessaire.</p>
@@ -84,7 +95,7 @@ async function verifyAdmin(){
  if(error||!user){currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');return;}
  const {data,error:checkError}=await supabase.from('site_admins').select('user_id').eq('user_id',user.id).maybeSingle();
  if(checkError||!data){await supabase.auth.signOut();currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');say($('login-status'),'Ce compte ne possède pas les droits administrateur.','error');return;}
- currentUser=user;$('admin-account').textContent='Connecté : '+user.email;loadNews();
+ currentUser=user;$('admin-account').textContent='Connecté : '+user.email;loadNews();loadGalleryAdmin();
  loginPanel.classList.add('admin-hidden');editorPanel.classList.remove('admin-hidden');
 }
 $('forgot-password-btn').addEventListener('click',async()=>{const email=$('admin-email').value.trim();if(!email){say($('login-status'),'Saisissez d’abord votre adresse e-mail.','error');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./admin-actualites.html'});if(error){say($('login-status'),'Impossible d’envoyer le lien de réinitialisation. Vérifiez la configuration e-mail Supabase.','error');return;}say($('login-status'),'Si cette adresse est autorisée, un lien de réinitialisation vient d’être envoyé. Consultez votre boîte e-mail et vos courriers indésirables.','ok');});
@@ -101,6 +112,42 @@ function previewFile(input,target,isVideo){
  input.addEventListener('change',()=>{target.innerHTML='';const file=input.files[0];if(!file)return;const url=URL.createObjectURL(file);const el=document.createElement(isVideo?'video':'img');el.src=url;if(isVideo){el.controls=true;el.playsInline=true;el.style.maxWidth='100%';el.style.maxHeight='220px';}else{el.alt='Aperçu de la photo sélectionnée';}target.appendChild(el);});
 }
 previewFile($('news-image-file'),$('image-preview'),false);previewFile($('news-video-file'),$('video-preview'),true);
+const galleryCategories=[['etablissement','Notre établissement'],['classes','Salles de classe'],['activites','Activités scolaires'],['evenements','Cérémonies et événements'],['equipe','Équipe éducative'],['reussites','Moments de réussite']];
+function gallerySafeName(value){return value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'photo';}
+$('gallery-image').addEventListener('change',()=>{const box=$('gallery-image-preview');box.innerHTML='';const file=$('gallery-image').files[0];if(!file)return;const img=document.createElement('img');img.alt='Aperçu de la photo à publier';img.src=URL.createObjectURL(file);box.append(img);});
+async function loadGalleryAdmin(){
+ const box=$('gallery-admin-list');if(!box||!currentUser)return;box.textContent='Chargement des photos…';box.innerHTML='';
+ let count=0;
+ for(const [folder,label] of galleryCategories){
+  const {data,error}=await supabase.storage.from('site-media').list('gallery/'+folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
+  if(error)continue;
+  for(const file of data||[]){
+   if(!file.name||file.name.startsWith('.'))continue;
+   count++;const path='gallery/'+folder+'/'+file.name;
+   const row=document.createElement('div');row.style.cssText='display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #e5ddea;border-radius:8px;padding:10px;margin:8px 0';
+   const name=document.createElement('span');name.textContent=label+' · '+file.name;
+   const del=document.createElement('button');del.type='button';del.className='btn';del.textContent='Supprimer';del.addEventListener('click',async()=>{if(!confirm('Supprimer définitivement cette photo de la galerie ?'))return;const {error:removeError}=await supabase.storage.from('site-media').remove([path]);if(removeError){say($('gallery-admin-status'),'Suppression impossible : '+removeError.message,'error');return;}say($('gallery-admin-status'),'Photo supprimée de la galerie.','ok');await loadGalleryAdmin();});
+   row.append(name,del);box.append(row);
+  }
+ }
+ if(!count)box.textContent='Aucune photo publiée pour le moment.';
+}
+$('gallery-form').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('gallery-upload-btn'),file=$('gallery-image').files[0];btn.disabled=true;
+ try{
+  if(!file)throw new Error('Choisissez une photo.');
+  if(file.size>50*1024*1024)throw new Error('Le fichier dépasse la limite de 50 Mo.');
+  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error('Format non autorisé. Utilisez JPG, PNG, WebP ou GIF.');
+  const folder=$('gallery-category').value,caption=gallerySafeName($('gallery-caption').value.trim());
+  const path='gallery/'+folder+'/'+Date.now()+'-'+crypto.randomUUID()+'-'+caption+'.'+(file.type==='image/jpeg'?'jpg':file.type.split('/')[1]);
+  say($('gallery-admin-status'),'Transfert de la photographie…');
+  const {error}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  $('gallery-form').reset();$('gallery-image-preview').innerHTML='';
+  say($('gallery-admin-status'),'Photographie publiée dans la galerie officielle.','ok');await loadGalleryAdmin();
+ }catch(error){say($('gallery-admin-status'),error.message||'Le transfert a échoué.','error');}
+ finally{btn.disabled=false;}
+});
 async function loadNews(){
  const box=$('news-list');if(!box||!currentUser)return;
  box.textContent='Chargement des publications…';
