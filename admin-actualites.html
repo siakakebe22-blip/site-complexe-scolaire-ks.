@@ -185,7 +185,6 @@ $('news-form').addEventListener('submit',async e=>{
    if(error)throw error;
    result='Actualité publiée avec succès ! Elle est maintenant disponible sur le site public.';
   }
-  if(error)throw error;
   say($('editor-status'),result,'ok');
   await loadNews();
   $('news-form').reset();$('image-preview').innerHTML='';$('video-preview').innerHTML='';
