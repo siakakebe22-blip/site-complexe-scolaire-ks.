@@ -819,3 +819,29 @@ body{min-width:0;overflow-x:hidden}
 .news-featured .news-body{max-width:850px}
 .news-featured .news-image,.news-archive-item .news-image{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:6px;margin:18px 0}
 @media(max-width:520px){.news-body{font-size:15px;line-height:1.7}.news-body h4{margin-top:20px}.news-featured .news-image,.news-archive-item .news-image{max-height:280px}}
+
+/* Galerie KS — présentation premium, en attente des photographies réelles */
+.school-gallery .school-photo-grid{gap:18px}
+.school-gallery .school-photo-slot{
+ position:relative;isolation:isolate;overflow:hidden;min-height:220px;
+ border:1px solid rgba(196,154,69,.42);border-radius:14px;
+ background:
+  radial-gradient(circle at 85% 12%,rgba(196,154,69,.19),transparent 35%),
+  linear-gradient(145deg,#f9f6fc 0%,#eee7f5 52%,#e7deef 100%);
+ box-shadow:0 12px 30px rgba(56,32,82,.07);
+ transition:transform .2s ease,box-shadow .2s ease
+}
+.school-gallery .school-photo-slot:hover{transform:translateY(-3px);box-shadow:0 17px 34px rgba(56,32,82,.12)}
+.school-gallery .school-photo-slot::before{
+ content:"";position:absolute;z-index:-1;width:190px;height:190px;border:1px solid rgba(82,52,119,.12);
+ border-radius:50%;right:-48px;bottom:-72px;box-shadow:0 0 0 22px rgba(82,52,119,.035),0 0 0 44px rgba(82,52,119,.025)
+}
+.school-gallery .photo-mark{
+ display:grid;place-items:center;width:54px;height:54px;margin:0 0 16px;
+ border-radius:50%;background:#fff;border:1px solid rgba(196,154,69,.55);
+ box-shadow:0 5px 15px rgba(56,32,82,.06);font-size:22px;color:#b18a3c
+}
+.school-gallery .school-photo-slot b{font-size:clamp(19px,2.2vw,23px);color:var(--violet);position:relative}
+.school-gallery .school-photo-slot small{max-width:260px;line-height:1.5;position:relative}
+.school-gallery .school-photo-wide{min-height:275px}
+@media(prefers-reduced-motion:reduce){.school-gallery .school-photo-slot{transition:none}.school-gallery .school-photo-slot:hover{transform:none}}
