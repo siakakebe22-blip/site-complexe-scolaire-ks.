@@ -11,7 +11,10 @@
 <div class="form-field"><label for="news-category">Rubrique *</label><select id="news-category" required><option>Information</option><option>Admissions</option><option>Vie scolaire</option><option>Événement</option><option>Apprentissages</option></select></div>
 <div class="form-field form-field-full"><label for="news-excerpt">Résumé affiché dans la liste *</label><textarea id="news-excerpt" required maxlength="300" rows="3" placeholder="Un résumé clair en quelques phrases."></textarea></div>
 <div class="form-field form-field-full"><label for="news-content">Texte complet *</label><textarea id="news-content" required rows="6" placeholder="Rédigez l’annonce complète."></textarea></div>
-<div class="form-field"><label for="news-link">Lien complémentaire (facultatif)</label><input id="news-link" placeholder="admissions.html ou https://…"></div>
+<div class="form-field form-field-full"><label for="news-image">Adresse de l’image (facultatif)</label><input id="news-image" type="url" inputmode="url" placeholder="https://…/photo.jpg"><small>Utilisez une image déjà hébergée en ligne (HTTPS). Formats conseillés : JPG, PNG ou WebP.</small></div>
+<div class="form-field form-field-full"><label for="news-image-alt">Description de l’image (accessibilité)</label><input id="news-image-alt" maxlength="160" placeholder="Ex. Les élèves lors d’une activité scolaire"></div>
+<div class="form-field form-field-full"><label for="news-video">Adresse de la vidéo (facultatif)</label><input id="news-video" type="url" inputmode="url" placeholder="Lien YouTube, Vimeo ou fichier MP4 HTTPS"><small>Les liens YouTube, Vimeo et les vidéos MP4/WebM hébergées en HTTPS sont acceptés.</small></div>
+<div class="form-field form-field-full"><div class="admin-media-preview" id="admin-media-preview"><span>Aperçu des médias après saisie des liens.</span></div></div>\n<div class="form-field"><label for="news-link">Lien complémentaire (facultatif)</label><input id="news-link" placeholder="admissions.html ou https://…"></div>
 <div class="form-field"><label for="news-link-label">Texte du lien (facultatif)</label><input id="news-link-label" placeholder="En savoir plus"></div>
 </div><button class="btn contact-submit" type="submit">Préparer l’actualité</button><p class="contact-form-note">Les champs marqués d’un * sont obligatoires. N’ajoutez pas de données personnelles d’élèves.</p><p id="admin-news-status" class="contact-form-status" role="status" aria-live="polite"></p></form>
 <section class="admin-news-publish"><h2>Étape finale : publier</h2><ol><li>Appuyez sur « Préparer l’actualité ».</li><li>Copiez le bloc JSON généré.</li><li>Ouvrez le fichier des actualités dans GitHub avec le compte autorisé.</li><li>Remplacez son contenu par le nouveau tableau JSON complet, puis validez le changement avec un message de commit.</li><li>Après la publication GitHub Pages, l’annonce apparaîtra sur la page Actualités.</li></ol><textarea id="admin-news-output" rows="12" readonly aria-label="Contenu JSON à copier" placeholder="Le contenu prêt à publier apparaîtra ici."></textarea><div class="admin-news-actions"><button class="btn" type="button" id="admin-news-copy" disabled>Copier le contenu</button><a class="btn btn-light" href="https://github.com/siakakebe22-blip/site-complexe-scolaire-ks./edit/main/actualites.json" target="_blank" rel="noopener">Ouvrir le fichier dans GitHub</a></div><p class="contact-form-note">La publication n’est terminée qu’après l’enregistrement du fichier dans GitHub. Le compte GitHub doit avoir les droits d’écriture sur le dépôt.</p></section>
@@ -21,9 +24,20 @@
 (function(){
  const form=document.getElementById('admin-news-form'), output=document.getElementById('admin-news-output'), status=document.getElementById('admin-news-status'), copy=document.getElementById('admin-news-copy');
  let entries=[];
+ const mediaPreview=document.getElementById('admin-media-preview');
+ function refreshMediaPreview(){
+  const image=document.getElementById('news-image').value.trim(),video=document.getElementById('news-video').value.trim();
+  mediaPreview.innerHTML='';
+  if(image&&/^https:\/\//i.test(image)){const img=document.createElement('img');img.src=image;img.alt='Aperçu de l’image';img.loading='lazy';img.onerror=()=>{mediaPreview.textContent='Image non accessible. Vérifiez son adresse.'};mediaPreview.appendChild(img);}
+  if(video&&/^https:\/\//i.test(video)){const p=document.createElement('p');p.textContent='Vidéo ajoutée : '+video;mediaPreview.appendChild(p);}
+  if(!image&&!video)mediaPreview.textContent='Aperçu des médias après saisie des liens.';
+ }
+ document.getElementById('news-image').addEventListener('input',refreshMediaPreview);
+ document.getElementById('news-video').addEventListener('input',refreshMediaPreview);
+
  form.addEventListener('submit',async function(event){
   event.preventDefault();
-  const title=document.getElementById('news-title').value.trim(),date=document.getElementById('news-date').value,category=document.getElementById('news-category').value,excerpt=document.getElementById('news-excerpt').value.trim(),content=document.getElementById('news-content').value.trim(),link=document.getElementById('news-link').value.trim(),linkLabel=document.getElementById('news-link-label').value.trim();
+  const title=document.getElementById('news-title').value.trim(),date=document.getElementById('news-date').value,category=document.getElementById('news-category').value,excerpt=document.getElementById('news-excerpt').value.trim(),content=document.getElementById('news-content').value.trim(),link=document.getElementById('news-link').value.trim(),linkLabel=document.getElementById('news-link-label').value.trim(),image=document.getElementById('news-image').value.trim(),imageAlt=document.getElementById('news-image-alt').value.trim(),video=document.getElementById('news-video').value.trim();
   if(!title||!date||!excerpt||!content){status.textContent='Veuillez remplir tous les champs obligatoires.';return;}
   if(link && !(/^(https:\/\/|[a-zA-Z0-9_./-]+$)/.test(link))){status.textContent='Le lien doit être une adresse HTTPS ou un chemin interne simple.';return;}
   try{const response=await fetch('actualites.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error();entries=await response.json();}catch(e){status.textContent='Impossible de charger les actualités actuelles. Réessayez plus tard.';return;}
