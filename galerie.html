@@ -23,7 +23,7 @@
 <section class="wrap gallery-sections gallery-featured-section" id="gallery-featured" hidden aria-label="Photographies à la une"><div class="gallery-live-head"><span class="intro-label">Sélection de l’administration</span><h2>À la une</h2><p>Les photographies mises en avant par l’établissement.</p></div><div id="gallery-featured-grid" class="gallery-photo-grid"></div></section>
 <section class="wrap gallery-sections" id="gallery-live" aria-label="Photographies publiées"><div class="gallery-live-head"><span class="intro-label">Photographies officielles</span><h2>La vie de notre établissement</h2><p id="gallery-status" role="status">Chargement des photographies…</p></div><div id="gallery-photo-grid" class="gallery-photo-grid"></div></section>
 <div class="gallery-lightbox" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Agrandissement de la photographie"><button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Fermer">×</button><img id="gallery-lightbox-image" alt=""><p id="gallery-lightbox-caption"></p></div>
-<section class="wrap gallery-sections" aria-label="Catégories de la galerie">
+<section class="wrap gallery-sections" id="gallery-placeholders" aria-label="Catégories de la galerie">
 <article class="gallery-card gallery-card-large"><div class="gallery-placeholder"><span>KS</span><b>La cour et les bâtiments</b><small>Photographies officielles à ajouter</small></div><div class="gallery-card-copy"><span class="gallery-kicker">01 · L’établissement</span><h2>Nos espaces de vie</h2><p>La cour, les bâtiments et les espaces qui accueillent les élèves au quotidien.</p></div></article>
 <article class="gallery-card"><div class="gallery-placeholder"><span>＋</span><b>Les salles de classe</b><small>Photographies officielles à ajouter</small></div><div class="gallery-card-copy"><span class="gallery-kicker">02 · Apprentissage</span><h2>Les espaces d’apprentissage</h2><p>Les salles et les environnements consacrés aux apprentissages.</p></div></article>
 <article class="gallery-card"><div class="gallery-placeholder"><span>＋</span><b>Les activités scolaires</b><small>Photographies officielles à ajouter</small></div><div class="gallery-card-copy"><span class="gallery-kicker">03 · Vie scolaire</span><h2>Les activités des élèves</h2><p>Les projets, activités pédagogiques et temps forts de la vie scolaire.</p></div></article>
@@ -73,7 +73,7 @@ async function loadGallery(){
  featuredGrid.innerHTML='';photos.filter(photo=>photo.featured).forEach(photo=>featuredGrid.append(makePhotoCard(photo)));
  featuredSection.hidden=!photos.some(photo=>photo.featured);
  photos.forEach(photo=>grid.append(makePhotoCard(photo)));
- status.textContent=photos.length?photos.length+' photographie(s) officielle(s) publiée(s), des plus récentes aux plus anciennes.':'Les photographies officielles seront ajoutées progressivement par l’administration.';
+ const placeholders=document.getElementById('gallery-placeholders');if(placeholders)placeholders.hidden=photos.length>0;\n const note=document.querySelector('.gallery-note');if(note)note.hidden=photos.length>0;\n status.textContent=photos.length?photos.length+' photographie(s) officielle(s) publiée(s), des plus récentes aux plus anciennes.':'Les photographies officielles seront ajoutées progressivement par l’administration.';
 }
 loadGallery();
 </script>
