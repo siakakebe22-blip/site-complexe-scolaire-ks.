@@ -123,11 +123,14 @@ async function loadGalleryAdmin(){
   if(error)continue;
   for(const file of data||[]){
    if(!file.name||file.name.startsWith('.'))continue;
-   count++;const path='gallery/'+folder+'/'+file.name;
+   count++;const path='gallery/'+folder+'/'+file.name,featured=file.name.startsWith('featured-');
    const row=document.createElement('div');row.style.cssText='display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #e5ddea;border-radius:8px;padding:10px;margin:8px 0';
-   const name=document.createElement('span');name.textContent=label+' · '+file.name;
+   const name=document.createElement('span');name.textContent=label+' · '+file.name.replace(/^featured-/,'')+(featured?' · À LA UNE':'');
+   const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+   const feature=document.createElement('button');feature.type='button';feature.className='btn';feature.textContent=featured?'Retirer de la une':'Mettre à la une';
+   feature.addEventListener('click',async()=>{feature.disabled=true;const nextName=featured?file.name.replace(/^featured-/,''):'featured-'+file.name;const {error:moveError}=await supabase.storage.from('site-media').move(path,'gallery/'+folder+'/'+nextName);feature.disabled=false;if(moveError){say($('gallery-admin-status'),'Modification impossible : '+moveError.message,'error');return;}say($('gallery-admin-status'),featured?'Photo retirée de la sélection À la une.':'Photo mise à la une sur le site.','ok');await loadGalleryAdmin();});
    const del=document.createElement('button');del.type='button';del.className='btn';del.textContent='Supprimer';del.addEventListener('click',async()=>{if(!confirm('Supprimer définitivement cette photo de la galerie ?'))return;const {error:removeError}=await supabase.storage.from('site-media').remove([path]);if(removeError){say($('gallery-admin-status'),'Suppression impossible : '+removeError.message,'error');return;}say($('gallery-admin-status'),'Photo supprimée de la galerie.','ok');await loadGalleryAdmin();});
-   row.append(name,del);box.append(row);
+   actions.append(feature,del);row.append(name,actions);box.append(row);
   }
  }
  if(!count)box.textContent='Aucune photo publiée pour le moment.';
