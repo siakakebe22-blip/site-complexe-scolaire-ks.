@@ -12,6 +12,24 @@ const supabase=createClient("https://gfhlbkluhboehdqzgkej.supabase.co","sb_publi
 (function(){
  const target=document.getElementById('news-list');
  const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ const formatNewsContent=value=>{
+  const lines=String(value||'').replace(/\\r\\n?/g,'\\n').split('\\n');
+  const blocks=[];let paragraph=[];let bullets=[];let numbered=[];
+  const flushParagraph=()=>{if(paragraph.length){blocks.push('<p>'+paragraph.map(escapeHTML).join('<br>')+'</p>');paragraph=[];}};
+  const flushLists=()=>{if(bullets.length){blocks.push('<ul>'+bullets.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>');bullets=[];}if(numbered.length){blocks.push('<ol>'+numbered.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol>');numbered=[];}};
+  for(const raw of lines){
+   const line=raw.trim();
+   if(!line){flushParagraph();flushLists();continue;}
+   if(/^[-•–]\\s+/.test(line)){flushParagraph();numbered.length&&flushLists();bullets.push(line.replace(/^[-•–]\\s+/,''));continue;}
+   if(/^\\d+[.)]\\s+/.test(line)){flushParagraph();bullets.length&&flushLists();numbered.push(line.replace(/^\\d+[.)]\\s+/,''));continue;}
+   if(line.length<=90&&line===line.toLocaleUpperCase('fr-FR')&&/[A-ZÀ-ÖØ-Þ]/.test(line)){
+    flushParagraph();flushLists();blocks.push('<h4>'+escapeHTML(line)+'</h4>');continue;
+   }
+   flushLists();paragraph.push(line);
+  }
+  flushParagraph();flushLists();
+  return blocks.length?'<div class="news-body">'+blocks.join('')+'</div>':'';
+ };
  const safeLink=value=>{const v=String(value||'').trim();if(!v)return '';if(/^https:\/\//i.test(v))return v;if(/^(?!\/)(?!.*\.\.\/)[a-zA-Z0-9_./-]+$/.test(v))return v;return '';};
  const safeMedia=value=>{const v=String(value||'').trim();try{const u=new URL(v);return u.protocol==='https:'?u:null;}catch(e){return null;}};
  const videoMarkup=value=>{
@@ -31,7 +49,7 @@ const supabase=createClient("https://gfhlbkluhboehdqzgkej.supabase.co","sb_publi
   target.innerHTML=items.map((item,index)=>{
    const link=safeLink(item.link),image=safeMedia(item.image),video=videoMarkup(item.video),date=item.date?new Date(item.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
    const picture=image?'<img class="news-image" src="'+escapeHTML(image.href)+'" alt="'+escapeHTML(item.imageAlt||item.title||'Illustration de l’actualité')+'" loading="lazy">':'';
-   const content=item.content&&item.content!==item.excerpt?'<p>'+escapeHTML(item.content)+'</p>':'';
+   const content=item.content&&item.content!==item.excerpt?formatNewsContent(item.content):'';
    if(index===0){
     return '<article class="news-feature news-featured"><div class="news-feature-mark">KS</div><div><span class="news-spotlight">À LA UNE · DERNIÈRE PUBLICATION</span><br><span class="news-tag">'+escapeHTML(item.category||'Actualité')+(date?' · '+escapeHTML(date):'')+'</span><h3>'+escapeHTML(item.title)+'</h3>'+picture+'<p>'+escapeHTML(item.excerpt||item.content||'')+'</p>'+content+video+(link?'<a href="'+escapeHTML(link)+'">'+escapeHTML(item.linkLabel||'En savoir plus')+' →</a>':'')+'</div></article>';
    }
