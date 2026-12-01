@@ -777,3 +777,13 @@ body{min-width:0;overflow-x:hidden}
 @media(max-width:850px){.contact-form-section{grid-template-columns:minmax(0,1fr);gap:22px}.contact-form-intro p{max-width:680px}}
 @media(max-width:520px){.contact-form-section{padding-left:16px;padding-right:16px}.contact-form{padding:17px}.contact-form-grid{grid-template-columns:minmax(0,1fr);gap:14px}.form-field-full{grid-column:auto}.contact-submit{width:100%;text-align:center}.form-field input,.form-field select,.form-field textarea{font-size:16px}}
 @media(max-width:360px){.contact-form{padding:13px}.contact-form-note{font-size:12px}}
+
+/* Espace de préparation des actualités */
+.news-list{display:grid;gap:18px}.news-loading{padding:20px;background:var(--cream);border-radius:6px;color:var(--muted)}
+.news-bottom-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.admin-news-link{font-size:13px;font-weight:700;color:#8b6728;text-decoration:underline;text-underline-offset:4px}
+.admin-news-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.admin-news-warning{padding:20px 24px;background:#fbf7ed;border-left:4px solid var(--gold);border-radius:5px}.admin-news-warning p{margin:6px 0 0;color:#625970}
+.admin-news-publish{padding:25px;border:1px solid #e9e2f0;border-radius:8px;background:#fff}.admin-news-publish h2{font:clamp(26px,3.5vw,36px) Georgia,serif;color:var(--violet)}.admin-news-publish li{padding:5px 0;color:#51495d}
+.admin-news-publish textarea{display:block;width:100%;min-width:0;padding:13px;border:1px solid #dcd3e5;border-radius:5px;font:13px/1.5 monospace;resize:vertical}
+.admin-news-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.admin-news-actions .btn{border:0;cursor:pointer;font:inherit;font-weight:700}.admin-news-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:520px){.news-bottom-actions{width:100%;align-items:stretch;flex-direction:column}.news-bottom-actions .btn{text-align:center;margin-right:0}.admin-news-publish{padding:18px}.admin-news-actions{flex-direction:column}.admin-news-actions .btn{width:100%;text-align:center}}
