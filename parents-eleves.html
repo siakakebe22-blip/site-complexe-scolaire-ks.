@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_GN"><meta property="og:site_name" content="Complexe Scolaire KS"><meta property="og:title" content="Parents &amp; Élèves | Complexe Scolaire KS"><meta property="og:description" content="Informations pratiques et repères pour accompagner la scolarité au Complexe Scolaire KS."><meta property="og:url" content="https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./parents-eleves.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Parents &amp; Élèves | Complexe Scolaire KS"><meta name="twitter:description" content="Informations pratiques et repères pour les familles du Complexe Scolaire KS."><link rel="stylesheet" href="style.css?v=ks-session-ribbon-2026-12-02"></head><body>
 <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 <div class="top"><span>Koloma 2 / C-GBessia · Conakry, Guinée</span><span><a href="tel:+224624346095">+224 624-34-60-95</a> · <a href="tel:+224610469635">+224 610-46-96-35</a></span></div>
-<div class="school-year-ribbon" role="note" aria-label="Année scolaire 2026–2027"><span class="school-year-ribbon-title">ANNÉE SCOLAIRE <strong>2026–2027</strong></span><span class="school-year-ribbon-subtitle">TRAVAIL · RIGUEUR · RÉUSSITE</span></div>
+<div class="school-year-ribbon" role="note" aria-label="Année scolaire 2026–2027"><span class="school-year-ribbon-title">ANNÉE SCOLAIRE <strong>2026–2027</strong></span><span class="school-year-ribbon-subtitle">TRAVAIL · RIGUEUR · RÉUSSITE</span><span class="school-year-ribbon-clock" aria-label="Date et heure à Conakry"><span class="clock-date" id="ks-live-date">Chargement de la date…</span><strong class="clock-time" id="ks-live-time">--:--:--</strong><span class="clock-zone">HEURE DE CONAKRY · UTC+0</span></span></div>
 <header class="navwrap"><nav class="nav" aria-label="Navigation principale"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo officiel du Complexe Scolaire KS"><span>COMPLEXE SCOLAIRE KS<small>TRAVAIL · RIGUEUR · RÉUSSITE</small></span></a><div class="links"><a href="index.html">Accueil</a><a href="presentation.html">Présentation</a><a href="enseignement.html">Enseignement</a><a href="admissions.html">Admissions</a><a href="galerie.html">Galerie</a><a class="active" aria-current="page" href="parents-eleves.html">Parents &amp; Élèves</a><a href="contact.html">Contact</a></div></nav></header>
 <main id="main-content">
 <section class="family-hero"><div class="intro-label">Un lien entre l’école et la famille</div><h1>Parents et élèves :<br><em>avançons ensemble.</em></h1><p>Retrouvez ici des repères pour accompagner le parcours scolaire de votre enfant, vous informer et échanger avec l’administration du Complexe Scolaire KS.</p><div class="hero-actions"><a class="btn" href="actualites.html">Voir les actualités</a><a class="btn btn-light" href="contact.html">Contacter l’école</a></div></section>
@@ -56,5 +56,21 @@ const target=document.getElementById('parent-voices-list');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const {data,error}=await client.from('site_news').select('title,published_on,excerpt').eq('published',true).eq('category','Témoignages des parents').order('published_on',{ascending:false}).limit(12);
 if(target){if(error){target.textContent='Les témoignages ne sont pas disponibles pour le moment.';}else if(data?.length){target.innerHTML=data.map(x=>'<article class="parent-voice-card"><span class="parent-voice-mark">“</span><blockquote>'+esc(x.excerpt)+'</blockquote><h3>'+esc(x.title)+'</h3><time>'+esc(x.published_on?new Date(x.published_on+'T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'')+'</time></article>').join('');}}
+</script>
+<script>
+(function(){
+ const dateNode=document.getElementById("ks-live-date");
+ const timeNode=document.getElementById("ks-live-time");
+ if(!dateNode||!timeNode)return;
+ const dateFormat=new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Conakry",weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+ const timeFormat=new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Conakry",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+ function updateConakryClock(){
+  const now=new Date();
+  dateNode.textContent=dateFormat.format(now);
+  timeNode.textContent=timeFormat.format(now);
+ }
+ updateConakryClock();
+ window.setInterval(updateConakryClock,1000);
+})();
 </script>
 </body></html>
