@@ -1105,3 +1105,57 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(215,173,82,.75);outl
 @media(max-width:800px){.home-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.home-news{padding-top:38px;padding-bottom:45px}.home-news-heading{align-items:flex-start;flex-direction:column;gap:14px}.home-news-grid{grid-template-columns:1fr}.home-news-card>img,.home-news-placeholder{height:210px}.home-news-card-copy{padding:18px}}
 @media(prefers-reduced-motion:reduce){.home-news-card,.home-news-all{transition:none}.home-news-card:hover,.home-news-all:hover{transform:none}}
+
+
+/* TYPOGRAPHIE KS — lisibilité homogène sur mobile et ordinateur */
+:root{
+  --ks-font-body: "Inter", "Aptos", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ks-font-display: "Georgia", "Times New Roman", serif;
+}
+html{font-size:16px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--ks-font-body);
+  font-size:16px;
+  line-height:1.72;
+  letter-spacing:.008em;
+  font-weight:400;
+  color:#292333;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,h5,h6,
+.brand,.home-video-copy h1,.home-hero h1,
+.home-news-heading h2,.home-news-card h3,
+.ks-life-grid h3,.student-spotlight-copy h3,
+.parent-voice-card blockquote,.learning-resources>h2{
+  font-family:var(--ks-font-display);
+  font-weight:600;
+  text-wrap:pretty;
+}
+h1{line-height:1.12;letter-spacing:-.035em}
+h2{line-height:1.2;letter-spacing:-.025em}
+h3{line-height:1.3;letter-spacing:-.012em}
+p,li{line-height:1.75}
+small,.caption,.section-sub,.eyebrow{line-height:1.6}
+button,input,select,textarea{font:inherit}
+.brand{letter-spacing:.015em}
+.brand small{font-family:var(--ks-font-body);font-weight:700}
+.links a,.footer-nav a,.btn,.text-link{font-family:var(--ks-font-body);font-weight:650}
+.home-news-category,.intro-label,.eyebrow,.home-video-kicker{
+  font-family:var(--ks-font-body);
+  font-weight:800;
+  letter-spacing:.11em;
+}
+.home-news-card h3,.student-spotlight-copy h3,.learning-resource-publication h4{
+  line-height:1.34;
+}
+@media(max-width:760px){
+  html{font-size:15.5px}
+  body{font-size:15.5px;line-height:1.7}
+  p,li{line-height:1.72}
+  .home-news-card h3{font-size:21px}
+}
+@media(min-width:1200px){
+  body{font-size:16.5px}
+}
