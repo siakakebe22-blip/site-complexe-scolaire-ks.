@@ -1254,3 +1254,33 @@ button,input,select,textarea{font:inherit}
  .about-pillar-grid{grid-template-columns:1fr}
  .about-pillar-grid article{padding:22px}
 }
+
+
+/* Admissions KS — parcours clair et présentation soignée */
+.admission-hero{position:relative;isolation:isolate;overflow:hidden}
+.admission-hero:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:max(5%,calc((100vw - 1180px)/2));top:50%;transform:translateY(-50%);border:1px solid rgba(196,154,69,.25);border-radius:50%;box-shadow:0 0 0 28px rgba(82,55,125,.035),0 0 0 58px rgba(82,55,125,.025);pointer-events:none}
+.admission-hero>*{position:relative}
+.admission-hero h1,.admission-hero p{max-width:760px}
+.admission-steps{padding-top:58px;padding-bottom:58px}
+.admission-steps .intro-label{margin-bottom:8px}
+.admission-grid{align-items:stretch;gap:18px}
+.admission-grid article{position:relative;min-width:0;overflow:hidden;padding:25px 22px 24px;border:1px solid #e8e0ee;border-radius:12px;box-shadow:0 10px 28px rgba(40,24,63,.045)}
+.admission-grid article:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),#e9d8b2)}
+.admission-grid article>span{display:inline-flex;align-items:center;justify-content:center;width:43px;height:43px;border-radius:50%;background:#f5edda;color:#8c6826;font:20px Georgia,serif}
+.admission-grid h3{margin:18px 0 8px;line-height:1.25}
+.admission-grid p{margin-bottom:0;line-height:1.7}
+.admission-levels{padding-top:12px;padding-bottom:12px}
+.admission-chips span{transition:background .2s ease,border-color .2s ease}
+.admission-chips span:hover{background:#f7f1e4;border-color:#d8bd83}
+.admission-faq{padding-top:58px;padding-bottom:62px}
+.admission-faq .intro-label{margin-bottom:8px}
+.faq-list details[open]{background:linear-gradient(90deg,#faf8fc,rgba(250,248,252,0))}
+.faq-list summary{padding-top:21px;padding-bottom:21px;padding-left:12px}
+.faq-list details p{padding-left:12px}
+.admission-contact{position:relative;overflow:hidden}
+.admission-contact:after{content:"";position:absolute;right:-85px;bottom:-180px;width:300px;height:300px;border:1px solid rgba(231,211,166,.2);border-radius:50%;pointer-events:none}
+.admission-contact .wrap{position:relative;z-index:1}
+.admission-contact-links .btn{min-width:min(100%,290px);text-align:center}
+@media(max-width:850px){.admission-hero:after{right:-155px;opacity:.55}.admission-grid{gap:13px}}
+@media(max-width:520px){.admission-steps{padding-top:40px;padding-bottom:40px}.admission-grid article{padding:21px 19px}.admission-faq{padding-top:40px;padding-bottom:45px}.admission-contact-links .btn{min-width:0}}
+@media(prefers-reduced-motion:reduce){.admission-chips span{transition:none}}
