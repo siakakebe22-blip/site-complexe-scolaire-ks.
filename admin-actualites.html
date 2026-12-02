@@ -90,6 +90,14 @@
 <section id="news-management" style="margin-top:32px"><h2>Gérer les actualités publiées</h2><p>Modifiez le texte d’une publication ou retirez-la du site public.</p><div id="news-list" aria-live="polite">Chargement des publications…</div></section>
 <h2>Publication directe</h2>
 <p>Après validation, l’actualité est enregistrée dans l’espace sécurisé du site et devient visible dans la rubrique Actualités. Aucune manipulation de fichier sur GitHub n’est nécessaire.</p>
+<section id="contact-inbox" style="margin-top:36px;padding-top:24px;border-top:1px solid #e8e0ef">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+ <div><h2>Messages reçus du formulaire de contact</h2><p>Ces demandes sont visibles uniquement par les administrateurs autorisés.</p></div>
+ <button class="btn" type="button" id="refresh-contact-requests">Actualiser les messages</button>
+</div>
+<p id="contact-inbox-status" class="admin-status" role="status" aria-live="polite">Chargement des messages…</p>
+<div id="contact-request-list" aria-live="polite"></div>
+</section>
 <p class="admin-note">Sécurité : le site utilise uniquement une clé publique Supabase. Les droits d’envoi et de suppression sont contrôlés par les règles du serveur. Ne publiez aucune donnée personnelle concernant un élève.</p>
 </section>
 </main>
@@ -109,7 +117,7 @@ async function verifyAdmin(){
  if(error||!user){currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');return;}
  const {data,error:checkError}=await supabase.from('site_admins').select('user_id').eq('user_id',user.id).maybeSingle();
  if(checkError||!data){await supabase.auth.signOut();currentUser=null;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');say($('login-status'),'Ce compte ne possède pas les droits administrateur.','error');return;}
- currentUser=user;$('admin-account').textContent='Connecté : '+user.email;loadNews();loadGalleryAdmin();loadHomepagePhotoAdmin();loadHomepageVideoAdmin();
+ currentUser=user;$('admin-account').textContent='Connecté : '+user.email;loadNews();loadGalleryAdmin();loadHomepagePhotoAdmin();loadHomepageVideoAdmin();loadContactRequests();
  loginPanel.classList.add('admin-hidden');editorPanel.classList.remove('admin-hidden');
 }
 $('forgot-password-btn').addEventListener('click',async()=>{const email=$('admin-email').value.trim();if(!email){say($('login-status'),'Saisissez d’abord votre adresse e-mail.','error');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./admin-actualites.html'});if(error){say($('login-status'),'Impossible d’envoyer le lien de réinitialisation. Vérifiez la configuration e-mail Supabase.','error');return;}say($('login-status'),'Si cette adresse est autorisée, un lien de réinitialisation vient d’être envoyé. Consultez votre boîte e-mail et vos courriers indésirables.','ok');});
@@ -200,6 +208,58 @@ $('gallery-form').addEventListener('submit',async e=>{
  }catch(error){say($('gallery-admin-status'),error.message||'Le transfert a échoué.','error');}
  finally{btn.disabled=false;}
 });
+async function loadContactRequests(){
+ const box=$('contact-request-list');
+ if(!box||!currentUser)return;
+ say($('contact-inbox-status'),'Chargement des messages…');
+ box.textContent='';
+ const {data,error}=await supabase.from('site_contact_requests').select('id,name,reply_contact,level,subject,message,status,created_at,handled_at').order('created_at',{ascending:false}).limit(100);
+ if(error){say($('contact-inbox-status'),'Impossible de charger les messages. Vérifiez les droits administrateur.','error');return;}
+ const items=data||[];
+ say($('contact-inbox-status'),items.length+' demande(s) enregistrée(s).','ok');
+ if(!items.length){box.textContent='Aucun message reçu pour le moment.';return;}
+ items.forEach(item=>{
+  const card=document.createElement('article');
+  card.style.cssText='border:1px solid #e5ddea;border-radius:10px;padding:15px;margin:12px 0;background:#fff';
+  const title=document.createElement('h3');
+  title.textContent=item.subject+' — '+item.name;
+  title.style.cssText='margin:0 0 8px;color:#39245f';
+  const date=document.createElement('p');
+  date.textContent='Reçu le '+new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Conakry'}).format(new Date(item.created_at))+' · '+({new:'Nouveau',read:'Lu',replied:'Répondu',archived:'Archivé'}[item.status]||item.status);
+  const contact=document.createElement('p');
+  contact.textContent='Coordonnée de réponse : '+item.reply_contact;
+  const level=document.createElement('p');
+  level.textContent='Niveau concerné : '+(item.level||'Non précisé');
+  const message=document.createElement('p');
+  message.textContent=item.message;
+  message.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0';
+  const controls=document.createElement('div');
+  controls.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+  const select=document.createElement('select');
+  select.setAttribute('aria-label','Statut du message');
+  [['new','Nouveau'],['read','Lu'],['replied','Répondu'],['archived','Archivé']].forEach(([value,label])=>{
+   const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);
+  });
+  select.value=item.status;
+  const save=document.createElement('button');
+  save.type='button';save.className='btn';save.textContent='Enregistrer le statut';
+  save.addEventListener('click',async()=>{
+   save.disabled=true;
+   const nextStatus=select.value;
+   const {error:updateError}=await supabase.from('site_contact_requests').update({status:nextStatus,handled_at:nextStatus==='new'?null:new Date().toISOString()}).eq('id',item.id);
+   save.disabled=false;
+   if(updateError){say($('contact-inbox-status'),'Impossible de mettre à jour ce message.','error');return;}
+   say($('contact-inbox-status'),'Statut du message mis à jour.','ok');
+   await loadContactRequests();
+  });
+  const reply=document.createElement('a');
+  reply.className='btn';reply.textContent='Répondre';reply.href=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.reply_contact)?'mailto:'+item.reply_contact:'tel:'+item.reply_contact.replace(/[^+0-9]/g,'');
+  controls.append(select,save,reply);
+  card.append(title,date,contact,level,message,controls);
+  box.append(card);
+ });
+}
+$('refresh-contact-requests').addEventListener('click',loadContactRequests);
 async function loadNews(){
  const box=$('news-list');if(!box||!currentUser)return;
  box.textContent='Chargement des publications…';
