@@ -1228,3 +1228,29 @@ button,input,select,textarea{font:inherit}
 .ks-cycle-lycee i:nth-child(2){left:27%;top:48%;width:46%;height:32%;border:2px solid #765a91;border-radius:50% 50% 9px 9px;background:#e6dced}
 .ks-cycle-lycee i:nth-child(3){left:49%;top:10%;width:3px;height:70%;background:#b18a3c;transform:rotate(32deg)}
 @media(max-width:700px){.ks-cycle-art{height:105px;margin:12px 0 14px}}
+
+
+/* Présentation — identité, mission et vision */
+.about-visual-band{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}
+.about-visual-band .school-photo-slot{min-width:0;padding:22px;border:1px solid #ebe4f0;border-radius:14px;background:linear-gradient(145deg,#fff,#faf7fc);box-shadow:0 14px 34px rgba(40,24,63,.07);text-align:center}
+.about-visual-band .school-photo-slot .ks-art{height:190px;min-height:190px;width:100%;margin:0 0 15px}
+.about-visual-band .school-photo-slot>b{display:block;color:var(--violet);font:600 19px Georgia,serif}
+.about-visual-band .school-photo-slot>small{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.about-visual-copy h2{margin:10px 0 13px;color:var(--violet);font:clamp(28px,3.6vw,40px)/1.2 Georgia,serif}
+.about-visual-copy p{max-width:620px;color:#625970}
+.about-pillars{padding-top:24px;padding-bottom:66px}
+.about-pillars-heading{max-width:720px;margin-bottom:28px}
+.about-pillars-heading h2{margin:10px 0;color:var(--violet);font:clamp(30px,4vw,43px)/1.2 Georgia,serif}
+.about-pillars-heading p{color:var(--muted);max-width:650px}
+.about-pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.about-pillar-grid article{position:relative;min-width:0;padding:27px 24px;border:1px solid #e9e2f0;border-radius:12px;background:linear-gradient(145deg,#fff,#faf8fc);box-shadow:0 12px 30px rgba(40,24,63,.055)}
+.about-pillar-number{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#f5edda;color:#8c6826;font:18px Georgia,serif}
+.about-pillar-grid h3{margin:17px 0 8px;color:var(--violet);font:24px Georgia,serif}
+.about-pillar-grid p{margin:0;color:#625970;font-size:14px;line-height:1.75}
+@media(max-width:760px){
+ .about-visual-band{grid-template-columns:1fr;gap:24px}
+ .about-visual-band .school-photo-slot .ks-art{height:155px;min-height:155px}
+ .about-pillars{padding-top:12px;padding-bottom:45px}
+ .about-pillar-grid{grid-template-columns:1fr}
+ .about-pillar-grid article{padding:22px}
+}
