@@ -84,7 +84,7 @@ async function loadHomePhotos(){
   if(slot==='hero'){const img=document.querySelector('[data-home-photo="hero"]');if(img){img.src=publicFile.publicUrl;img.alt='Photographie officielle du Complexe Scolaire KS';}const note=document.getElementById('home-hero-photo-note');if(note)note.hidden=true;}
   else{const card=document.querySelector('[data-home-photo-slot="'+slot+'"]');const img=card?.querySelector('img[data-home-photo]');if(img){img.src=publicFile.publicUrl;img.hidden=false;card.classList.add('has-home-photo');}}
  }
- if(latestVideo){const {data:pub}=homeSupabase.storage.from('site-media').getPublicUrl('home/'+latestVideo);const video=document.getElementById('home-hero-video'),section=document.getElementById('home-video-hero'),fallback=document.querySelector('.home-hero');if(pub?.publicUrl&&video&&section&&fallback){video.src=pub.publicUrl;section.hidden=false;fallback.hidden=true;video.load();video.play().catch(()=>{});}}
+ if(latestVideo){const {data:pub}=homeSupabase.storage.from('site-media').getPublicUrl('home/'+latestVideo);const video=document.getElementById('home-hero-video'),section=document.getElementById('home-video-hero'),fallback=document.querySelector('.home-hero');if(pub?.publicUrl&&video&&section&&fallback){video.addEventListener('loadeddata',()=>{section.hidden=false;fallback.hidden=true;video.play().catch(()=>{});},{once:true});video.addEventListener('error',()=>{section.hidden=true;fallback.hidden=false;},{once:true});video.src=pub.publicUrl;video.load();}}
 }
 loadHomePhotos();
 async function loadHomeNews(){
