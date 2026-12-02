@@ -96,6 +96,11 @@
  <button class="btn" type="button" id="refresh-contact-requests">Actualiser les messages</button>
 </div>
 <p id="contact-inbox-status" class="admin-status" role="status" aria-live="polite">Chargement des messages…</p>
+<div class="admin-grid" style="margin:14px 0">
+ <div class="admin-field"><label for="contact-search">Rechercher un message</label><input id="contact-search" type="search" placeholder="Nom, sujet ou contenu…"></div>
+ <div class="admin-field"><label for="contact-filter">Filtrer par statut</label><select id="contact-filter"><option value="all">Tous les messages</option><option value="new">Nouveaux</option><option value="read">Lus</option><option value="replied">Répondus</option><option value="archived">Archivés</option></select></div>
+</div>
+<div id="contact-unread-count" class="admin-status" role="status" aria-live="polite">Messages non lus : …</div>
 <div id="contact-request-list" aria-live="polite"></div>
 </section>
 <p class="admin-note">Sécurité : le site utilise uniquement une clé publique Supabase. Les droits d’envoi et de suppression sont contrôlés par les règles du serveur. Ne publiez aucune donnée personnelle concernant un élève.</p>
@@ -208,57 +213,58 @@ $('gallery-form').addEventListener('submit',async e=>{
  }catch(error){say($('gallery-admin-status'),error.message||'Le transfert a échoué.','error');}
  finally{btn.disabled=false;}
 });
-async function loadContactRequests(){
- const box=$('contact-request-list');
- if(!box||!currentUser)return;
- say($('contact-inbox-status'),'Chargement des messages…');
- box.textContent='';
- const {data,error}=await supabase.from('site_contact_requests').select('id,name,reply_contact,level,subject,message,status,created_at,handled_at').order('created_at',{ascending:false}).limit(100);
- if(error){say($('contact-inbox-status'),'Impossible de charger les messages. Vérifiez les droits administrateur.','error');return;}
- const items=data||[];
- say($('contact-inbox-status'),items.length+' demande(s) enregistrée(s).','ok');
- if(!items.length){box.textContent='Aucun message reçu pour le moment.';return;}
+let cachedContactRequests=[];
+const contactStatusLabels={new:'Nouveau',read:'Lu',replied:'Répondu',archived:'Archivé'};
+function renderContactRequests(){
+ const box=$('contact-request-list');if(!box)return;
+ const query=($('contact-search')?.value||'').trim().toLocaleLowerCase('fr');
+ const filter=$('contact-filter')?.value||'all';
+ const unread=cachedContactRequests.filter(item=>item.status==='new').length;
+ $('contact-unread-count').textContent='Messages non lus : '+unread+' · Total : '+cachedContactRequests.length;
+ $('contact-unread-count').className='admin-status'+(unread?'':' ok');
+ const items=cachedContactRequests.filter(item=>{
+  const haystack=[item.name,item.subject,item.reply_contact,item.level,item.message].join(' ').toLocaleLowerCase('fr');
+  return (filter==='all'||item.status===filter)&&(!query||haystack.includes(query));
+ });
+ box.innerHTML='';
+ if(!items.length){box.textContent=cachedContactRequests.length?'Aucun message ne correspond à votre recherche.':'Aucun message reçu pour le moment.';return;}
  items.forEach(item=>{
   const card=document.createElement('article');
-  card.style.cssText='border:1px solid #e5ddea;border-radius:10px;padding:15px;margin:12px 0;background:#fff';
-  const title=document.createElement('h3');
-  title.textContent=item.subject+' — '+item.name;
-  title.style.cssText='margin:0 0 8px;color:#39245f';
-  const date=document.createElement('p');
-  date.textContent='Reçu le '+new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Conakry'}).format(new Date(item.created_at))+' · '+({new:'Nouveau',read:'Lu',replied:'Répondu',archived:'Archivé'}[item.status]||item.status);
-  const contact=document.createElement('p');
-  contact.textContent='Coordonnée de réponse : '+item.reply_contact;
-  const level=document.createElement('p');
-  level.textContent='Niveau concerné : '+(item.level||'Non précisé');
-  const message=document.createElement('p');
-  message.textContent=item.message;
-  message.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0';
-  const controls=document.createElement('div');
-  controls.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
-  const select=document.createElement('select');
-  select.setAttribute('aria-label','Statut du message');
-  [['new','Nouveau'],['read','Lu'],['replied','Répondu'],['archived','Archivé']].forEach(([value,label])=>{
-   const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);
-  });
+  card.style.cssText='border:1px solid #e5ddea;border-radius:10px;padding:15px;margin:12px 0;background:'+(item.status==='new'?'#fffaf0':'#fff')+';border-left:4px solid '+(item.status==='new'?'#c58a20':'#ded5e6');
+  const title=document.createElement('h3');title.textContent=item.subject+' — '+item.name;title.style.cssText='margin:0 0 8px;color:#39245f';
+  const date=document.createElement('p');date.textContent='Reçu le '+new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Conakry'}).format(new Date(item.created_at))+' · '+(contactStatusLabels[item.status]||item.status)+(item.status==='new'?' · ● NON LU':'');
+  if(item.status==='new')date.style.fontWeight='700';
+  const contact=document.createElement('p');contact.textContent='Coordonnée de réponse : '+item.reply_contact;
+  const level=document.createElement('p');level.textContent='Niveau concerné : '+(item.level||'Non précisé');
+  const message=document.createElement('p');message.textContent=item.message;message.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0';
+  const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+  const select=document.createElement('select');select.setAttribute('aria-label','Statut du message');
+  [['new','Nouveau'],['read','Lu'],['replied','Répondu'],['archived','Archivé']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);});
   select.value=item.status;
-  const save=document.createElement('button');
-  save.type='button';save.className='btn';save.textContent='Enregistrer le statut';
+  const save=document.createElement('button');save.type='button';save.className='btn';save.textContent='Enregistrer le statut';
   save.addEventListener('click',async()=>{
-   save.disabled=true;
    const nextStatus=select.value;
+   if(nextStatus==='archived'&&item.status!=='archived'&&!confirm('Archiver ce message ? Vous pourrez le retrouver avec le filtre « Archivés ».'))return;
+   save.disabled=true;
    const {error:updateError}=await supabase.from('site_contact_requests').update({status:nextStatus,handled_at:nextStatus==='new'?null:new Date().toISOString()}).eq('id',item.id);
    save.disabled=false;
    if(updateError){say($('contact-inbox-status'),'Impossible de mettre à jour ce message.','error');return;}
-   say($('contact-inbox-status'),'Statut du message mis à jour.','ok');
-   await loadContactRequests();
+   say($('contact-inbox-status'),'Statut du message mis à jour.','ok');await loadContactRequests();
   });
-  const reply=document.createElement('a');
-  reply.className='btn';reply.textContent='Répondre';reply.href=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.reply_contact)?'mailto:'+item.reply_contact:'tel:'+item.reply_contact.replace(/[^+0-9]/g,'');
-  controls.append(select,save,reply);
-  card.append(title,date,contact,level,message,controls);
-  box.append(card);
+  const reply=document.createElement('a');reply.className='btn';reply.textContent='Répondre';reply.href=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(item.reply_contact)?'mailto:'+item.reply_contact:'tel:'+item.reply_contact.replace(/[^+0-9]/g,'');
+  controls.append(select,save,reply);card.append(title,date,contact,level,message,controls);box.append(card);
  });
 }
+async function loadContactRequests(){
+ const box=$('contact-request-list');if(!box||!currentUser)return;
+ say($('contact-inbox-status'),'Chargement des messages…');box.textContent='';
+ const {data,error}=await supabase.from('site_contact_requests').select('id,name,reply_contact,level,subject,message,status,created_at,handled_at').order('created_at',{ascending:false}).limit(100);
+ if(error){say($('contact-inbox-status'),'Impossible de charger les messages. Vérifiez les droits administrateur.','error');return;}
+ cachedContactRequests=data||[];
+ say($('contact-inbox-status'),cachedContactRequests.length+' demande(s) enregistrée(s).','ok');renderContactRequests();
+}
+$('contact-search').addEventListener('input',renderContactRequests);
+$('contact-filter').addEventListener('change',renderContactRequests);
 $('refresh-contact-requests').addEventListener('click',loadContactRequests);
 async function loadNews(){
  const box=$('news-list');if(!box||!currentUser)return;
