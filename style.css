@@ -1456,7 +1456,7 @@ button,input,select,textarea{font:inherit}
   flex-direction:column!important;gap:4px!important;text-align:center!important;
   font-size:13px!important;line-height:1.2;
  }
- .nav .brand img{width:45px!important;height:45px!important;flex:0 0 45px!important}
+ .nav .brand img{width:30px!important;height:30px!important;flex:0 0 30px!important;max-width:30px!important}
  .nav .brand small{margin-top:3px!important;font-size:8px!important;letter-spacing:.12em!important}
  .nav .links{
   width:100%;justify-content:flex-start!important;flex-wrap:nowrap!important;
@@ -1488,7 +1488,7 @@ button,input,select,textarea{font:inherit}
 }
 @media(max-width:390px){
  :root{--ks-ribbon-sticky-offset:88px}
- .nav .brand img{width:42px!important;height:42px!important;flex-basis:42px!important}
+ .nav .brand img{width:26px!important;height:26px!important;flex-basis:26px!important;max-width:26px!important}
  .nav .brand{font-size:12px!important}
  .nav .links{gap:3px!important}
  .nav .links a{padding:6px 8px!important;font-size:10px!important}
