@@ -918,3 +918,21 @@ body.gallery-lightbox-open{overflow:hidden}
 .home-video-copy .hero-actions{margin:28px 0 18px}.home-video-copy .btn-light{background:rgba(255,255,255,.94);border-color:#fff}
 .home-video-motto{color:#f0d38f;font-size:12px;font-weight:800;letter-spacing:2.5px}.home-video-motto span{color:#fff}
 @media(max-width:700px){.home-video-hero{min-height:570px;min-height:72svh}.home-video-hero>video{object-position:center 40%}.home-video-shade{background:linear-gradient(90deg,rgba(24,14,36,.72),rgba(24,14,36,.25)),linear-gradient(0deg,rgba(20,13,29,.72),transparent 80%)}.home-video-copy{width:88%;padding:66px 0 88px}.home-video-copy h1{font-size:clamp(38px,10vw,56px)}.home-video-copy .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}.home-video-copy .hero-actions .btn{width:100%;text-align:center}.home-video-motto{font-size:10px;letter-spacing:1.7px}}
+
+/* Icônes discrètes devant les rubriques du menu principal */
+.links a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.links a::before{display:inline-grid;place-items:center;width:17px;height:17px;flex:0 0 17px;color:#b18a3c;font-size:17px;line-height:1;font-weight:700}
+.links a[href="index.html"]::before{content:"⌂"}
+.links a[href="presentation.html"]::before{content:"◈"}
+.links a[href="enseignement.html"]::before{content:"▤"}
+.links a[href="admissions.html"]::before{content:"✧"}
+.links a[href="actualites.html"]::before{content:"▣"}
+.links a[href="galerie.html"]::before{content:"▧"}
+.links a[href="parents-eleves.html"]::before{content:"♧"}
+.links a[href="contact.html"]::before{content:"☎"}
+.links a:hover::before,.links a.active::before{color:#52377d}
+.links a:focus-visible{outline:2px solid #d7ad52;outline-offset:5px;border-radius:3px}
+@media(max-width:760px){
+ .links a{gap:6px}
+ .links a::before{width:15px;height:15px;flex-basis:15px;font-size:15px}
+}
