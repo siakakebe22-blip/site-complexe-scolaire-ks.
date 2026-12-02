@@ -101,6 +101,11 @@
  <div class="admin-field"><label for="contact-filter">Filtrer par statut</label><select id="contact-filter"><option value="all">Tous les messages</option><option value="new">Nouveaux</option><option value="read">Lus</option><option value="replied">Répondus</option><option value="archived">Archivés</option></select></div>
 </div>
 <div id="contact-unread-count" class="admin-status" role="status" aria-live="polite">Messages non lus : …</div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0">
+ <button class="btn" type="button" id="contact-sound-toggle" aria-pressed="false">Activer l’alerte sonore</button>
+ <span id="contact-polling-note" class="admin-note">Actualisation automatique toutes les 60 secondes.</span>
+</div>
+<p id="contact-new-alert" class="admin-status" role="alert" aria-live="assertive" hidden></p>
 <div id="contact-request-list" aria-live="polite"></div>
 </section>
 <p class="admin-note">Sécurité : le site utilise uniquement une clé publique Supabase. Les droits d’envoi et de suppression sont contrôlés par les règles du serveur. Ne publiez aucune donnée personnelle concernant un élève.</p>
@@ -214,7 +219,36 @@ $('gallery-form').addEventListener('submit',async e=>{
  finally{btn.disabled=false;}
 });
 let cachedContactRequests=[];
+let knownContactRequestIds=null;
+let contactSoundEnabled=false;
+let contactAudioContext=null;
+const originalAdminTitle=document.title;
 const contactStatusLabels={new:'Nouveau',read:'Lu',replied:'Répondu',archived:'Archivé'};
+function playContactAlert(){
+ if(!contactSoundEnabled)return;
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!contactAudioContext)contactAudioContext=new AudioContextClass();
+  if(contactAudioContext.state==='suspended')contactAudioContext.resume();
+  const oscillator=contactAudioContext.createOscillator(),gain=contactAudioContext.createGain();
+  oscillator.type='sine';oscillator.frequency.value=880;
+  gain.gain.setValueAtTime(0.0001,contactAudioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.12,contactAudioContext.currentTime+0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001,contactAudioContext.currentTime+0.28);
+  oscillator.connect(gain);gain.connect(contactAudioContext.destination);
+  oscillator.start();oscillator.stop(contactAudioContext.currentTime+0.3);
+ }catch(_){}
+}
+$('contact-sound-toggle').addEventListener('click',async()=>{
+ contactSoundEnabled=!contactSoundEnabled;
+ const btn=$('contact-sound-toggle');
+ btn.textContent=contactSoundEnabled?'Désactiver l’alerte sonore':'Activer l’alerte sonore';
+ btn.setAttribute('aria-pressed',String(contactSoundEnabled));
+ if(contactSoundEnabled){
+  try{const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(AudioContextClass){if(!contactAudioContext)contactAudioContext=new AudioContextClass();if(contactAudioContext.state==='suspended')await contactAudioContext.resume();}}catch(_){}
+ }
+});
 function renderContactRequests(){
  const box=$('contact-request-list');if(!box)return;
  const query=($('contact-search')?.value||'').trim().toLocaleLowerCase('fr');
@@ -222,6 +256,7 @@ function renderContactRequests(){
  const unread=cachedContactRequests.filter(item=>item.status==='new').length;
  $('contact-unread-count').textContent='Messages non lus : '+unread+' · Total : '+cachedContactRequests.length;
  $('contact-unread-count').className='admin-status'+(unread?'':' ok');
+ document.title=unread?'('+unread+') '+originalAdminTitle:originalAdminTitle;
  const items=cachedContactRequests.filter(item=>{
   const haystack=[item.name,item.subject,item.reply_contact,item.level,item.message].join(' ').toLocaleLowerCase('fr');
   return (filter==='all'||item.status===filter)&&(!query||haystack.includes(query));
@@ -255,17 +290,30 @@ function renderContactRequests(){
   controls.append(select,save,reply);card.append(title,date,contact,level,message,controls);box.append(card);
  });
 }
-async function loadContactRequests(){
+async function loadContactRequests(options={}){
  const box=$('contact-request-list');if(!box||!currentUser)return;
- say($('contact-inbox-status'),'Chargement des messages…');box.textContent='';
+ const silent=options.silent===true;
+ if(!silent)say($('contact-inbox-status'),'Chargement des messages…');
+ if(!silent)box.textContent='';
  const {data,error}=await supabase.from('site_contact_requests').select('id,name,reply_contact,level,subject,message,status,created_at,handled_at').order('created_at',{ascending:false}).limit(100);
- if(error){say($('contact-inbox-status'),'Impossible de charger les messages. Vérifiez les droits administrateur.','error');return;}
- cachedContactRequests=data||[];
- say($('contact-inbox-status'),cachedContactRequests.length+' demande(s) enregistrée(s).','ok');renderContactRequests();
+ if(error){if(!silent)say($('contact-inbox-status'),'Impossible de charger les messages. Vérifiez les droits administrateur.','error');return;}
+ const nextItems=data||[];
+ const incoming=knownContactRequestIds===null?[]:nextItems.filter(item=>!knownContactRequestIds.has(item.id));
+ knownContactRequestIds=new Set(nextItems.map(item=>item.id));
+ cachedContactRequests=nextItems;
+ if(incoming.length){
+  const alert=$('contact-new-alert');
+  alert.hidden=false;
+  alert.textContent=incoming.length+' nouveau(x) message(s) reçu(s) : '+incoming.slice(0,3).map(item=>item.name+' (« '+item.subject+' »)').join(' ; ')+(incoming.length>3?'…':'');
+  playContactAlert();
+  say($('contact-inbox-status'),'Nouveau message détecté. Boîte de réception actualisée.','ok');
+ }else if(!silent){say($('contact-inbox-status'),cachedContactRequests.length+' demande(s) enregistrée(s).','ok');}
+ renderContactRequests();
 }
 $('contact-search').addEventListener('input',renderContactRequests);
 $('contact-filter').addEventListener('change',renderContactRequests);
 $('refresh-contact-requests').addEventListener('click',loadContactRequests);
+window.setInterval(()=>{if(currentUser)loadContactRequests({silent:true});},60000);
 async function loadNews(){
  const box=$('news-list');if(!box||!currentUser)return;
  box.textContent='Chargement des publications…';
