@@ -1436,3 +1436,64 @@ button,input,select,textarea{font:inherit}
 .home-news-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;margin-bottom:9px}
 .home-news-meta .home-news-category{display:inline-flex;align-items:center;margin:0;padding:5px 9px;border:1px solid #eadfc9;border-radius:999px;background:#fbf7ed;line-height:1.2}
 .home-news-meta time{display:inline-block;line-height:1.5}
+
+
+/* KS — Finition mobile : identité centrée, menu discret et bandeau flottant */
+:root{--ks-ribbon-sticky-offset:76px}
+.school-year-ribbon{
+ position:sticky!important;top:0!important;z-index:120!important;
+ box-shadow:0 5px 18px rgba(25,14,38,.18);
+}
+.navwrap{
+ position:sticky!important;top:var(--ks-ribbon-sticky-offset)!important;
+ z-index:110!important;
+}
+@media(max-width:760px){
+ :root{--ks-ribbon-sticky-offset:92px}
+ .nav{padding:10px 12px 8px!important;gap:8px!important}
+ .nav .brand{
+  width:100%;justify-content:center!important;align-items:center!important;
+  flex-direction:column!important;gap:4px!important;text-align:center!important;
+  font-size:13px!important;line-height:1.2;
+ }
+ .nav .brand img{width:45px!important;height:45px!important;flex:0 0 45px!important}
+ .nav .brand small{margin-top:3px!important;font-size:8px!important;letter-spacing:.12em!important}
+ .nav .links{
+  width:100%;justify-content:flex-start!important;flex-wrap:nowrap!important;
+  gap:5px!important;padding:4px 2px 6px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-width:none;scroll-snap-type:x proximity;
+ }
+ .nav .links::-webkit-scrollbar{display:none}
+ .nav .links a{
+  min-height:31px!important;padding:6px 9px!important;
+  border:1px solid transparent!important;border-radius:7px!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#5d5369!important;font-size:11px!important;font-weight:600!important;
+  scroll-snap-align:start;
+ }
+ .nav .links a.active{
+  color:#4d2873!important;background:#f4eff8!important;
+  border-color:#e8deef!important;box-shadow:none!important;
+ }
+ .nav .links a:hover{transform:none!important;box-shadow:none!important}
+ .nav .links a::after{display:none!important}
+ .school-year-ribbon{gap:4px 10px!important;padding:10px 10px 8px!important;min-height:unset!important}
+ .school-year-ribbon-title{font-size:13px!important;letter-spacing:.055em!important}
+ .school-year-ribbon-subtitle{font-size:8px!important;letter-spacing:.12em!important}
+ .school-year-ribbon-clock{gap:3px 9px!important}
+ .clock-date{font-size:11px!important}
+ .clock-time{font-size:15px!important}
+ .clock-zone{font-size:7px!important}
+}
+@media(max-width:390px){
+ :root{--ks-ribbon-sticky-offset:88px}
+ .nav .brand img{width:42px!important;height:42px!important;flex-basis:42px!important}
+ .nav .brand{font-size:12px!important}
+ .nav .links{gap:3px!important}
+ .nav .links a{padding:6px 8px!important;font-size:10px!important}
+ .school-year-ribbon-title{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav .links a{scroll-behavior:auto!important;transition:none!important}
+}
