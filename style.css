@@ -1547,3 +1547,11 @@ button,input,select,textarea{font:inherit}
 .footer-nav .footer-admin-link:focus-visible{outline:2px solid #f0d38f;outline-offset:4px}
 @media(max-width:520px){.footer-nav .footer-admin-link{padding:8px 11px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.footer-nav .footer-admin-link{transition:none}.footer-nav .footer-admin-link:hover{transform:none}}
+
+/* KS — Raccourci administrateur : visible uniquement après vérification du rôle */
+.nav .admin-nav-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;border:1px solid #c8b47d;border-radius:999px;color:#f4dfaa;background:#ffffff12;font-size:12px;font-weight:800;white-space:nowrap;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.nav .admin-nav-shortcut svg{width:16px;height:16px;flex:0 0 16px}
+.nav .admin-nav-shortcut:hover,.nav .admin-nav-shortcut:focus-visible{color:#fff;background:#ffffff20;border-color:#f0d38f;transform:translateY(-1px)}
+.nav .admin-nav-shortcut:focus-visible{outline:2px solid #f0d38f;outline-offset:3px}
+@media(max-width:760px){.nav .admin-nav-shortcut{padding:7px 9px;gap:5px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.nav .admin-nav-shortcut{transition:none}}
