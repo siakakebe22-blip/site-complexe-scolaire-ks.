@@ -1159,3 +1159,46 @@ button,input,select,textarea{font:inherit}
 @media(min-width:1200px){
   body{font-size:16.5px}
 }
+
+
+/* Galerie provisoire KS — illustrations graphiques clairement distinctes des photos */
+.ks-art{
+  position:relative;isolation:isolate;display:block;width:100%;height:100%;
+  min-height:145px;overflow:hidden;margin:0 auto 16px;
+  border:1px solid rgba(215,173,82,.42);border-radius:12px;
+  background:linear-gradient(145deg,#f8f4fb 0%,#eee7f5 58%,#f9f4e8 100%);
+}
+.ks-art::before,.ks-art::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.ks-art::before{width:170px;height:170px;right:-35px;top:-65px;border:1px solid rgba(82,55,125,.22);box-shadow:0 0 0 18px rgba(82,55,125,.035),0 0 0 38px rgba(82,55,125,.025)}
+.ks-art::after{width:90px;height:90px;left:-25px;bottom:-42px;background:rgba(215,173,82,.12);border:1px solid rgba(177,138,60,.2)}
+.ks-art i{position:absolute;display:block}
+.ks-art-building i:nth-child(1){left:18%;bottom:20%;width:64%;height:42%;border:2px solid #745b91;border-bottom:0;background:linear-gradient(90deg,#e4d9ee 0 22%,#fff 22% 27%,#e4d9ee 27% 48%,#fff 48% 53%,#e4d9ee 53% 74%,#fff 74% 79%,#e4d9ee 79%);clip-path:polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%)}
+.ks-art-building i:nth-child(2){left:44%;bottom:20%;width:12%;height:25%;background:#d7ad52;border:2px solid #745b91;border-bottom:0}
+.ks-art-building i:nth-child(3){left:12%;right:12%;bottom:18%;height:2px;background:#745b91}
+.ks-art-class i:nth-child(1){left:20%;top:25%;width:60%;height:48%;border:2px solid #745b91;border-radius:7px;background:linear-gradient(#fff 0 16%,#e9e0f1 16% 20%,#fff 20% 100%)}
+.ks-art-class i:nth-child(2){left:29%;top:38%;width:18%;height:18%;border:2px solid #b18a3c;background:#f8e9bb}
+.ks-art-class i:nth-child(3){right:29%;top:38%;width:18%;height:18%;border:2px solid #b18a3c;background:#f8e9bb}
+.ks-art-activity i:nth-child(1){left:23%;top:27%;width:54%;height:42%;border:2px solid #745b91;border-radius:48% 48% 12px 12px;background:linear-gradient(135deg,#fff,#e9e0f1)}
+.ks-art-activity i:nth-child(2){left:36%;top:18%;width:28%;height:20%;border-radius:50%;background:#d7ad52}
+.ks-art-activity i:nth-child(3){left:15%;right:15%;bottom:19%;height:3px;background:#745b91}
+.ks-art-event i:nth-child(1){left:20%;top:23%;width:60%;height:54%;border:2px solid #745b91;border-radius:10px;background:linear-gradient(135deg,#fff 0 48%,#f4ebd7 48%)}
+.ks-art-event i:nth-child(2){left:31%;top:36%;width:38%;height:4px;background:#b18a3c;box-shadow:0 12px #b18a3c,0 24px #b18a3c}
+.ks-art-event i:nth-child(3){left:44%;top:13%;width:12%;height:12%;border-radius:50%;background:#d7ad52}
+.ks-art-team i:nth-child(1){left:22%;top:28%;width:20%;height:20%;border-radius:50%;background:#d7ad52;border:2px solid #745b91}
+.ks-art-team i:nth-child(2){left:40%;top:20%;width:20%;height:20%;border-radius:50%;background:#eee3f4;border:2px solid #745b91}
+.ks-art-team i:nth-child(3){right:22%;top:28%;width:20%;height:20%;border-radius:50%;background:#d7ad52;border:2px solid #745b91;box-shadow:0 48px 0 9px #e5dced,-48px 8px 0 9px #e5dced,48px 8px 0 9px #e5dced}
+.ks-art-success i:nth-child(1){left:39%;top:20%;width:22%;height:22%;transform:rotate(45deg);border:2px solid #b18a3c;background:#fff2ce}
+.ks-art-success i:nth-child(2){left:25%;bottom:22%;width:50%;height:28%;border:2px solid #745b91;border-radius:50% 50% 8px 8px;background:#e7dff0}
+.ks-art-success i:nth-child(3){left:48%;top:13%;width:4px;height:68%;background:#b18a3c;transform:rotate(32deg)}
+.gallery-placeholder{padding:18px 20px 20px;min-height:280px;justify-content:flex-start}
+.gallery-placeholder .ks-art{flex:1 1 auto;min-height:175px}
+.gallery-card-large .gallery-placeholder{min-height:330px}
+.gallery-card .gallery-placeholder>b{font:600 18px Georgia,serif;color:var(--violet)}
+.gallery-placeholder>small{margin-top:6px;color:#776c80;font-size:11px}
+.school-photo-slot .ks-art{width:min(82%,330px);height:145px;min-height:145px;margin:0 auto 14px;border-radius:12px}
+.school-photo-slot{transition:transform .25s ease,box-shadow .25s ease}
+@media(max-width:700px){
+ .gallery-placeholder,.gallery-card-large .gallery-placeholder{min-height:260px}
+ .gallery-placeholder .ks-art{min-height:155px}
+ .school-photo-slot .ks-art{width:min(90%,300px);height:125px;min-height:125px}
+}
