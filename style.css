@@ -1000,3 +1000,17 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(215,173,82,.75);outl
 .footer a:focus-visible{outline-color:#f0d38f}
 .footer>p{line-height:1.8}
 @media(max-width:520px){.footer-nav{gap:7px 15px;margin-bottom:19px;padding-bottom:18px}.footer-nav a{font-size:12px}.footer>p{font-size:13px;overflow-wrap:anywhere}}
+
+/* Parcours éditorial — vie scolaire, réussites et lien avec les familles */
+.ks-life-section{padding-top:38px;padding-bottom:66px}
+.ks-life-section>h2{font:clamp(30px,4vw,44px)/1.18 Georgia,serif;color:var(--violet);margin:12px 0}
+.ks-life-section>.section-sub{max-width:760px}
+.ks-life-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.ks-life-grid article{position:relative;min-height:220px;padding:25px 24px;background:linear-gradient(145deg,#fff,#faf7fc);border:1px solid var(--ks-border,#e9e2f0);border-radius:12px;box-shadow:var(--ks-shadow,0 14px 38px rgba(40,24,63,.08))}
+.ks-life-number{display:block;color:#b18a3c;font:26px Georgia,serif;margin-bottom:16px}
+.ks-life-grid h3{font:23px Georgia,serif;color:var(--violet);margin:0 0 9px}
+.ks-life-grid p{font-size:14px;color:var(--muted);min-height:54px}
+.ks-life-grid a{display:inline-block;margin-top:8px;color:#91691f;font-weight:750;font-size:13px}
+.ks-life-grid a:hover{text-decoration:underline;text-underline-offset:4px}
+.news-category-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+@media(max-width:700px){.ks-life-grid{grid-template-columns:1fr}.ks-life-grid article{min-height:unset}.ks-life-grid p{min-height:unset}}
