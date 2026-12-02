@@ -31,6 +31,7 @@
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 <div class="top"><span>Administration · Complexe Scolaire KS</span><span><a href="actualites.html">Voir les actualités publiques</a></span></div>
+<div class="school-year-ribbon" role="note" aria-label="Année scolaire 2026–2027"><span class="school-year-ribbon-title">ANNÉE SCOLAIRE <strong>2026–2027</strong></span><span class="school-year-ribbon-subtitle">TRAVAIL · RIGUEUR · RÉUSSITE</span><span class="school-year-ribbon-clock" aria-label="Date et heure à Conakry"><span class="clock-date" id="ks-live-date">Chargement de la date…</span><strong class="clock-time" id="ks-live-time">--:--:--</strong><span class="clock-zone">HEURE DE CONAKRY · UTC+0</span></span></div>
 <header class="navwrap"><nav class="nav" aria-label="Navigation principale"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo officiel du Complexe Scolaire KS"><span>COMPLEXE SCOLAIRE KS<small>ESPACE DE PUBLICATION</small></span></a><div class="links"><a href="index.html">Accueil</a><a href="actualites.html">Actualités publiques</a></div></nav></header>
 <main id="main-content">
 <section class="news-hero"><div class="intro-label">Espace sécurisé</div><h1>Administration des <em>actualités.</em></h1><p>Connectez-vous pour publier directement les actualités de l’établissement et transférer vos photos ou vidéos depuis votre téléphone.</p></section>
@@ -290,5 +291,21 @@ $('news-form').addEventListener('submit',async e=>{
 });
 supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');$('recovery-panel').classList.remove('admin-hidden');say($('recovery-status'),'Choisissez votre nouveau mot de passe.');return;}if(!recoveryMode)setTimeout(verifyAdmin,0);});
 verifyAdmin();
+</script>
+<script>
+(function(){
+ const dateNode=document.getElementById("ks-live-date");
+ const timeNode=document.getElementById("ks-live-time");
+ if(!dateNode||!timeNode)return;
+ const dateFormat=new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Conakry",weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+ const timeFormat=new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Conakry",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+ function updateConakryClock(){
+  const now=new Date();
+  dateNode.textContent=dateFormat.format(now);
+  timeNode.textContent=timeFormat.format(now);
+ }
+ updateConakryClock();
+ window.setInterval(updateConakryClock,1000);
+})();
 </script>
 </body></html>
