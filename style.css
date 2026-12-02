@@ -1355,3 +1355,36 @@ button,input,select,textarea{font:inherit}
 @media(max-width:850px){.contact-details{gap:22px}.contact-side{max-width:none}.contact-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.contact-hero:after{right:-175px;opacity:.55}.contact-details{padding-top:34px;padding-bottom:38px}.contact-side{padding:22px 19px}.contact-info-grid{grid-template-columns:1fr}.contact-info-grid article:nth-child(3){grid-column:auto}.contact-form-section{padding-top:38px;padding-bottom:44px}.contact-submit{width:100%}.contact-bottom{padding:38px 18px}}
 @media(prefers-reduced-motion:reduce){.contact-info-grid article{transition:none}.contact-info-grid article:hover{transform:none}}
+
+
+/* Bandeau tricolore de l’année scolaire — identité guinéenne et signature KS */
+.school-year-ribbon{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+ gap:clamp(12px,3vw,34px);flex-wrap:wrap;width:100%;min-height:62px;
+ padding:12px 20px 13px;overflow:hidden;text-align:center;color:#fff;
+ background:linear-gradient(105deg,#28183f 0%,#39245f 52%,#28183f 100%);
+ border-bottom:1px solid rgba(215,173,82,.35);
+}
+.school-year-ribbon:before{
+ content:"";position:absolute;z-index:-1;inset:0 0 auto;height:6px;
+ background:linear-gradient(90deg,#ce1126 0 33.333%,#fcd116 33.333% 66.666%,#009460 66.666% 100%);
+}
+.school-year-ribbon:after{
+ content:"";position:absolute;z-index:-1;left:50%;top:50%;width:240px;height:240px;
+ transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.07);border-radius:50%;
+ box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 44px rgba(255,255,255,.018);
+ pointer-events:none;
+}
+.school-year-ribbon-title{
+ font:600 clamp(15px,2vw,19px)/1.3 Georgia,serif;letter-spacing:.095em;
+ text-shadow:0 1px 8px rgba(0,0,0,.18);
+}
+.school-year-ribbon-title strong{color:#f3d58e;font-weight:700;letter-spacing:.12em}
+.school-year-ribbon-subtitle{
+ color:#eee5f7;font:700 10px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.2em;
+}
+@media(max-width:560px){
+ .school-year-ribbon{min-height:68px;gap:3px;padding:13px 12px 10px}
+ .school-year-ribbon-title{font-size:15px;letter-spacing:.07em}
+ .school-year-ribbon-subtitle{font-size:9px;letter-spacing:.15em}
+}
