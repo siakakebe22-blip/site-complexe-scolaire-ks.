@@ -72,6 +72,7 @@ async function refreshAdminShortcut(){
     if(adminError||!admin)return;
     const nav=document.querySelector('.nav .links');
     if(!nav)return;
+    if(nav.querySelector(adminShortcutSelector))return;
     const link=document.createElement('a');
     link.className='admin-nav-shortcut';
     link.href='admin-actualites.html';
