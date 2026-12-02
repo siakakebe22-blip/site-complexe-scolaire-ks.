@@ -906,6 +906,7 @@ body.gallery-lightbox-open{overflow:hidden}
 #home-photo-current{margin-top:18px}
 #home-photo-current img{max-width:100%}
 
+.home-hero[hidden]{display:none!important}
 /* Bandeau vidéo immersif de la page d’accueil */
 .home-video-hero[hidden]{display:none!important}
 .home-video-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(440px,58vw,690px);overflow:hidden;background:#17111f;color:#fff}
