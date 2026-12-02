@@ -1497,3 +1497,38 @@ button,input,select,textarea{font:inherit}
 @media(prefers-reduced-motion:reduce){
  .nav .links a{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* KS — Barre d'identité et navigation en transparence */
+.navwrap{
+ background:rgba(255,255,255,.34)!important;
+ border-bottom:1px solid rgba(91,43,130,.12)!important;
+ box-shadow:0 5px 20px rgba(40,24,63,.055)!important;
+ -webkit-backdrop-filter:blur(14px);
+ backdrop-filter:blur(14px);
+}
+.nav .brand img{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+.nav .links a{
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
+.nav .links a.active{
+ background:rgba(91,43,130,.09)!important;
+ border-color:rgba(91,43,130,.16)!important;
+ color:#4d2873!important;
+ box-shadow:none!important;
+}
+.nav .links a:hover{
+ background:rgba(255,255,255,.22)!important;
+ border-color:rgba(177,138,60,.28)!important;
+ box-shadow:none!important;
+}
+@media(max-width:760px){
+ .navwrap{background:rgba(255,255,255,.28)!important}
+ .nav .links a.active{background:rgba(91,43,130,.08)!important}
+}
