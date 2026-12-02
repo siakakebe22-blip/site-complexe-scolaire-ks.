@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg"><meta name="theme-color" content="#5b2b82">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_GN"><meta property="og:site_name" content="Complexe Scolaire KS"><meta property="og:title" content="Galerie | Complexe Scolaire KS"><meta property="og:description" content="Les espaces, activités et événements du Complexe Scolaire KS."><meta property="og:url" content="https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./galerie.html">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Galerie | Complexe Scolaire KS"><meta name="twitter:description" content="Découvrez la galerie du Complexe Scolaire KS.">
-<link rel="stylesheet" href="style.css?v=ks-admin-icon-all-pages-2026-12-02">
+<link rel="stylesheet" href="style.css?v=ks-admin-shortcut-auth-2026-12-02">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu principal</a>
@@ -95,5 +95,30 @@ loadGallery();
  updateConakryClock();
  window.setInterval(updateConakryClock,1000);
 })();
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+const adminShortcutClient=createClient('https://gfhlbkluhboehdqzgkej.supabase.co','sb_publishable_ztP6Djaiwx5QCpnZh87tsQ_dvGYER4f');
+const adminShortcutSelector='.admin-nav-shortcut';
+function removeAdminShortcut(){document.querySelectorAll(adminShortcutSelector).forEach(node=>node.remove());}
+async function refreshAdminShortcut(){
+  removeAdminShortcut();
+  try{
+    const {data:{user},error:userError}=await adminShortcutClient.auth.getUser();
+    if(userError||!user)return;
+    const {data:admin,error:adminError}=await adminShortcutClient.from('site_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+    if(adminError||!admin)return;
+    const nav=document.querySelector('.nav .links');
+    if(!nav)return;
+    const link=document.createElement('a');
+    link.className='admin-nav-shortcut';
+    link.href='admin-actualites.html';
+    link.setAttribute('aria-label','Ouvrir l’espace administrateur');
+    link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg><span>Administration</span>';
+    nav.appendChild(link);
+  }catch(error){removeAdminShortcut();console.warn('Vérification du raccourci administrateur indisponible.');}
+}
+adminShortcutClient.auth.onAuthStateChange((_event,session)=>{if(!session)removeAdminShortcut();else window.setTimeout(refreshAdminShortcut,0);});
+refreshAdminShortcut();
 </script>
 </body></html>
