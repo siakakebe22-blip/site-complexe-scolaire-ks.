@@ -1538,3 +1538,12 @@ button,input,select,textarea{font:inherit}
 .school-gallery .school-photo-slot.has-home-photo>.ks-art{display:none!important}
 .school-gallery .school-photo-slot.has-home-photo>img{z-index:1}
 .school-gallery .school-photo-slot.has-home-photo:after{z-index:2}
+
+
+/* Accès administrateur commun à toutes les pages */
+.footer-nav .footer-admin-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid rgba(240,211,143,.62);border-radius:999px;color:#f0d38f;font-size:12px;font-weight:800;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.footer-nav .footer-admin-link svg{display:block;flex:0 0 16px}
+.footer-nav .footer-admin-link:hover,.footer-nav .footer-admin-link:focus-visible{background:rgba(240,211,143,.12);border-color:#f0d38f;color:#fff;text-decoration:none;transform:translateY(-1px)}
+.footer-nav .footer-admin-link:focus-visible{outline:2px solid #f0d38f;outline-offset:4px}
+@media(max-width:520px){.footer-nav .footer-admin-link{padding:8px 11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.footer-nav .footer-admin-link{transition:none}.footer-nav .footer-admin-link:hover{transform:none}}
