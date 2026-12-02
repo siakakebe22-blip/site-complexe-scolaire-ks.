@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta name="google-site-verification" content="h3P4SFtchpynJ9Rk8dlXn3xlxrxq3wURTJDm8biu9Ag" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Complexe Scolaire KS à Koloma 2 / C-GBessia, Conakry, Guinée : maternelle, primaire, collège et lycée. Travail, rigueur et réussite."><title>Complexe Scolaire KS | Accueil</title><link rel="canonical" href="https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./"><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><meta name="theme-color" content="#5b2b82"><meta property="og:type" content="website"><meta property="og:locale" content="fr_GN"><meta property="og:site_name" content="Complexe Scolaire KS"><meta property="og:title" content="Complexe Scolaire KS | Accueil"><meta property="og:description" content="Complexe Scolaire KS à Koloma 2, Conakry. De la maternelle au lycée : travail, rigueur et réussite."><meta property="og:url" content="https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Complexe Scolaire KS | Accueil"><meta name="twitter:description" content="Complexe Scolaire KS à Koloma 2, Conakry. De la maternelle au lycée : travail, rigueur et réussite."><link rel="stylesheet" href="style.css?v=ks-admin-icon-all-pages-2026-12-02"><script type="application/ld+json">{
+<html lang="fr"><head><meta name="google-site-verification" content="h3P4SFtchpynJ9Rk8dlXn3xlxrxq3wURTJDm8biu9Ag" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Complexe Scolaire KS à Koloma 2 / C-GBessia, Conakry, Guinée : maternelle, primaire, collège et lycée. Travail, rigueur et réussite."><title>Complexe Scolaire KS | Accueil</title><link rel="canonical" href="https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./"><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><meta name="theme-color" content="#5b2b82"><meta property="og:type" content="website"><meta property="og:locale" content="fr_GN"><meta property="og:site_name" content="Complexe Scolaire KS"><meta property="og:title" content="Complexe Scolaire KS | Accueil"><meta property="og:description" content="Complexe Scolaire KS à Koloma 2, Conakry. De la maternelle au lycée : travail, rigueur et réussite."><meta property="og:url" content="https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Complexe Scolaire KS | Accueil"><meta name="twitter:description" content="Complexe Scolaire KS à Koloma 2, Conakry. De la maternelle au lycée : travail, rigueur et réussite."><link rel="stylesheet" href="style.css?v=ks-admin-shortcut-auth-2026-12-02"><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   "@id": "https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./#school",
@@ -129,5 +129,30 @@ loadParentVoices();
  updateConakryClock();
  window.setInterval(updateConakryClock,1000);
 })();
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+const adminShortcutClient=createClient('https://gfhlbkluhboehdqzgkej.supabase.co','sb_publishable_ztP6Djaiwx5QCpnZh87tsQ_dvGYER4f');
+const adminShortcutSelector='.admin-nav-shortcut';
+function removeAdminShortcut(){document.querySelectorAll(adminShortcutSelector).forEach(node=>node.remove());}
+async function refreshAdminShortcut(){
+  removeAdminShortcut();
+  try{
+    const {data:{user},error:userError}=await adminShortcutClient.auth.getUser();
+    if(userError||!user)return;
+    const {data:admin,error:adminError}=await adminShortcutClient.from('site_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+    if(adminError||!admin)return;
+    const nav=document.querySelector('.nav .links');
+    if(!nav)return;
+    const link=document.createElement('a');
+    link.className='admin-nav-shortcut';
+    link.href='admin-actualites.html';
+    link.setAttribute('aria-label','Ouvrir l’espace administrateur');
+    link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg><span>Administration</span>';
+    nav.appendChild(link);
+  }catch(error){removeAdminShortcut();console.warn('Vérification du raccourci administrateur indisponible.');}
+}
+adminShortcutClient.auth.onAuthStateChange((_event,session)=>{if(!session)removeAdminShortcut();else window.setTimeout(refreshAdminShortcut,0);});
+refreshAdminShortcut();
 </script>
 </body></html>
