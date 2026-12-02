@@ -936,3 +936,58 @@ body.gallery-lightbox-open{overflow:hidden}
  .links a{gap:6px}
  .links a::before{width:15px;height:15px;flex-basis:15px;font-size:15px}
 }
+
+/* KS DESIGN SYSTEM — finition premium, lisibilité et navigation responsive */
+:root{
+ --violet:#39245f;--violet2:#52377d;--gold:#d7ad52;
+ --ink:#292333;--muted:#6e6877;--cream:#faf8fc;
+ --ks-shadow:0 14px 38px rgba(40,24,63,.09);
+ --ks-border:#e9e2f0;
+}
+html{scroll-padding-top:105px}
+body{font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+.navwrap{background:rgba(255,255,255,.96);border-bottom:1px solid rgba(57,36,95,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{max-width:1240px;min-height:82px;padding:10px 24px}
+.brand{gap:13px;letter-spacing:.025em}
+.brand img{width:62px;height:62px;transition:transform .25s ease}
+.brand:hover img{transform:scale(1.04)}
+.brand small{font-size:9px;letter-spacing:2.1px}
+.links{gap:5px;font-size:13px}
+.links a{position:relative;padding:10px 9px;border-radius:8px;color:#4d4559;transition:background .2s ease,color .2s ease}
+.links a::before{font-size:16px}
+.links a:hover{background:#f5f0f9;color:var(--violet)}
+.links a.active{background:#f2edf7;color:var(--violet);box-shadow:inset 0 0 0 1px #e8dff0}
+.links a.active::after{content:"";position:absolute;left:17px;right:17px;bottom:3px;height:2px;border-radius:2px;background:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(215,173,82,.75);outline-offset:3px}
+.btn{border-radius:7px;padding:12px 21px;box-shadow:0 5px 14px rgba(40,24,63,.08);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(40,24,63,.14)}
+.btn-light:hover{background:#f7f3fa}
+.card,.cycle-card,.family-card,.gallery-card,.contact-form{box-shadow:var(--ks-shadow);border-color:var(--ks-border)}
+.card,.cycle-card,.family-card{border-radius:10px}
+.wrap h2,.home-intro h2,.home-cycles h2,.home-values h2{letter-spacing:-.025em}
+.footer{background:linear-gradient(135deg,#241538,#39245f);padding-top:38px;padding-bottom:32px}
+.footer-nav{border-color:#ffffff26}
+@media(max-width:1000px){
+ .nav{gap:12px}
+ .links{gap:3px;font-size:12px}
+ .links a{padding:9px 7px;gap:5px}
+ .brand{font-size:13px}
+ .brand img{width:54px;height:54px}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:135px}
+ .nav{min-height:unset;gap:10px}
+ .links{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:3px 2px 9px;scrollbar-width:thin;scrollbar-color:#c8b8d8 transparent;-webkit-overflow-scrolling:touch}
+ .links a{flex:0 0 auto;padding:9px 10px;font-size:12px}
+ .links a.active::after{left:15px;right:15px}
+ .brand img{width:49px;height:49px}
+ .navwrap{position:sticky;top:0}
+}
+@media(max-width:420px){
+ .brand{font-size:12px}
+ .brand small{font-size:8px;letter-spacing:1.5px}
+ .links a{font-size:11px;padding:8px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
