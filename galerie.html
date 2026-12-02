@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg"><meta name="theme-color" content="#5b2b82">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_GN"><meta property="og:site_name" content="Complexe Scolaire KS"><meta property="og:title" content="Galerie | Complexe Scolaire KS"><meta property="og:description" content="Les espaces, activités et événements du Complexe Scolaire KS."><meta property="og:url" content="https://siakakebe22-blip.github.io/site-complexe-scolaire-ks./galerie.html">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Galerie | Complexe Scolaire KS"><meta name="twitter:description" content="Découvrez la galerie du Complexe Scolaire KS.">
-<link rel="stylesheet" href="style.css?v=ks-gallery-art-2026-12-02">
+<link rel="stylesheet" href="style.css?v=ks-gallery-runtime-fix-2026-12-02">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu principal</a>
@@ -73,7 +73,9 @@ async function loadGallery(){
  featuredGrid.innerHTML='';photos.filter(photo=>photo.featured).forEach(photo=>featuredGrid.append(makePhotoCard(photo)));
  featuredSection.hidden=!photos.some(photo=>photo.featured);
  photos.forEach(photo=>grid.append(makePhotoCard(photo)));
- const placeholders=document.getElementById('gallery-placeholders');if(placeholders)placeholders.hidden=photos.length>0;\n const note=document.querySelector('.gallery-note');if(note)note.hidden=photos.length>0;\n status.textContent=photos.length?photos.length+' photographie(s) officielle(s) publiée(s), des plus récentes aux plus anciennes.':'Les photographies officielles seront ajoutées progressivement par l’administration.';
+ const placeholders=document.getElementById('gallery-placeholders');if(placeholders)placeholders.hidden=photos.length>0;
+ const note=document.querySelector('.gallery-note');if(note)note.hidden=photos.length>0;
+ status.textContent=photos.length?photos.length+' photographie(s) officielle(s) publiée(s), des plus récentes aux plus anciennes.':'Les photographies officielles seront ajoutées progressivement par l’administration.';
 }
 loadGallery();
 </script>
