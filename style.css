@@ -1388,3 +1388,11 @@ button,input,select,textarea{font:inherit}
  .school-year-ribbon-title{font-size:15px;letter-spacing:.07em}
  .school-year-ribbon-subtitle{font-size:9px;letter-spacing:.15em}
 }
+
+
+/* Horloge permanente — date et heure officielles de Conakry */
+.school-year-ribbon-clock{display:flex;align-items:center;justify-content:center;gap:8px 15px;flex-wrap:wrap;min-width:0;color:#fff;text-align:center}
+.clock-date{font:500 13px/1.4 Georgia,serif;letter-spacing:.025em;text-transform:capitalize;color:#fff}
+.clock-time{font:700 18px/1.2 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.09em;color:#f3d58e;text-shadow:0 1px 9px rgba(0,0,0,.2)}
+.clock-zone{font:700 9px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.14em;color:#d8cbe9}
+@media(max-width:560px){.school-year-ribbon-clock{gap:3px 10px}.clock-date{font-size:12px}.clock-time{font-size:16px}.clock-zone{font-size:8px}}
