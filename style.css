@@ -1321,3 +1321,37 @@ button,input,select,textarea{font:inherit}
 @media(max-width:950px){.family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family-card{min-height:220px}}
 @media(max-width:760px){.family-hero:after{right:-175px;opacity:.55}.family-welcome{padding-top:40px;padding-bottom:38px}.family-resource-band{padding:38px 0 42px}.family-grid{grid-template-columns:1fr}.family-card{min-height:unset}.family-guidance{padding-top:40px;padding-bottom:42px}.family-faq{padding-top:38px;padding-bottom:42px}}
 @media(prefers-reduced-motion:reduce){.family-card,.learning-resource-grid article{transition:none}.family-card:hover,.learning-resource-grid article:hover{transform:none}}
+
+
+/* Contact KS — parcours de contact clair et rassurant */
+.contact-hero{position:relative;isolation:isolate;overflow:hidden}
+.contact-hero:after{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:max(4%,calc((100vw - 1160px)/2));top:50%;transform:translateY(-50%);border:1px solid rgba(177,138,60,.24);border-radius:50%;box-shadow:0 0 0 28px rgba(82,55,125,.035),0 0 0 58px rgba(82,55,125,.025);pointer-events:none}
+.contact-hero>*{position:relative}
+.contact-hero h1{max-width:800px}
+.contact-details{gap:clamp(24px,4vw,48px);padding-top:48px;padding-bottom:52px}
+.contact-side{position:relative;padding:26px 25px 28px;border:1px solid #e9e2f0;border-radius:14px;background:linear-gradient(145deg,#fff,#faf8fc);box-shadow:0 12px 30px rgba(40,24,63,.055)}
+.contact-side h2{line-height:1.2;margin:12px 0}
+.contact-side .btn{min-width:180px;text-align:center}
+.contact-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-info-grid article{position:relative;min-width:0;overflow:hidden;padding:23px 21px;border-radius:12px;box-shadow:0 9px 24px rgba(40,24,63,.045);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.contact-info-grid article:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),#ead9b4)}
+.contact-info-grid article:hover{transform:translateY(-3px);border-color:#d8c8e5;box-shadow:0 14px 28px rgba(40,24,63,.09)}
+.contact-info-grid article:nth-child(3){grid-column:1/-1}
+.contact-info-grid h3{margin:7px 0}
+.contact-info-grid p{overflow-wrap:anywhere}
+.contact-info-grid p a{display:inline-block;padding:2px 0}
+.contact-info-grid a:hover{text-decoration:underline;text-underline-offset:3px}
+.contact-form-section{padding-top:52px;padding-bottom:62px}
+.contact-form{border-radius:14px;box-shadow:0 14px 36px rgba(40,24,63,.07)}
+.contact-form .form-field input,.contact-form .form-field select,.contact-form .form-field textarea{border-radius:8px}
+.contact-form .form-field input:focus-visible,.contact-form .form-field select:focus-visible,.contact-form .form-field textarea:focus-visible{outline:3px solid rgba(215,173,82,.4);outline-offset:1px}
+.contact-submit{min-width:210px;border-radius:999px}
+.contact-form-note{padding:12px 14px;border-left:3px solid var(--gold);background:#faf7ef;border-radius:0 7px 7px 0;line-height:1.65}
+.contact-form-status:empty{display:none}
+.contact-bottom{position:relative;isolation:isolate;overflow:hidden;padding:48px 20px}
+.contact-bottom:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-120px;top:-160px;border:1px solid rgba(240,211,143,.2);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
+.contact-bottom h2{max-width:780px;margin:0 auto 12px}
+.contact-bottom p{max-width:680px;margin:0 auto 12px}
+@media(max-width:850px){.contact-details{gap:22px}.contact-side{max-width:none}.contact-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.contact-hero:after{right:-175px;opacity:.55}.contact-details{padding-top:34px;padding-bottom:38px}.contact-side{padding:22px 19px}.contact-info-grid{grid-template-columns:1fr}.contact-info-grid article:nth-child(3){grid-column:auto}.contact-form-section{padding-top:38px;padding-bottom:44px}.contact-submit{width:100%}.contact-bottom{padding:38px 18px}}
+@media(prefers-reduced-motion:reduce){.contact-info-grid article{transition:none}.contact-info-grid article:hover{transform:none}}
