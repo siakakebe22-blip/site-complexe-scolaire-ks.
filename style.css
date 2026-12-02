@@ -991,3 +991,12 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(215,173,82,.75);outl
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Pied de page — navigation claire et lisible sur tous les écrans */
+.footer-nav{max-width:1040px;margin:0 auto 24px;padding:0 0 22px;display:flex;align-items:center;justify-content:center;gap:9px 22px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.18)}
+.footer-nav a{display:inline-flex;align-items:center;padding:7px 2px;color:#f4eef9;font-size:13px;font-weight:650;transition:color .18s ease}
+.footer-nav a:hover{color:#f0d38f;text-decoration:underline;text-underline-offset:5px}
+.footer a:focus-visible{outline-color:#f0d38f}
+.footer>p{line-height:1.8}
+@media(max-width:520px){.footer-nav{gap:7px 15px;margin-bottom:19px;padding-bottom:18px}.footer-nav a{font-size:12px}.footer>p{font-size:13px;overflow-wrap:anywhere}}
