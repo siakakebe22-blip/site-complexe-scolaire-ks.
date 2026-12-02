@@ -52,7 +52,7 @@
 <form id="news-form">
 <div class="admin-grid">
 <div class="admin-field full"><label for="news-title">Titre de l’actualité *</label><input id="news-title" maxlength="110" required placeholder="Ex. Réunion d’information des parents"></div>
-<div class="admin-field"><label for="news-date">Date de publication *</label><input id="news-date" type="date" required value="2026-12-01"></div>
+<div class="admin-field"><label for="news-date">Date de publication *</label><input id="news-date" type="date" required></div>
 <div class="admin-field"><label for="news-category">Rubrique *</label><select id="news-category"><option>Information</option><option>Admissions</option><option>Sensibilisation</option><option>Vie scolaire</option><option>Événement</option><option>Apprentissages</option><option>Élèves à l’honneur</option><option>Témoignages des parents</option><option>Ressources scolaires</option></select></div>
 <div class="admin-field full"><small>Pour « Élèves à l’honneur », publiez uniquement des réussites vérifiées et des photos autorisées par les responsables légaux lorsque des élèves sont reconnaissables. Évitez les données personnelles sensibles. Pour les témoignages, obtenez l’accord explicite de l’auteur et privilégiez une attribution anonyme (ex. « Parent d’élève »). Pour « Ressources scolaires », publiez des conseils pédagogiques vérifiés et des fiches adaptées aux niveaux de l’établissement ; ne présentez pas comme officielles des dates, des informations sur les programmes ou des consignes qui n’ont pas été confirmées.</small></div><div class="admin-field full"><label for="news-excerpt">Résumé *</label><textarea id="news-excerpt" rows="3" maxlength="300" required></textarea></div>
 <div class="admin-field full"><label for="news-content">Texte complet *</label><textarea id="news-content" rows="6" required></textarea></div>
@@ -100,6 +100,7 @@ const SUPABASE_URL='https://gfhlbkluhboehdqzgkej.supabase.co';
 const SUPABASE_KEY='sb_publishable_ztP6Djaiwx5QCpnZh87tsQ_dvGYER4f';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+$('news-date').value=new Date().toISOString().slice(0,10);
 const loginPanel=$('login-panel'),editorPanel=$('editor-panel');
 let currentUser=null;let recoveryMode=false;let editingNewsId=null;let cachedNews=[];
 const say=(el,message,type='')=>{el.textContent=message;el.className='admin-status'+(type?' '+type:'');};
