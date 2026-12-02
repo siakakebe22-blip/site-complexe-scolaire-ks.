@@ -1532,3 +1532,9 @@ button,input,select,textarea{font:inherit}
  .navwrap{background:rgba(255,255,255,.28)!important}
  .nav .links a.active{background:rgba(91,43,130,.08)!important}
 }
+
+
+/* KS — Correctif : ne pas superposer les illustrations aux photos réelles de l’accueil */
+.school-gallery .school-photo-slot.has-home-photo>.ks-art{display:none!important}
+.school-gallery .school-photo-slot.has-home-photo>img{z-index:1}
+.school-gallery .school-photo-slot.has-home-photo:after{z-index:2}
