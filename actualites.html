@@ -14,15 +14,15 @@ const supabase=createClient("https://gfhlbkluhboehdqzgkej.supabase.co","sb_publi
  const target=document.getElementById('news-list');
  const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const formatNewsContent=value=>{
-  const lines=String(value||'').replace(/\\r\\n?/g,'\\n').split('\\n');
+  const lines=String(value||'').replace(/\r\n?/g,'\n').split('\n');
   const blocks=[];let paragraph=[];let bullets=[];let numbered=[];
   const flushParagraph=()=>{if(paragraph.length){blocks.push('<p>'+paragraph.map(escapeHTML).join('<br>')+'</p>');paragraph=[];}};
   const flushLists=()=>{if(bullets.length){blocks.push('<ul>'+bullets.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>');bullets=[];}if(numbered.length){blocks.push('<ol>'+numbered.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol>');numbered=[];}};
   for(const raw of lines){
    const line=raw.trim();
    if(!line){flushParagraph();flushLists();continue;}
-   if(/^[-•–]\\s+/.test(line)){flushParagraph();numbered.length&&flushLists();bullets.push(line.replace(/^[-•–]\\s+/,''));continue;}
-   if(/^\\d+[.)]\\s+/.test(line)){flushParagraph();bullets.length&&flushLists();numbered.push(line.replace(/^\\d+[.)]\\s+/,''));continue;}
+   if(/^[-•–]\s+/.test(line)){flushParagraph();numbered.length&&flushLists();bullets.push(line.replace(/^[-•–]\s+/,''));continue;}
+   if(/^\d+[.)]\s+/.test(line)){flushParagraph();bullets.length&&flushLists();numbered.push(line.replace(/^\d+[.)]\s+/,''));continue;}
    if(line.length<=90&&line===line.toLocaleUpperCase('fr-FR')&&/[A-ZÀ-ÖØ-Þ]/.test(line)){
     flushParagraph();flushLists();blocks.push('<h4>'+escapeHTML(line)+'</h4>');continue;
    }
