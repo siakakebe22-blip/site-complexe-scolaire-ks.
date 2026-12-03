@@ -1599,3 +1599,23 @@ button,input,select,textarea{font:inherit}
     object-fit:contain!important;
   }
 }
+
+
+/* KS — Renforcer le contraste des textes sur les fonds clairs */
+:root{
+  --muted:#575160;
+}
+.about-text p,
+.edu-intro p,
+.family-lead,
+.family-card p,
+.family-tips p,
+.family-guidance-heading>p,
+.gallery-intro p,
+.gallery-note,
+.section-sub,
+.lead,
+.contact-form-intro p,
+.news-content p{
+  color:#575160;
+}
