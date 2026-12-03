@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Administration des actualités | Complexe Scolaire KS</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="style.css?v=ks-admissions-preparation-2026-12-03">
+<link rel="stylesheet" href="style.css?v=ks-admin-photo-tools-2026-12-03">
 <style>
 .admin-panel{max-width:850px;margin:30px auto;padding:26px;background:#fff;border:1px solid #e8e1ed;border-radius:12px;box-shadow:0 12px 35px #28183f0d}
 .admin-panel h2{font:27px Georgia,serif;color:#39245f;margin:0 0 12px}
@@ -48,7 +48,14 @@
 <section id="recovery-panel" class="admin-hidden" aria-live="polite"><h2>Réinitialiser le mot de passe</h2><form id="recovery-form" class="admin-grid"><div class="admin-field full"><label for="new-password">Nouveau mot de passe (au moins 8 caractères)</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required></div><div class="admin-field full"><button class="btn" type="submit">Enregistrer le nouveau mot de passe</button></div></form><p id="recovery-status" class="admin-status" role="status"></p></section>
 </section>
 <section class="admin-panel admin-hidden" id="editor-panel">
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Nouvelle actualité</h2><p id="admin-account"></p></div><button class="btn" id="logout-btn" type="button">Se déconnecter</button></div>
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Administration du site</h2><p id="admin-account"></p></div><button class="btn" id="logout-btn" type="button">Se déconnecter</button></div>
+<nav aria-label="Raccourcis de gestion" class="admin-actions" style="margin:12px 0 26px">
+<a class="btn btn-secondary" href="#homepage-photo-management">Photos de l’accueil</a>
+<a class="btn btn-secondary" href="#gallery-management">Galerie photos</a>
+<a class="btn btn-secondary" href="#news-management">Actualités</a>
+<a class="btn btn-secondary" href="#contact-inbox">Messages reçus</a>
+</nav>
+<div id="news-editor-heading"><h2>Nouvelle actualité</h2><p>Publiez les informations validées par l’établissement.</p></div>
 <form id="news-form">
 <div class="admin-grid">
 <div class="admin-field full"><label for="news-title">Titre de l’actualité *</label><input id="news-title" maxlength="110" required placeholder="Ex. Réunion d’information des parents"></div>
@@ -66,7 +73,7 @@
 <p id="editor-status" class="admin-status" role="status" aria-live="polite">Vos fichiers ne sont envoyés qu’après validation du formulaire.</p>
 <section id="homepage-photo-management" style="margin-top:32px;border-top:1px solid #e8e0ee;padding-top:26px">
 <h2>Modifier les photos de l’accueil</h2>
-<p>Remplacez depuis votre téléphone les images affichées sur la page d’accueil. Chaque emplacement est indépendant : remplacer une photo ne modifie pas les autres.</p>
+<p>Choisissez l’emplacement, sélectionnez une photo depuis votre téléphone, puis enregistrez. La nouvelle image sera vérifiée avant de remplacer l’ancienne. Chaque emplacement est indépendant.</p>
 <form id="home-photo-form" class="admin-grid">
 <div class="admin-field full"><label for="home-photo-slot">Photo à remplacer *</label><select id="home-photo-slot"><option value="hero">Grande photo principale</option><option value="buildings">La cour et les bâtiments</option><option value="classrooms">Les salles de classe</option><option value="life">La vie scolaire</option></select></div>
 <div class="admin-field full admin-file"><label for="home-photo-file">Choisir la nouvelle photo *</label><input id="home-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><small>JPG, PNG, WebP ou GIF · maximum 50 Mo. Pour les photos d’élèves reconnaissables, assurez-vous de disposer des autorisations nécessaires.</small><div id="home-photo-preview" class="admin-preview"></div></div>
@@ -151,7 +158,7 @@ async function loadHomepagePhotoAdmin(){
  const box=$('home-photo-current');if(!box||!currentUser)return;box.innerHTML='';const {data,error}=await supabase.storage.from('site-media').list('home',{limit:100,sortBy:{column:'created_at',order:'desc'}});
  if(error){box.textContent='Impossible de charger les photos de l’accueil : '+error.message;return;}
  const latest={};for(const file of data||[]){if(!file.name||file.name.startsWith('.'))continue;for(const slot of Object.keys(homePhotoNames)){if(file.name.startsWith(slot+'-')&&!latest[slot])latest[slot]=file.name;}}
- for(const slot of Object.keys(homePhotoNames)){const wrap=document.createElement('div');wrap.className='admin-field';wrap.style.cssText='border:1px solid #e5ddea;border-radius:8px;padding:12px;background:#fff';const title=document.createElement('strong');title.textContent=homePhotoNames[slot];wrap.append(title);if(latest[slot]){const {data:pub}=supabase.storage.from('site-media').getPublicUrl('home/'+latest[slot]);const img=document.createElement('img');img.src=pub.publicUrl;img.alt='Photo actuelle : '+homePhotoNames[slot];img.style.cssText='display:block;width:100%;height:145px;object-fit:cover;margin-top:9px;border-radius:5px';wrap.append(img);const remove=document.createElement('button');remove.type='button';remove.className='btn btn-secondary';remove.textContent='Revenir au visuel par défaut';remove.style.marginTop='10px';remove.addEventListener('click',()=>resetHomepagePhoto(slot));wrap.append(remove);}else{const note=document.createElement('small');note.textContent='Aucune photo personnalisée : visuel par défaut conservé.';wrap.append(note);}box.append(wrap);}
+ for(const slot of Object.keys(homePhotoNames)){const wrap=document.createElement('div');wrap.className='admin-field';wrap.style.cssText='border:1px solid #e5ddea;border-radius:8px;padding:12px;background:#fff';const title=document.createElement('strong');title.textContent=homePhotoNames[slot];wrap.append(title);if(latest[slot]){const {data:pub}=supabase.storage.from('site-media').getPublicUrl('home/'+latest[slot]);const img=document.createElement('img');img.src=pub.publicUrl;img.alt='Photo actuelle : '+homePhotoNames[slot];img.style.cssText='display:block;width:100%;height:180px;object-fit:contain;background:#f5f1f8;margin-top:9px;border-radius:5px';wrap.append(img);const remove=document.createElement('button');remove.type='button';remove.className='btn btn-secondary';remove.textContent='Revenir au visuel par défaut';remove.style.marginTop='10px';remove.addEventListener('click',()=>resetHomepagePhoto(slot));wrap.append(remove);}else{const note=document.createElement('small');note.textContent='Aucune photo personnalisée : visuel par défaut conservé.';wrap.append(note);}box.append(wrap);}
 }
 $('home-photo-form').addEventListener('submit',async e=>{
  e.preventDefault();const btn=$('home-photo-save'),file=$('home-photo-file').files[0],slot=$('home-photo-slot').value;btn.disabled=true;
