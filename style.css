@@ -1749,3 +1749,10 @@ button,input,select,textarea{font:inherit}
 .admission-preparation-grid p{margin:0;color:#62596c;line-height:1.75}
 .admission-preparation-note{padding:14px 18px;border-left:3px solid #b88b42;background:#faf7f1;color:#5c5361;line-height:1.7;margin:18px 0 24px}
 @media(max-width:640px){.admission-preparation{padding-top:44px;padding-bottom:48px}.admission-preparation-grid{grid-template-columns:1fr}.admission-preparation-grid article{padding:20px}}
+
+
+/* KS — Accueil : ne montrer les légendes de remplacement que si la photo manque */
+.school-gallery .school-photo-slot.has-home-photo>b,
+.school-gallery .school-photo-slot.has-home-photo>small{display:none!important}
+.school-gallery .school-photo-slot.has-home-photo>img{display:block!important;position:relative;z-index:1}
+.school-gallery .school-photo-slot.has-home-photo:after{pointer-events:none}
