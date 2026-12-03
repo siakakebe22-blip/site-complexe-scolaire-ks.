@@ -1711,3 +1711,29 @@ button,input,select,textarea{font:inherit}
   .news-featured .news-image,.news-archive-item .news-image,.news-image{max-height:360px!important}
   .school-photo-slot>img{max-height:300px}
 }
+
+
+/* KS — Résumé des actualités : visibilité et contraste explicites */
+.news-featured .news-excerpt{
+  display:block!important;
+  margin:16px 0!important;
+  color:#f7f2fb!important;
+  font-size:16px!important;
+  line-height:1.8!important;
+  font-weight:400!important;
+  opacity:1!important;
+  visibility:visible!important;
+  overflow:visible!important;
+  max-height:none!important;
+}
+.news-archive-item .news-excerpt{
+  display:block!important;
+  color:#51495d!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:520px){
+  .news-featured .news-excerpt{font-size:15px!important;line-height:1.75!important}
+}
