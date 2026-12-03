@@ -1619,3 +1619,24 @@ button,input,select,textarea{font:inherit}
 .news-content p{
   color:#575160;
 }
+
+
+/* Actualités — assurer le contraste du texte complet dans le bloc violet */
+.news-featured .news-body,
+.news-featured .news-body p,
+.news-featured .news-body li{
+  color:#f4eef9!important;
+}
+.news-featured .news-body h4{
+  color:#f0d38f!important;
+}
+.news-featured .news-body li::marker{
+  color:#f0d38f!important;
+}
+.news-featured .news-body strong,
+.news-featured .news-body b{
+  color:#fff!important;
+}
+.news-category-grid small{
+  color:#625970!important;
+}
