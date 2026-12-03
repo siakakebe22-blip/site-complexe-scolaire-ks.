@@ -1737,3 +1737,15 @@ button,input,select,textarea{font:inherit}
 @media(max-width:520px){
   .news-featured .news-excerpt{font-size:15px!important;line-height:1.75!important}
 }
+
+
+/* KS — Informations pratiques pour préparer les admissions */
+.admission-preparation{padding-top:64px;padding-bottom:68px}
+.admission-preparation-intro{max-width:850px;color:#62596c;line-height:1.8;margin:12px 0 26px}
+.admission-preparation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.admission-preparation-grid article{padding:24px;border:1px solid #e9e0f0;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(40,24,63,.05)}
+.admission-preparation-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:12px;background:#f1e8f8;color:#5b2b82;font-weight:800;font-size:13px}
+.admission-preparation-grid h3{margin:14px 0 8px;color:#352342}
+.admission-preparation-grid p{margin:0;color:#62596c;line-height:1.75}
+.admission-preparation-note{padding:14px 18px;border-left:3px solid #b88b42;background:#faf7f1;color:#5c5361;line-height:1.7;margin:18px 0 24px}
+@media(max-width:640px){.admission-preparation{padding-top:44px;padding-bottom:48px}.admission-preparation-grid{grid-template-columns:1fr}.admission-preparation-grid article{padding:20px}}
