@@ -1640,3 +1640,12 @@ button,input,select,textarea{font:inherit}
 .news-category-grid small{
   color:#625970!important;
 }
+
+
+/* Actualités — résumé de la publication à la une : contraste renforcé */
+.news-featured > div > p{
+  color:#f4eef9!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.news-featured > div > p::selection{background:#d7ad52;color:#28183f}
