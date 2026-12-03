@@ -1649,3 +1649,25 @@ button,input,select,textarea{font:inherit}
   visibility:visible!important;
 }
 .news-featured > div > p::selection{background:#d7ad52;color:#28183f}
+
+
+/* KS — Correctif consolidé de la navigation sticky (bandeau + menu) */
+:root{--ks-ribbon-sticky-offset:76px}
+.school-year-ribbon{position:sticky!important;top:0!important;z-index:1200!important}
+.navwrap{
+  position:sticky!important;
+  top:var(--ks-ribbon-sticky-offset)!important;
+  z-index:1100!important;
+  background:rgba(255,255,255,.97)!important;
+  border-bottom:1px solid #e9e0f0!important;
+  box-shadow:0 5px 20px rgba(40,24,63,.09)!important;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+@media(max-width:760px){
+  :root{--ks-ribbon-sticky-offset:92px}
+  .navwrap{top:var(--ks-ribbon-sticky-offset)!important}
+}
+@media(max-width:560px){
+  :root{--ks-ribbon-sticky-offset:88px}
+}
