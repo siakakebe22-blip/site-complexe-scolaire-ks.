@@ -193,7 +193,7 @@ async function loadGalleryAdmin(){
  const box=$('gallery-admin-list');if(!box||!currentUser)return;box.innerHTML='';
  let count=0,hadError=false;
  for(const [folder,label] of galleryCategories){
-  const {data,error}=await supabase.storage.from('site-media').list('gallery/'+folder,{limit:100,sortBy:{column:'created_at',order:'desc'});
+  const {data,error}=await supabase.storage.from('site-media').list('gallery/'+folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
   if(error){hadError=true;continue;}
   for(const file of data||[]){
    if(!file.name||file.name.startsWith('.'))continue;
