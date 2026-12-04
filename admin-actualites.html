@@ -206,7 +206,7 @@ async function loadGalleryAdmin(){
    const img=document.createElement('img');img.src=publicData.publicUrl;img.alt='Aperçu : '+label;img.loading='lazy';img.style.cssText='width:112px;height:94px;object-fit:contain;background:#f5f1f8;border-radius:7px';
    const content=document.createElement('div');content.style.cssText='min-width:0;display:flex;flex-direction:column;gap:8px';
    const title=document.createElement('strong');title.textContent=label+(featured?' · À LA UNE':'');title.style.color='#39245f';
-   const captionText=document.createElement('span');captionText.textContent=cleanName.replace(/^\\d+-[a-f0-9-]+-/i,'').replace(/\\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());captionText.style.overflowWrap='anywhere';
+   const captionText=document.createElement('span');captionText.textContent=cleanName.replace(/^\d+-[a-f0-9-]+-/i,'').replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());captionText.style.overflowWrap='anywhere';
    const actions=document.createElement('div');actions.style.cssText='display:flex;gap:7px;flex-wrap:wrap';
    const feature=document.createElement('button');feature.type='button';feature.className='btn btn-secondary';feature.textContent=featured?'Retirer de la une':'Mettre à la une';
    feature.addEventListener('click',async()=>{feature.disabled=true;const nextName=featured?file.name.replace(/^featured-/,''):'featured-'+file.name;const {error:moveError}=await supabase.storage.from('site-media').move(path,'gallery/'+folder+'/'+nextName);if(moveError){say($('gallery-admin-status'),'Modification impossible : '+moveError.message,'error');feature.disabled=false;return;}say($('gallery-admin-status'),featured?'Photo retirée de la sélection À la une.':'Photo mise à la une sur le site.','ok');await loadGalleryAdmin();});
@@ -216,7 +216,7 @@ async function loadGalleryAdmin(){
     const next=prompt('Nouvelle légende de la photographie :',current);
     if(next===null)return;
     const safe=gallerySafeName(next.trim());if(!next.trim()){say($('gallery-admin-status'),'La légende ne peut pas être vide.','error');return;}
-    const match=cleanName.match(/^(\\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-.+(\\.[^.]+)$/i);
+    const match=cleanName.match(/^(\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-.+(\.[^.]+)$/i);
     if(!match){say($('gallery-admin-status'),'Nom du fichier non reconnu : la légende ne peut pas être modifiée pour cette photo.','error');return;}
     const nextName=(featured?'featured-':'')+match[1]+'-'+safe+match[2];
     edit.disabled=true;const {error:renameError}=await supabase.storage.from('site-media').move(path,'gallery/'+folder+'/'+nextName);
@@ -318,7 +318,7 @@ function renderContactRequests(){
    if(updateError){say($('contact-inbox-status'),'Impossible de mettre à jour ce message.','error');return;}
    say($('contact-inbox-status'),'Statut du message mis à jour.','ok');await loadContactRequests();
   });
-  const reply=document.createElement('a');reply.className='btn';reply.textContent='Répondre';reply.href=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(item.reply_contact)?'mailto:'+item.reply_contact:'tel:'+item.reply_contact.replace(/[^+0-9]/g,'');
+  const reply=document.createElement('a');reply.className='btn';reply.textContent='Répondre';reply.href=/^[^\\s@]+@[^\\s@]+\.[^\\s@]+$/.test(item.reply_contact)?'mailto:'+item.reply_contact:'tel:'+item.reply_contact.replace(/[^+0-9]/g,'');
   controls.append(select,save,reply);card.append(title,date,contact,level,message,controls);box.append(card);
  });
 }
