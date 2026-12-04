@@ -216,7 +216,7 @@ async function loadGalleryAdmin(){
     const next=prompt('Nouvelle légende de la photographie :',current);
     if(next===null)return;
     const safe=gallerySafeName(next.trim());if(!next.trim()){say($('gallery-admin-status'),'La légende ne peut pas être vide.','error');return;}
-    const match=cleanName.match(/^(\\d+-[a-f0-9-]+?)-.+(\\.[^.]+)$/i);
+    const match=cleanName.match(/^(\\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-.+(\\.[^.]+)$/i);
     if(!match){say($('gallery-admin-status'),'Nom du fichier non reconnu : la légende ne peut pas être modifiée pour cette photo.','error');return;}
     const nextName=(featured?'featured-':'')+match[1]+'-'+safe+match[2];
     edit.disabled=true;const {error:renameError}=await supabase.storage.from('site-media').move(path,'gallery/'+folder+'/'+nextName);
