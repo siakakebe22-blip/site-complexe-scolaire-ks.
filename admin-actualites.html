@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Administration des actualités | Complexe Scolaire KS</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="style.css?v=ks-admin-photo-tools-2026-12-03">
+<link rel="stylesheet" href="style.css?v=ks-gallery-admin-edit-2026-12-04">
 <style>
 .admin-panel{max-width:850px;margin:30px auto;padding:26px;background:#fff;border:1px solid #e8e1ed;border-radius:12px;box-shadow:0 12px 35px #28183f0d}
 .admin-panel h2{font:27px Georgia,serif;color:#39245f;margin:0 0 12px}
@@ -84,7 +84,7 @@
 </section>
 <section id="homepage-video-management" style="margin-top:32px;border-top:1px solid #e8e0ee;padding-top:26px"><h2>Vidéo principale de l’accueil</h2><p>Ajoutez la vidéo de présentation de l’établissement. Elle sera affichée en grand format sur la page d’accueil, avec le nom et la devise du Complexe Scolaire KS.</p><form id="home-video-form" class="admin-grid"><div class="admin-field full admin-file"><label for="home-video-file">Choisir la vidéo de l’établissement *</label><input id="home-video-file" type="file" accept="video/mp4,video/webm" required><small>MP4 ou WebM · maximum 50 Mo. La vidéo est lue sans son par défaut ; les visiteurs peuvent activer le son à l’aide des commandes du lecteur.</small><div id="home-video-preview" class="admin-preview"></div></div><div class="admin-field full"><button class="btn" type="submit" id="home-video-save">Publier la vidéo sur l’accueil</button></div></form><p id="home-video-status" class="admin-status" role="status" aria-live="polite">Aucune vidéo personnalisée n’a encore été confirmée.</p><div id="home-video-current" class="admin-grid" aria-live="polite"></div></section>
 <section id="gallery-management" style="margin-top:32px;border-top:1px solid #e8e0ee;padding-top:26px">
-<h2>Gérer la galerie photos</h2><p>Ajoutez et retirez les photographies officielles depuis votre téléphone. Les images publiées apparaissent automatiquement dans la galerie publique.</p>
+<h2>Gérer la galerie photos</h2><p>Ajoutez, prévisualisez, renommez, classez et mettez en avant les photographies officielles. Les changements sont répercutés dans la galerie publique.</p>
 <form id="gallery-form" class="admin-grid">
 <div class="admin-field"><label for="gallery-category">Catégorie *</label><select id="gallery-category"><option value="etablissement">Notre établissement</option><option value="classes">Salles de classe</option><option value="activites">Activités scolaires</option><option value="evenements">Cérémonies et événements</option><option value="equipe">Équipe éducative</option><option value="reussites">Moments de réussite</option></select></div>
 <div class="admin-field"><label for="gallery-caption">Légende de la photo *</label><input id="gallery-caption" maxlength="90" required placeholder="Ex. Bâtiment principal"></div>
@@ -190,24 +190,49 @@ const homeVideoPreview=$('home-video-preview');
 function gallerySafeName(value){return value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'photo';}
 $('gallery-image').addEventListener('change',()=>{const box=$('gallery-image-preview');box.innerHTML='';const file=$('gallery-image').files[0];if(!file)return;const img=document.createElement('img');img.alt='Aperçu de la photo à publier';img.src=URL.createObjectURL(file);box.append(img);});
 async function loadGalleryAdmin(){
- const box=$('gallery-admin-list');if(!box||!currentUser)return;box.textContent='Chargement des photos…';box.innerHTML='';
- let count=0;
+ const box=$('gallery-admin-list');if(!box||!currentUser)return;box.innerHTML='';
+ let count=0,hadError=false;
  for(const [folder,label] of galleryCategories){
-  const {data,error}=await supabase.storage.from('site-media').list('gallery/'+folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
-  if(error)continue;
+  const {data,error}=await supabase.storage.from('site-media').list('gallery/'+folder,{limit:100,sortBy:{column:'created_at',order:'desc'});
+  if(error){hadError=true;continue;}
   for(const file of data||[]){
    if(!file.name||file.name.startsWith('.'))continue;
-   count++;const path='gallery/'+folder+'/'+file.name,featured=file.name.startsWith('featured-');
-   const row=document.createElement('div');row.style.cssText='display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #e5ddea;border-radius:8px;padding:10px;margin:8px 0';
-   const name=document.createElement('span');name.textContent=label+' · '+file.name.replace(/^featured-/,'')+(featured?' · À LA UNE':'');
-   const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-   const feature=document.createElement('button');feature.type='button';feature.className='btn';feature.textContent=featured?'Retirer de la une':'Mettre à la une';
-   feature.addEventListener('click',async()=>{feature.disabled=true;const nextName=featured?file.name.replace(/^featured-/,''):'featured-'+file.name;const {error:moveError}=await supabase.storage.from('site-media').move(path,'gallery/'+folder+'/'+nextName);feature.disabled=false;if(moveError){say($('gallery-admin-status'),'Modification impossible : '+moveError.message,'error');return;}say($('gallery-admin-status'),featured?'Photo retirée de la sélection À la une.':'Photo mise à la une sur le site.','ok');await loadGalleryAdmin();});
-   const del=document.createElement('button');del.type='button';del.className='btn';del.textContent='Supprimer';del.addEventListener('click',async()=>{if(!confirm('Supprimer définitivement cette photo de la galerie ?'))return;const {error:removeError}=await supabase.storage.from('site-media').remove([path]);if(removeError){say($('gallery-admin-status'),'Suppression impossible : '+removeError.message,'error');return;}say($('gallery-admin-status'),'Photo supprimée de la galerie.','ok');await loadGalleryAdmin();});
-   actions.append(feature,del);row.append(name,actions);box.append(row);
+   count++;
+   const path='gallery/'+folder+'/'+file.name,featured=file.name.startsWith('featured-');
+   const cleanName=file.name.replace(/^featured-/,'');
+   const {data:publicData}=supabase.storage.from('site-media').getPublicUrl(path);
+   const row=document.createElement('article');
+   row.style.cssText='display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;border:1px solid #e5ddea;border-radius:10px;padding:12px;margin:10px 0;background:#fff';
+   const img=document.createElement('img');img.src=publicData.publicUrl;img.alt='Aperçu : '+label;img.loading='lazy';img.style.cssText='width:112px;height:94px;object-fit:contain;background:#f5f1f8;border-radius:7px';
+   const content=document.createElement('div');content.style.cssText='min-width:0;display:flex;flex-direction:column;gap:8px';
+   const title=document.createElement('strong');title.textContent=label+(featured?' · À LA UNE':'');title.style.color='#39245f';
+   const captionText=document.createElement('span');captionText.textContent=cleanName.replace(/^\\d+-[a-f0-9-]+-/i,'').replace(/\\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());captionText.style.overflowWrap='anywhere';
+   const actions=document.createElement('div');actions.style.cssText='display:flex;gap:7px;flex-wrap:wrap';
+   const feature=document.createElement('button');feature.type='button';feature.className='btn btn-secondary';feature.textContent=featured?'Retirer de la une':'Mettre à la une';
+   feature.addEventListener('click',async()=>{feature.disabled=true;const nextName=featured?file.name.replace(/^featured-/,''):'featured-'+file.name;const {error:moveError}=await supabase.storage.from('site-media').move(path,'gallery/'+folder+'/'+nextName);if(moveError){say($('gallery-admin-status'),'Modification impossible : '+moveError.message,'error');feature.disabled=false;return;}say($('gallery-admin-status'),featured?'Photo retirée de la sélection À la une.':'Photo mise à la une sur le site.','ok');await loadGalleryAdmin();});
+   const edit=document.createElement('button');edit.type='button';edit.className='btn btn-secondary';edit.textContent='Modifier la légende';
+   edit.addEventListener('click',async()=>{
+    const current=captionText.textContent;
+    const next=prompt('Nouvelle légende de la photographie :',current);
+    if(next===null)return;
+    const safe=gallerySafeName(next.trim());if(!next.trim()){say($('gallery-admin-status'),'La légende ne peut pas être vide.','error');return;}
+    const match=cleanName.match(/^(\\d+-[a-f0-9-]+?)-.+(\\.[^.]+)$/i);
+    if(!match){say($('gallery-admin-status'),'Nom du fichier non reconnu : la légende ne peut pas être modifiée pour cette photo.','error');return;}
+    const nextName=(featured?'featured-':'')+match[1]+'-'+safe+match[2];
+    edit.disabled=true;const {error:renameError}=await supabase.storage.from('site-media').move(path,'gallery/'+folder+'/'+nextName);
+    if(renameError){say($('gallery-admin-status'),'Impossible de modifier la légende : '+renameError.message,'error');edit.disabled=false;return;}
+    say($('gallery-admin-status'),'Légende mise à jour.','ok');await loadGalleryAdmin();
+   });
+   const categorySelect=document.createElement('select');categorySelect.setAttribute('aria-label','Déplacer cette photo vers une catégorie');categorySelect.style.cssText='max-width:220px;padding:8px;border:1px solid #d9d1e1;border-radius:6px;background:#fff';
+   galleryCategories.forEach(([value,text])=>{const option=document.createElement('option');option.value=value;option.textContent='Déplacer : '+text;categorySelect.append(option);});categorySelect.value=folder;
+   categorySelect.addEventListener('change',async()=>{const destination=categorySelect.value;if(destination===folder)return;if(!confirm('Déplacer cette photo vers « '+galleryCategories.find(item=>item[0]===destination)[1]+' » ?')){categorySelect.value=folder;return;}categorySelect.disabled=true;const {error:moveError}=await supabase.storage.from('site-media').move(path,'gallery/'+destination+'/'+file.name);if(moveError){say($('gallery-admin-status'),'Déplacement impossible : '+moveError.message,'error');categorySelect.value=folder;categorySelect.disabled=false;return;}say($('gallery-admin-status'),'Photo déplacée dans la nouvelle catégorie.','ok');await loadGalleryAdmin();});
+   const del=document.createElement('button');del.type='button';del.className='btn btn-secondary';del.textContent='Supprimer';
+   del.addEventListener('click',async()=>{if(!confirm('Supprimer définitivement cette photo de la galerie ?'))return;del.disabled=true;const {error:removeError}=await supabase.storage.from('site-media').remove([path]);if(removeError){say($('gallery-admin-status'),'Suppression impossible : '+removeError.message,'error');del.disabled=false;return;}say($('gallery-admin-status'),'Photo supprimée de la galerie.','ok');await loadGalleryAdmin();});
+   actions.append(feature,edit,categorySelect,del);content.append(title,captionText,actions);row.append(img,content);box.append(row);
   }
  }
- if(!count)box.textContent='Aucune photo publiée pour le moment.';
+ if(!count)box.textContent=hadError?'Certaines catégories n’ont pas pu être chargées. Actualisez la page ou réessayez.':'Aucune photo publiée pour le moment.';
+ else if(hadError)say($('gallery-admin-status'),'Certaines catégories n’ont pas pu être chargées. Les photos disponibles sont affichées.','error');
 }
 $('gallery-form').addEventListener('submit',async e=>{
  e.preventDefault();const btn=$('gallery-upload-btn'),file=$('gallery-image').files[0];btn.disabled=true;
