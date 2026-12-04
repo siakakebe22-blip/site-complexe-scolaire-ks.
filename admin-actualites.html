@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Administration des actualités | Complexe Scolaire KS</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="style.css?v=ks-gallery-admin-edit-2026-12-04">
+<link rel="stylesheet" href="style.css?v=ks-gallery-multi-upload-2026-12-04">
 <style>
 .admin-panel{max-width:850px;margin:30px auto;padding:26px;background:#fff;border:1px solid #e8e1ed;border-radius:12px;box-shadow:0 12px 35px #28183f0d}
 .admin-panel h2{font:27px Georgia,serif;color:#39245f;margin:0 0 12px}
@@ -87,9 +87,9 @@
 <h2>Gérer la galerie photos</h2><p>Ajoutez, prévisualisez, renommez, classez et mettez en avant les photographies officielles. Les changements sont répercutés dans la galerie publique.</p>
 <form id="gallery-form" class="admin-grid">
 <div class="admin-field"><label for="gallery-category">Catégorie *</label><select id="gallery-category"><option value="etablissement">Notre établissement</option><option value="classes">Salles de classe</option><option value="activites">Activités scolaires</option><option value="evenements">Cérémonies et événements</option><option value="equipe">Équipe éducative</option><option value="reussites">Moments de réussite</option></select></div>
-<div class="admin-field"><label for="gallery-caption">Légende de la photo *</label><input id="gallery-caption" maxlength="90" required placeholder="Ex. Bâtiment principal"></div>
-<div class="admin-field full admin-file"><label for="gallery-image">Choisir une photographie *</label><input id="gallery-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><small>JPG, PNG, WebP ou GIF · maximum 50 Mo. Vérifiez les autorisations avant de publier une photo où des élèves sont reconnaissables.</small><div id="gallery-image-preview" class="admin-preview"></div></div>
-<div class="admin-field full"><button class="btn" type="submit" id="gallery-upload-btn">Publier dans la galerie</button></div>
+<div class="admin-field"><label for="gallery-caption">Légende commune (facultative)</label><input id="gallery-caption" maxlength="70" placeholder="Ex. Activités pédagogiques"></div>
+<div class="admin-field full admin-file"><label for="gallery-image">Choisir plusieurs photographies *</label><input id="gallery-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required><small>Sélectionnez plusieurs photos en une seule fois · JPG, PNG, WebP ou GIF · maximum 50 Mo par photo et 20 photos par envoi. Les fichiers seront publiés dans la catégorie choisie. Vérifiez les autorisations avant de publier des photos où des élèves sont reconnaissables.</small><div id="gallery-image-preview" class="admin-preview"></div></div>
+<div class="admin-field full"><button class="btn" type="submit" id="gallery-upload-btn">Publier les photographies sélectionnées</button></div>
 </form>
 <p id="gallery-admin-status" class="admin-status" role="status" aria-live="polite">Les photos seront visibles dans la galerie publique après leur transfert.</p>
 <div id="gallery-admin-list" aria-live="polite">Chargement des photos…</div>
@@ -188,7 +188,19 @@ const homeVideoPreview=$('home-video-preview');
  $('home-video-form').addEventListener('submit',async e=>{e.preventDefault();const btn=$('home-video-save'),file=$('home-video-file').files[0];btn.disabled=true;try{if(!file)throw new Error('Choisissez la vidéo de l’établissement.');if(file.size>50*1024*1024)throw new Error('La vidéo dépasse la limite de 50 Mo.');if(!['video/mp4','video/webm'].includes(file.type))throw new Error('Format non autorisé. Utilisez MP4 ou WebM.');const ext=file.type==='video/mp4'?'mp4':'webm',path='home/homepage-video-'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;say($('home-video-status'),'Transfert de la vidéo… Gardez cette page ouverte jusqu’à la confirmation.');const {data:uploaded,error:uploadError}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,cacheControl:'60',upsert:false});if(uploadError)throw uploadError;if(!uploaded?.path)throw new Error('Le chemin du fichier n’a pas été confirmé. Rechargez avant de réessayer.');const {data:stored,error:listError}=await supabase.storage.from('site-media').list('home',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(listError)throw new Error('Vidéo transférée, mais vérification impossible : '+listError.message+'. Ne renvoyez pas la vidéo tout de suite.');const base=uploaded.path.split('/').pop();if(!(stored||[]).some(item=>item.name===base))throw new Error('La vidéo transférée est introuvable dans le dossier d’accueil. Ne recommencez pas tout de suite.');const old=(stored||[]).filter(item=>item.name&&item.name.startsWith('homepage-video-')&&item.name!==base).map(item=>'home/'+item.name);let warning='';if(old.length){const {error:rm}=await supabase.storage.from('site-media').remove(old);if(rm)warning=' Une ancienne vidéo n’a pas pu être retirée.';}$('home-video-form').reset();homeVideoPreview.innerHTML='';say($('home-video-status'),'Vidéo transférée et vérifiée. Elle sera affichée sur la page d’accueil.'+warning,'ok');await loadHomepageVideoAdmin();}catch(err){say($('home-video-status'),err.message||'Le transfert de la vidéo a échoué.','error');}finally{btn.disabled=false;}});
  const galleryCategories=[['etablissement','Notre établissement'],['classes','Salles de classe'],['activites','Activités scolaires'],['evenements','Cérémonies et événements'],['equipe','Équipe éducative'],['reussites','Moments de réussite']];
 function gallerySafeName(value){return value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'photo';}
-$('gallery-image').addEventListener('change',()=>{const box=$('gallery-image-preview');box.innerHTML='';const file=$('gallery-image').files[0];if(!file)return;const img=document.createElement('img');img.alt='Aperçu de la photo à publier';img.src=URL.createObjectURL(file);box.append(img);});
+$('gallery-image').addEventListener('change',()=>{
+ const box=$('gallery-image-preview');box.innerHTML='';
+ const files=Array.from($('gallery-image').files||[]);
+ if(!files.length)return;
+ const heading=document.createElement('p');heading.textContent=files.length+' photographie(s) sélectionnée(s)';box.append(heading);
+ files.slice(0,20).forEach(file=>{
+  const item=document.createElement('div');item.style.cssText='display:inline-flex;flex-direction:column;vertical-align:top;width:110px;margin:5px;gap:4px';
+  const img=document.createElement('img');img.alt='Aperçu : '+file.name;img.src=URL.createObjectURL(file);img.style.cssText='width:110px;height:85px;object-fit:contain;background:#f5f1f8;border-radius:6px';
+  const label=document.createElement('small');label.textContent=file.name;label.style.cssText='overflow-wrap:anywhere';
+  item.append(img,label);box.append(item);
+ });
+ if(files.length>20){const warning=document.createElement('p');warning.textContent='Seules les 20 premières photos peuvent être envoyées à la fois.';box.append(warning);}
+});
 async function loadGalleryAdmin(){
  const box=$('gallery-admin-list');if(!box||!currentUser)return;box.innerHTML='';
  let count=0,hadError=false;
@@ -235,18 +247,34 @@ async function loadGalleryAdmin(){
  else if(hadError)say($('gallery-admin-status'),'Certaines catégories n’ont pas pu être chargées. Les photos disponibles sont affichées.','error');
 }
 $('gallery-form').addEventListener('submit',async e=>{
- e.preventDefault();const btn=$('gallery-upload-btn'),file=$('gallery-image').files[0];btn.disabled=true;
+ e.preventDefault();
+ const btn=$('gallery-upload-btn'),files=Array.from($('gallery-image').files||[]).slice(0,20);
+ btn.disabled=true;
  try{
-  if(!file)throw new Error('Choisissez une photo.');
-  if(file.size>50*1024*1024)throw new Error('Le fichier dépasse la limite de 50 Mo.');
-  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error('Format non autorisé. Utilisez JPG, PNG, WebP ou GIF.');
-  const folder=$('gallery-category').value,caption=gallerySafeName($('gallery-caption').value.trim());
-  const path='gallery/'+folder+'/'+Date.now()+'-'+crypto.randomUUID()+'-'+caption+'.'+(file.type==='image/jpeg'?'jpg':file.type.split('/')[1]);
-  say($('gallery-admin-status'),'Transfert de la photographie…');
-  const {error}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,upsert:false});
-  if(error)throw error;
-  $('gallery-form').reset();$('gallery-image-preview').innerHTML='';
-  say($('gallery-admin-status'),'Photographie publiée dans la galerie officielle.','ok');await loadGalleryAdmin();
+  if(!files.length)throw new Error('Choisissez au moins une photographie.');
+  if(files.length>20)throw new Error('Limite de 20 photos par envoi.');
+  const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+  for(const file of files){
+   if(!allowed.includes(file.type))throw new Error('Format non autorisé pour « '+file.name+' ». Utilisez JPG, PNG, WebP ou GIF.');
+   if(file.size>50*1024*1024)throw new Error('« '+file.name+' » dépasse la limite de 50 Mo.');
+   if(file.size===0)throw new Error('« '+file.name+' » est vide.');
+  }
+  const folder=$('gallery-category').value,baseCaption=gallerySafeName($('gallery-caption').value.trim()||'photo');
+  let uploaded=0;const failures=[];
+  for(let index=0;index<files.length;index++){
+   const file=files[index],extension=file.type==='image/jpeg'?'jpg':file.type.split('/')[1];
+   const stem=gallerySafeName(file.name.replace(/\.[^.]+$/,''));
+   const caption=baseCaption==='photo'?stem:baseCaption+(files.length>1?'-'+String(index+1).padStart(2,'0'):'');
+   const path='gallery/'+folder+'/'+Date.now()+'-'+crypto.randomUUID()+'-'+caption+'.'+extension;
+   say($('gallery-admin-status'),'Publication en cours : '+(index+1)+' / '+files.length+' — '+file.name);
+   const {error}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,upsert:false});
+   if(error)failures.push(file.name+' : '+error.message);else uploaded++;
+  }
+  if(uploaded){$('gallery-form').reset();$('gallery-image-preview').innerHTML='';await loadGalleryAdmin();}
+  if(failures.length){
+   const detail=failures.slice(0,3).join(' · ')+(failures.length>3?' · et '+(failures.length-3)+' autre(s) échec(s)':'');
+   say($('gallery-admin-status'),uploaded+' photo(s) publiée(s). '+failures.length+' échec(s) : '+detail,'error');
+  }else say($('gallery-admin-status'),uploaded+' photographie(s) publiée(s) avec succès dans la galerie officielle.','ok');
  }catch(error){say($('gallery-admin-status'),error.message||'Le transfert a échoué.','error');}
  finally{btn.disabled=false;}
 });
